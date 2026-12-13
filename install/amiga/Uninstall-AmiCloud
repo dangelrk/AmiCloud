@@ -69,6 +69,12 @@ If NOT WARN
   If EXISTS HELP:AmiCloud.guide.info
     Delete HELP:AmiCloud.guide.info QUIET
   EndIf
+  If EXISTS HELP:AmiCloud_english.guide
+    Delete HELP:AmiCloud_english.guide QUIET
+  EndIf
+  If EXISTS HELP:AmiCloud_english.guide.info
+    Delete HELP:AmiCloud_english.guide.info QUIET
+  EndIf
 EndIf
 Echo "Programme, DOSDriver und Handbuch entfernt."
 

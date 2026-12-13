@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AmiCloud – Manual</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #5a5a5a;
+    --border: #ddd;
+    --code-bg: #f4f4f4;
+    --accent: #0a5fb0;
+    --table-head: #eef3f9;
+    --callout-bg: #fff8e6;
+    --callout-border: #e6c260;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a;
+      --fg: #e6e6e6;
+      --muted: #a0a0a0;
+      --border: #333;
+      --code-bg: #1e2226;
+      --accent: #5aa9ff;
+      --table-head: #1c2733;
+      --callout-bg: #2a2410;
+      --callout-border: #6b5a1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.5rem 6rem; }
+  h1, h2, h3, h4 { line-height: 1.25; scroll-margin-top: 1rem; }
+  h1 { font-size: 2rem; margin-bottom: .25rem; }
+  h2 {
+    font-size: 1.4rem;
+    margin-top: 3rem;
+    padding-bottom: .4rem;
+    border-bottom: 2px solid var(--border);
+  }
+  h3 { font-size: 1.1rem; margin-top: 2rem; color: var(--accent); }
+  h4 { font-size: 1rem; margin-top: 1.5rem; }
+  .subtitle { color: var(--muted); margin-top: 0; }
+  code, pre {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: .88em;
+  }
+  code {
+    background: var(--code-bg);
+    padding: .1em .35em;
+    border-radius: 4px;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: .9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+  }
+  pre code { background: none; padding: 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1rem 0 1.5rem;
+    font-size: .92em;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: .5rem .65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--table-head); }
+  td code, th code { white-space: nowrap; }
+  a { color: var(--accent); }
+  .toc {
+    background: var(--table-head);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0 2.5rem;
+  }
+  .toc h2 { border: none; margin: 0 0 .5rem; font-size: 1rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .toc ol { margin: 0; padding-left: 1.2rem; columns: 2; column-gap: 2rem; }
+  .toc li { break-inside: avoid; margin-bottom: .25rem; }
+  .callout {
+    background: var(--callout-bg);
+    border: 1px solid var(--callout-border);
+    border-radius: 8px;
+    padding: .8rem 1.1rem;
+    margin: 1.2rem 0;
+    font-size: .93em;
+  }
+  .callout strong { display: inline-block; margin-bottom: .2rem; }
+  .platform-tag {
+    display: inline-block;
+    font-size: .72em;
+    font-weight: 600;
+    padding: .1em .5em;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    margin-left: .4em;
+    vertical-align: middle;
+  }
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .85em;
+  }
+  .backtotop { font-size: .8em; }
+  kbd { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .85em; border: 1px solid var(--border); border-radius: 4px; padding: 0 .3em; }
+  dd { margin: .2rem 0 1rem 1.2rem; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<h1>AmiCloud</h1>
+<p class="subtitle">Manual — your own cloud storage for AmigaOS 3.x and PC · as of 13.12.2026 (program version 0.12)</p>
+
+<div class="callout"><strong>Note:</strong> Experimental software, developed with the help of Claude (an AI assistant by Anthropic) and written primarily for the author's own use. Please try it with copies of your data first; use at your own risk.</div>
+
+<p>The programs' user interface is in German. This manual quotes their menus and messages verbatim, with an English gloss on first use.</p>
+
+<p>AmiCloud connects the Amiga over HTTPS to your own AmiCloud server.
+The files stored there can be used from the command line, in an interactive
+shell, with a file manager, or as a perfectly ordinary volume
+<code>AMICLOUD:</code>. The command-line programs and the file manager are
+also available for macOS, Linux and Windows. In content, this manual
+corresponds to the AmigaGuide manual <code>AmiCloud.guide</code>.</p>
+
+<div class="toc">
+<h2>Contents</h2>
+<ol>
+<li><a href="#einfuehrung">Introduction</a></li>
+<li><a href="#voraussetzungen">Requirements</a></li>
+<li><a href="#installation">Installation with Install-AmiCloud</a></li>
+<li><a href="#manuell">Manual installation</a></li>
+<li><a href="#pc">AmiCloud on the PC</a></li>
+<li><a href="#server">Setting up the server</a></li>
+<li><a href="#konfiguration">Configuration: amicloud.cfg</a></li>
+<li><a href="#prefs">AmiCloudPrefs</a></li>
+<li><a href="#amicloud">amicloud – command-line client</a></li>
+<li><a href="#shell">amicloud-shell – interactive shell</a></li>
+<li><a href="#amicloud-sync">amicloud-sync – synchronizing folders</a></li>
+<li><a href="#commander">amicloud-commander – file manager</a></li>
+<li><a href="#handler">AMICLOUD: handler – the cloud as a volume</a></li>
+<li><a href="#fehlersuche">Troubleshooting</a></li>
+<li><a href="#deinstallation">Uninstallation</a></li>
+<li><a href="#bauen">Building from source</a></li>
+<li><a href="#api">API quick reference and security</a></li>
+<li><a href="#lizenz">License</a></li>
+<li><a href="#autor">Author and contact</a></li>
+<li><a href="#historie">Version history</a></li>
+</ol>
+</div>
+
+<h2 id="einfuehrung">1. Introduction</h2>
+
+<p>AmiCloud is a self-hosted cloud storage made for the Amiga. A small PHP
+server on a Linux machine holds the files; every user has their own area.
+All programs talk to the server exclusively over HTTPS; on the Amiga this is
+handled by <code>bsdsocket.library</code> and AmiSSL&nbsp;6, on the PC by
+libcurl.</p>
+
+<pre>┌────────────────────────┐   HTTPS   ┌──────────────────────────────┐
+│ amicloud, -shell,      │◄─────────►│ Apache + PHP                 │
+│ amicloud-sync, Commander   │           │   api.php  REST API          │
+│ (Amiga and PC)         │           │   web.php  web interface     │
+└────────────────────────┘           │ MariaDB (users, metadata)    │
+┌────────────────────────┐   HTTPS   │ storage/&lt;user&gt;/              │
+│ AMICLOUD: handler (Amiga) │◄─────────►│                              │
+└────────────────────────┘           └──────────────────────────────┘</pre>
+
+<table>
+<tr><th>Program</th><th>Platform</th><th>Purpose</th></tr>
+<tr><td><code>amicloud</code></td><td>Amiga + PC</td><td>command-line client, one command per call</td></tr>
+<tr><td><code>amicloud-shell</code></td><td>Amiga + PC</td><td>interactive session with <code>cd</code>, <code>ls</code>, <code>get</code>, <code>put</code> …</td></tr>
+<tr><td><code>amicloud-sync</code></td><td>Amiga + PC</td><td>one-off sync of local folders ↔ cloud</td></tr>
+<tr><td><code>amicloud-commander</code></td><td>Amiga (MUI) + PC (Qt&nbsp;6)</td><td>file manager with two panels</td></tr>
+<tr><td><code>AmiCloudPrefs</code></td><td>Amiga</td><td>settings editor for <code>amicloud.cfg</code></td></tr>
+<tr><td><code>amicloud-handler</code>, <code>amicloud-worker</code></td><td>Amiga</td><td>volume <code>AMICLOUD:</code> (handler and network process)</td></tr>
+</table>
+
+<p>Besides the file contents, the server also stores Amiga properties:
+protection bits, file comments and the modification date. That is why
+<code>Protect</code>, <code>FileNote</code> and <code>SetDate</code> also
+work on <code>AMICLOUD:</code>.</p>
+
+<h2 id="voraussetzungen">2. Requirements</h2>
+
+<table>
+<tr><th>What</th><th>For what</th></tr>
+<tr><td>AmigaOS 3.x, 68020 or better</td><td>all Amiga programs</td></tr>
+<tr><td>TCP/IP stack with <code>bsdsocket.library</code> (version 4 or newer), e.g. Roadshow, AmiTCP, Miami</td><td>all programs except AmiCloudPrefs</td></tr>
+<tr><td>AmiSSL&nbsp;6.2 or newer (<code>amisslmaster.library</code>) with the CA certificates of the AmiSSL installation</td><td>all programs except AmiCloudPrefs</td></tr>
+<tr><td>MUI 3.8 or newer (<code>muimaster.library</code> version 19 or later)</td><td>only <code>amicloud-commander</code></td></tr>
+<tr><td>a reachable <a href="#server">AmiCloud server</a></td><td>all programs except AmiCloudPrefs</td></tr>
+</table>
+
+<p><strong>Stack</strong> does not need to be set: the programs request
+64&nbsp;KB themselves at startup, the handler gets 16&nbsp;KB via its
+DOSDriver, and the worker gets 64&nbsp;KB when the handler starts it.</p>
+
+<p><strong>Memory:</strong> The <code>AMICLOUD:</code> handler keeps an
+open file completely in RAM. For very large files, better use
+<code>amicloud get</code>/<code>put</code>, which transfer directly from and
+to the disk.</p>
+
+<h2 id="installation">3. Installation with Install-AmiCloud <span class="platform-tag">Amiga</span></h2>
+
+<p>The installation drawer <code>AmiCloud</code> (for example from
+<code>AmiCloud.lha</code>) contains:</p>
+
+<pre>AmiCloud/
+  Install-AmiCloud          installation script (Commodore Installer)
+  Install-AmiCloud.shell    the same as a shell script
+  Uninstall-AmiCloud        uninstallation script
+  ReadMe                    short description
+  LICENSE                   GNU GPL version 3
+  THIRD-PARTY-NOTICES       license of the third-party component Parson (MIT)
+  C/                        all programs
+  Docs/AmiCloud.guide       manual (AmigaGuide)
+  Examples/                 amicloud.cfg.example, AMICLOUD.mountlist
+  Storage/DOSDrivers/AMICLOUD  DOSDriver for AMICLOUD:</pre>
+
+<p>All parts have Workbench icons. To install, double-click the
+<strong>Install-AmiCloud</strong> icon in the drawer. It starts the
+Commodore Installer (on AmigaOS&nbsp;3.2 it is in <code>SYS:System</code>;
+on older systems copy it from the Install disk to <code>C:</code>).
+Without the Installer, the same is available as a shell script:</p>
+<pre>CD AmiCloud
+Execute Install-AmiCloud.shell</pre>
+
+<p>If you start the Installer from the shell, first change into the drawer with <code>CD</code>: the script looks for its files relative to the current directory. Started from another directory, it aborts with a notice.</p>
+
+<p><strong>Updating:</strong> A newer version is installed the same way –
+unpack the archive, start the Installer again. For every program it compares
+the installed version with the one in the archive. As Novice or Average
+user it replaces equal and older versions; a <em>newer</em> installed
+version is left in place and named at the end. In Expert mode it shows both
+versions for every program that is already installed and asks. Existing
+icons (with your own tooltypes and positions) are kept. The shell variant
+only asks if an installed program is newer than the one in the archive. If
+<code>AMICLOUD:</code> is already mounted, it keeps running with the old
+version until the next reboot.</p>
+
+<p>The script asks which parts to install (in the Installer via a selection
+list, in the shell script with <kbd>y</kbd> or <kbd>n</kbd>):</p>
+<ol>
+<li>command-line programs to <code>C:</code></li>
+<li><code>amicloud-commander</code> to <code>SYS:Tools</code></li>
+<li><code>AmiCloudPrefs</code> to <code>SYS:Prefs</code></li>
+<li><code>AMICLOUD:</code> handler to <code>L:</code> and <code>DEVS:DOSDrivers</code></li>
+</ol>
+
+<p>Then it creates <code>ENVARC:amicloud.cfg</code> and
+<code>ENV:amicloud.cfg</code> from the example file – but only if they do
+not exist yet. An existing configuration and an existing DOSDriver
+<code>DEVS:DOSDrivers/AMICLOUD</code> are never overwritten. Afterwards the
+script offers to start AmiCloudPrefs (enter server, user and password there
+and choose <em>Speichern</em> (Save)) and to mount <code>AMICLOUD:</code>
+right away. If <code>HELP:</code> is assigned, it copies the manual to
+<code>HELP:AmiCloud.guide</code>.</p>
+
+<pre>amicloud list /
+Dir AMICLOUD:</pre>
+
+<p>No icons are supplied for the programs. If you want to start
+AmiCloudPrefs or the Commander from the Workbench, create an icon
+yourself.</p>
+
+<h2 id="manuell">4. Manual installation <span class="platform-tag">Amiga</span></h2>
+
+<table>
+<tr><th>File from the drawer</th><th>Destination</th></tr>
+<tr><td><code>C/amicloud</code>, <code>C/amicloud-shell</code>, <code>C/amicloud-sync</code></td><td><code>C:</code></td></tr>
+<tr><td><code>C/amicloud-commander</code></td><td><code>SYS:Tools/</code> (or anywhere)</td></tr>
+<tr><td><code>C/AmiCloudPrefs</code></td><td><code>SYS:Prefs/</code></td></tr>
+<tr><td><code>C/amicloud-handler</code></td><td><code>L:</code> (this is what the DOSDriver specifies)</td></tr>
+<tr><td><code>C/amicloud-worker</code></td><td><code>L:</code> – name and location are fixed; the handler starts it from there</td></tr>
+<tr><td><code>Storage/DOSDrivers/AMICLOUD</code></td><td><code>DEVS:DOSDrivers/</code></td></tr>
+<tr><td><code>Examples/amicloud.cfg.example</code></td><td><code>ENVARC:amicloud.cfg</code> and <code>ENV:amicloud.cfg</code> (only if none exists yet)</td></tr>
+<tr><td><code>Docs/AmiCloud.guide</code></td><td><code>HELP:</code> (or anywhere)</td></tr>
+</table>
+
+<pre>Copy C/amicloud C/amicloud-shell C/amicloud-sync C:
+Copy C/amicloud-commander SYS:Tools/
+Copy C/AmiCloudPrefs SYS:Prefs/
+Copy C/amicloud-handler C/amicloud-worker L:
+Copy Storage/DOSDrivers/AMICLOUD DEVS:DOSDrivers/
+Copy Examples/amicloud.cfg.example ENVARC:amicloud.cfg   ; only without an existing
+Copy ENVARC:amicloud.cfg ENV:amicloud.cfg                ; configuration</pre>
+
+<h2 id="pc">5. AmiCloud on the PC <span class="platform-tag">macOS · Linux · Windows</span></h2>
+
+<p>For the PC there are <code>amicloud</code>, <code>amicloud-shell</code>,
+<code>amicloud-sync</code> and the file manager <code>amicloud-commander</code>
+(Qt&nbsp;6). They are built from source (<a href="#bauen">chapter
+16</a>) and installed with <code>make install</code> to <code>/usr/local/bin</code>
+(<code>PREFIX</code>/<code>DESTDIR</code> are supported), or copied by hand
+from <code>bin/pc/</code>.</p>
+
+<p>Configuration: the same keys as on the Amiga
+(<a href="#konfiguration">chapter 7</a>); the file is called
+<code>~/.amicloudrc</code> (Windows builds without an MSYS environment:
+<code>amicloud.cfg</code> in the current directory). The Qt Commander reads
+<code>~/.amicloudrc</code> (Windows without <code>HOME</code>:
+<code>%USERPROFILE%\.amicloudrc</code>) and asks for missing details in a
+connection dialog, but does not save them.</p>
+
+<pre>cp config-examples/amicloud.cfg.example ~/.amicloudrc
+chmod 600 ~/.amicloudrc
+amicloud list /</pre>
+
+<h2 id="server">6. Setting up the server</h2>
+
+<p>The server is included in the archive as the drawer <code>Server</code> and runs on
+Linux with Apache&nbsp;2.4, PHP&nbsp;7.4 or newer (extensions
+<code>pdo_mysql</code>, <code>fileinfo</code> and <code>mbstring</code>, plus
+<code>zip</code> for ZIP downloads) and MariaDB/MySQL. HTTPS
+is mandatory: the API rejects plain-text HTTP with 403. The complete
+instructions with all commands are in <code>INSTALL.md</code> in the server package; here
+is the short version for <code>amicloud.example.com</code>:</p>
+
+<ol>
+<li><strong>Virtual host</strong>: create one with <code>DocumentRoot /var/www/amicloud</code>
+and <code>AllowOverride All</code>. The server belongs at the root of the
+host name, because <code>web.php</code> links to itself as
+<code>/web.php</code>.</li>
+<li><strong>HTTPS</strong>: <code>sudo certbot --apache -d amicloud.example.com</code></li>
+<li><strong>Files</strong>: <code>sudo cp -r server/. /var/www/amicloud/</code> – with
+the dot, so that the <code>.htaccess</code> files come along. Create the storage directory
+<code>/var/amicloud-storage</code> <em>outside</em> the web directory and give
+both to the Apache user.</li>
+<li><strong><code>config.php</code></strong>: copy it from <code>config.php.example</code>
+and fill it in (table below).</li>
+<li><strong>Database</strong>: <code>sudo mysql &lt; /var/www/amicloud/sql/schema.sql</code>,
+then create a DB user with <code>SELECT, INSERT, UPDATE, DELETE</code> on
+<code>amicloud.*</code>. <code>sql/migrate_001.sql</code> to
+<code>migrate_004.sql</code> are only for older installations.</li>
+<li><strong>Create the first administrator</strong> (the password is prompted for):
+<pre>cd /var/www/amicloud
+sudo -u apache php bin/amicloud-admin.php user:add --admin bob</pre>
+The administrator creates further users in the web interface.</li>
+<li><strong>Test</strong>:
+<pre>curl -u bob:geheim "https://amicloud.example.com/api.php?action=status"
+AC_SERVER=https://amicloud.example.com AC_USER=bob AC_PASS=geheim \
+    sh scripts/test_api.sh</pre>
+Web interface: <code>https://amicloud.example.com/web.php</code></li>
+</ol>
+
+<table>
+<tr><th>Constant in <code>config.php</code></th><th>Meaning</th></tr>
+<tr><td><code>AMICLOUD_TIMEZONE</code></td><td>time zone of all times given by the API (deliberately not UTC, default <code>Europe/Berlin</code>); should match <code>gmt_offset</code>/<code>dst</code> of the Amiga clients</td></tr>
+<tr><td><code>DB_HOST</code>, <code>DB_NAME</code>, <code>DB_USER</code>, <code>DB_PASS</code></td><td>database access</td></tr>
+<tr><td><code>STORAGE_PATH</code></td><td>absolute path of the storage directory, outside the web directory; a subfolder is created automatically for each user</td></tr>
+<tr><td><code>MAX_UPLOAD</code></td><td>largest file in bytes; choose <code>post_max_size</code> (and <code>memory_limit</code>) in <code>php.ini</code> to match</td></tr>
+<tr><td><code>AMICLOUD_ALLOW_HTTP</code></td><td>allows plain-text HTTP – only for a local test with <code>php -S</code>, never in production</td></tr>
+</table>
+
+<div class="callout"><strong>Note on PHP-FPM</strong><br>
+If PHP runs as FPM/CGI, Apache does not pass on the Basic Auth data by
+itself – every request then ends with 401. Remedy: <code>CGIPassAuth On</code>
+in the <code>&lt;Directory&gt;</code> block.</div>
+
+<h3 id="webui">The web interface</h3>
+
+<p>At <code>https://amicloud.example.com/web.php</code> the cloud can be
+used in the browser, similar to ownCloud:</p>
+<ul>
+<li>upload files (also whole folders and by drag and drop), rename, move,
+delete, download several as a ZIP</li>
+<li>search across all your own files, list <em>Zuletzt geändert</em>
+(Recently changed)</li>
+<li>details for every file with MD5, protection bits and the Amiga file
+comment, which can also be changed there</li>
+<li><strong>Public links</strong>: share a file or a folder, optionally with
+a password and an expiry date</li>
+<li><strong>Personal settings</strong>: display name, e-mail, password and
+app passwords</li>
+<li>for administrators: create <strong>users</strong>, set the storage
+quota, reset passwords, lock, delete</li>
+</ul>
+
+<h3 id="apppw">App passwords</h3>
+
+<p>Instead of the account password, <code>amicloud.cfg</code> should
+preferably contain a separate <strong>app password per device</strong>
+(<em>Persönliche Einstellungen → Geräte &amp; App-Passwörter</em> (Personal
+settings → Devices &amp; app passwords)). It has the form
+<code>xxxxx-xxxxx-xxxxx-xxxxx-xxxxx</code>, is shown only once (with
+ready-made lines for <code>amicloud.cfg</code>) and can be revoked
+individually if a device gets lost.</p>
+
+<h2 id="konfiguration">7. Configuration: amicloud.cfg</h2>
+
+<p>All AmiCloud programs read the same file. Every line has the form
+<code>schluessel=wert</code> (key=value); lines starting with <code>#</code> are
+comments.</p>
+
+<pre>server=https://amicloud.example.com
+user=bob
+pass=geheim
+#basepath=/
+#verify_ssl=1
+#debug=T:amicloud.log
+#gmt_offset=60
+#dst=0
+#timeout=120
+#cache_ttl=30</pre>
+
+<table>
+<tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
+<tr><td><code>server</code></td><td>– (required)</td><td>base URL of the server, without <code>/api.php</code></td></tr>
+<tr><td><code>user</code> / <code>username</code></td><td>– (required)</td><td>user name</td></tr>
+<tr><td><code>pass</code> / <code>password</code></td><td>– (required)</td><td>password (stored in plain text in the file) – preferably an <a href="#apppw">app password</a></td></tr>
+<tr><td><code>basepath</code></td><td><code>/</code></td><td>start directory on the server; paths without a leading <code>/</code> are relative to it</td></tr>
+<tr><td><code>verify_ssl</code></td><td><code>1</code></td><td><code>1</code> = verify the server certificate, <code>0</code> = do not verify (for testing only)</td></tr>
+<tr><td><code>debug</code></td><td>empty</td><td>only <code>AMICLOUD:</code> handler (<code>amicloud-worker</code>): destination for a detailed HTTP/TLS log, e.g. <code>T:amicloud.log</code> or <code>CON:0/0/640/200/AmiCloud Debug/CLOSE</code></td></tr>
+<tr><td><code>gmt_offset</code></td><td><code>0</code></td><td>Amiga only: offset of the system clock from UTC in minutes (CET = 60)</td></tr>
+<tr><td><code>dst</code></td><td><code>0</code></td><td>Amiga only: <code>1</code> = daylight saving time, adds 60 minutes</td></tr>
+<tr><td><code>timeout</code></td><td><code>120</code></td><td>network timeout in seconds: how long a connection may stay completely without data flow before it is considered broken. The duration of a transfer is not limited – a large file over a modem keeps going as long as data is flowing.</td></tr>
+<tr><td><code>cache_ttl</code></td><td><code>30</code></td><td>only <code>AMICLOUD:</code> handler: how many seconds a directory listing is cached; over a modem, 120 to 300 is worthwhile</td></tr>
+<tr><td><code>charset</code></td><td>(system)</td><td>Amiga only: character set of the file names, e.g. <code>ISO-8859-2</code> or <code>AmigaPL</code>; empty = character set of the system</td></tr>
+</table>
+<p><strong>Umlauts in file names (since 0.3):</strong> The server stores names in
+UTF-8, the Amiga in its own character set. All programs and the
+<code>AMICLOUD:</code> handler convert between them using <code>codesets.library</code>
+(version&nbsp;6 or later, Aminet <code>util/libs/codesets</code>). If it is missing,
+ISO-8859-1 is used. Characters that do not exist in the local character set
+(emoji, Chinese script) appear as <code>_</code>; the file remains reachable under
+that name, and the sync maps it back correctly.</p>
+
+<p><strong>Names that differ only in case:</strong> On the server,
+<code>abc</code> and <code>ABC</code> (also <code>Äpfel</code> and
+<code>äpfel</code>) can exist side by side; on the Amiga they would be one file.
+The handler then shows the first one (by character code) under its own name and
+the others as <code>abc_2</code>, <code>abc_3</code> and so on, before the
+extension (<code>x_2.info</code>); the same applies to two names that would both
+appear as <code>_</code>. Under these names they can be read, written, renamed
+and deleted. The sync, <code>get -r</code> and copying in the Commander (also on
+macOS and Windows) do not fetch such names, but report them.</p>
+
+<p><code>gmt_offset</code> and <code>dst</code> are evaluated by
+<code>amicloud-shell</code> and the <code>AMICLOUD:</code> handler. The Amiga
+clock knows no time zone; without matching values, the dates of files do not
+agree with the server. On the PC, both values are ignored.</p>
+
+<table>
+<tr><th>Program</th><th>Searched for (the first file found applies)</th></tr>
+<tr><td><code>amicloud</code>, <code>amicloud-shell</code>, <code>amicloud-sync</code> (Amiga)</td><td><code>-c &lt;datei&gt;</code>, otherwise <code>ENV:amicloud.cfg</code>, otherwise <code>amicloud.cfg</code> in the current directory</td></tr>
+<tr><td><code>amicloud</code>, <code>amicloud-shell</code>, <code>amicloud-sync</code> (PC)</td><td><code>-c &lt;datei&gt;</code>, otherwise <code>~/.amicloudrc</code> (Windows without MSYS: <code>amicloud.cfg</code> in the current directory)</td></tr>
+<tr><td><code>amicloud-commander</code> (MUI)</td><td><code>ENV:amicloud.cfg</code>, otherwise <code>amicloud.cfg</code> in the current directory</td></tr>
+<tr><td><code>amicloud-commander</code> (Qt)</td><td><code>~/.amicloudrc</code>, missing details via a dialog</td></tr>
+<tr><td><code>amicloud-worker</code> (<code>AMICLOUD:</code>)</td><td>only <code>ENV:amicloud.cfg</code>, once at startup</td></tr>
+<tr><td>AmiCloudPrefs</td><td><code>ENV:amicloud.cfg</code>, otherwise <code>ENVARC:amicloud.cfg</code></td></tr>
+</table>
+
+<p><code>ENV:</code> is empty after a reboot; for the settings to persist,
+the file also belongs in <code>ENVARC:</code> – AmiCloudPrefs does that with
+<em>Speichern</em> (Save). Command-line options
+(<code>-s</code>, <code>-u</code>, <code>-p</code>, <code>-d</code>,
+<code>-k</code>) take precedence over the values from the file.</p>
+
+<h2 id="prefs">8. AmiCloudPrefs <span class="platform-tag">Amiga</span></h2>
+
+<p>Usage: <code>SYS:Prefs/AmiCloudPrefs</code>. A GadTools window with the
+fields Server, Benutzer (User), Passwort (Password), Basis-Pfad (Base path),
+Zertifikat prüfen (Verify certificate), Debug-Ziel (Debug destination),
+GMT-Offset (Min) and Sommerzeit (Daylight saving time) – that is, all keys
+from <a href="#konfiguration">chapter 7</a>.</p>
+
+<table>
+<tr><th>Button</th><th>Effect</th></tr>
+<tr><td>Speichern (Save)</td><td>writes <code>ENVARC:amicloud.cfg</code> and <code>ENV:amicloud.cfg</code> (takes effect immediately and permanently)</td></tr>
+<tr><td>Benutzen (Use)</td><td>writes only <code>ENV:amicloud.cfg</code> (valid until the next reboot)</td></tr>
+<tr><td>Abbrechen (Cancel)</td><td>writes nothing</td></tr>
+</table>
+
+<p>If <code>ENV:</code> and <code>ENVARC:</code> differ, the status line
+shows a notice; the values from <code>ENV:</code> are then displayed. The
+<code>AMICLOUD:</code> handler reads the file only once at startup – changed
+settings only take effect there after a reboot.</p>
+
+<h2 id="amicloud">9. amicloud – command-line client <span class="platform-tag">Amiga + PC</span></h2>
+
+<pre>amicloud [Optionen] &lt;Befehl&gt; [Argumente]</pre>
+
+<table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td><code>-s &lt;url&gt;</code></td><td>server URL</td></tr>
+<tr><td><code>-u &lt;name&gt;</code></td><td>user name</td></tr>
+<tr><td><code>-p &lt;pass&gt;</code></td><td>password</td></tr>
+<tr><td><code>-d &lt;pfad&gt;</code></td><td>base path on the server (default <code>/</code>)</td></tr>
+<tr><td><code>-c &lt;datei&gt;</code></td><td>other configuration file</td></tr>
+<tr><td><code>-k</code></td><td>do not verify the certificate (for testing only)</td></tr>
+<tr><td><code>-v</code></td><td>detailed HTTP log to stderr (Amiga only)</td></tr>
+<tr><td><code>--help</code></td><td>short help</td></tr>
+</table>
+
+<table>
+<tr><th>Command</th><th>Meaning</th></tr>
+<tr><td><code>list [pfad]</code></td><td>list a directory</td></tr>
+<tr><td><code>get [-f] &lt;remote&gt; [lokal]</code></td><td>download a file; without a local name, under its own name into the current directory</td></tr>
+<tr><td><code>put [-f] &lt;lokal&gt; [remote]</code></td><td>upload a file; without a destination, under its own name into the base path</td></tr>
+<tr><td><code>del &lt;remote&gt;</code></td><td>delete a file or an empty directory</td></tr>
+<tr><td><code>info &lt;remote&gt;</code></td><td>show size, date, MD5 etc.</td></tr>
+<tr><td><code>mkdir &lt;pfad&gt;</code></td><td>create a directory</td></tr>
+<tr><td><code>rename &lt;alt&gt; &lt;neu&gt;</code></td><td>rename or move</td></tr>
+<tr><td><code>search &lt;muster&gt; [pfad]</code> (also <code>find</code>)</td><td>search recursively by name; one hit per line, directories with <code>/</code>; the default scope is the base path; at most 2000 hits</td></tr>
+<tr><td><code>quota</code> (also <code>df</code>)</td><td>show account and used storage</td></tr>
+<tr><td><code>version</code></td><td>show the version (without a server)</td></tr>
+</table>
+
+<p>Remote paths with a leading <code>/</code> are absolute; all others are
+relative to the base path. The MD5 checksum is verified during the transfer
+for <code>get</code> and <code>put</code>.
+Search patterns: <code>*</code>, <code>?</code> and the AmigaDOS form
+<code>#?</code>. Return code: 0 on success.</p>
+
+<pre>amicloud list /
+amicloud put S:Startup-Sequence /backup/Startup-Sequence
+amicloud get /backup/Startup-Sequence RAM:ss
+amicloud mkdir /archiv
+amicloud rename /backup/Startup-Sequence /archiv/ss-alt
+amicloud info /archiv/ss-alt
+amicloud search '#?.txt' /
+amicloud -s https://amicloud.example.com -u bob -p geheim list</pre>
+
+<div class="callout"><strong>Overwriting</strong><br>
+If the destination already exists (for <code>put</code> on the server, for
+<code>get</code> locally), both ask first
+(<code>'/bericht.txt' already exists on the server. Overwrite? [j/N]</code>);
+only <code>y</code> overwrites. With <code>-f</code> (also
+<code>--force</code>, or <code>FORCE</code> directly after
+<code>get</code>/<code>put</code>) files are overwritten without asking.
+Without input (e.g. in scripts) nothing is overwritten and
+<code>amicloud</code> exits with return code 1 – so use <code>-f</code> in
+scripts. For this, <code>put</code> queries the server one extra time; if
+that is not possible (network or server error), nothing is transferred. If
+the destination on the server is a directory, <code>put</code> aborts: give
+the full destination path including the file name.</div>
+
+<p>Destination name: without a destination, <code>put</code> uses the part
+after the last <code>/</code> or <code>:</code> – <code>DH0:bericht.txt</code>
+becomes <code>/bericht.txt</code>, and so does
+<code>DH0:texte/bericht.txt</code>. Only a path without a file name (e.g.
+<code>DH0:</code>) is rejected.</p>
+
+<h2 id="shell">10. amicloud-shell – interactive shell <span class="platform-tag">Amiga + PC</span></h2>
+
+<p><code>amicloud-shell [Optionen]</code> – options as for
+<code>amicloud</code> (<code>-s -u -p -d -c -k -v --help</code>). After
+starting, the shell shows the server, server version, user, and the remote
+and local directories, and waits for commands. Cursor up/down repeats
+earlier input of the session.</p>
+
+<table>
+<tr><th>Command</th><th>Meaning</th></tr>
+<tr><td><code>help</code></td><td>overview</td></tr>
+<tr><td><code>pwd</code> / <code>lpwd</code></td><td>show remote / local directory</td></tr>
+<tr><td><code>cd [pfad]</code></td><td>change remote directory (without a path: back to the base path)</td></tr>
+<tr><td><code>lcd [pfad]</code></td><td>change local directory (without a path: back to the start directory); <code>..</code> one level up, <code>:</code> or <code>\</code> root</td></tr>
+<tr><td><code>ls</code>|<code>dir</code>|<code>list [pfad] [-n|-s|-d|-m]</code></td><td>list remote directory</td></tr>
+<tr><td><code>lls</code>|<code>ldir</code>|<code>llist [pfad] [-n|-s|-d|-m]</code></td><td>list local directory</td></tr>
+<tr><td><code>get [-r] [-f] &lt;remote/muster&gt; [lokal]</code></td><td>download (asks before overwriting)</td></tr>
+<tr><td><code>put [-r] [-f] &lt;lokal/muster&gt; [remote]</code></td><td>upload (asks before overwriting)</td></tr>
+<tr><td><code>del</code>|<code>rm</code>|<code>delete [-r|-f] &lt;pfad&gt;</code></td><td>delete</td></tr>
+<tr><td><code>mkdir</code>|<code>makedir &lt;pfad&gt;</code></td><td>create a directory</td></tr>
+<tr><td><code>rename</code>|<code>mv &lt;alt&gt; &lt;neu&gt;</code></td><td>rename / move</td></tr>
+<tr><td><code>info</code>|<code>stat &lt;pfad&gt;</code></td><td>show metadata</td></tr>
+<tr><td><code>search</code>|<code>find &lt;muster&gt; [pfad]</code></td><td>search recursively, default: current remote directory</td></tr>
+<tr><td><code>md5 &lt;remote&gt;</code> / <code>lmd5 &lt;lokal&gt;</code></td><td>MD5 of a file on the server / locally</td></tr>
+<tr><td><code>quota</code>|<code>df</code></td><td>show account and used storage</td></tr>
+<tr><td><code>history [clear]</code></td><td>show / clear the command history</td></tr>
+<tr><td><code>quit</code>|<code>exit</code>|<code>bye</code></td><td>quit</td></tr>
+</table>
+
+<p>List options: <code>-n</code> names only, <code>-s</code> with size,
+<code>-d</code> with date, <code>-m</code> with MD5 (locally recomputed every
+time); without an option: name, size, date and type. Equivalent are
+<code>-r</code>, <code>--recursive</code>, <code>RECURSIVE</code>,
+<code>ALL</code> (recursive) as well as <code>-f</code>, <code>--force</code>,
+<code>FORCE</code> (without asking: delete or overwrite). Patterns
+(<code>*</code> <code>?</code> <code>#?</code>) are allowed with
+<code>get</code> and <code>put</code>. On the Amiga, <code>lcd ..</code>
+means the same as <code>lcd /</code>. Commands can also be read from a file:
+<code>amicloud-shell &lt;befehle.txt</code>.</p>
+
+<p><strong>Overwriting:</strong> <code>get</code> and <code>put</code>
+ask before they replace an existing file. For a single file,
+<code>y</code> or <code>n</code> is enough. With patterns and <code>-r</code>,
+the shell shows size, date and – if known – whether the content is
+identical, and offers: <code>y</code> overwrite, <code>n</code> skip,
+<code>a</code> overwrite all remaining, <code>s</code> skip all remaining,
+<code>c</code> cancel the whole operation; just pressing Return skips. With
+<code>-f</code> files are overwritten without asking. If the shell reads its
+commands from a file, no answer is possible: then nothing is overwritten
+(single file: no, pattern/<code>-r</code>: abort), and the shell points to
+<code>-f</code>.</p>
+
+<pre>/&gt; cd archiv
+/archiv&gt; lcd RAM:
+/archiv&gt; get -r fotos
+/archiv&gt; put #?.txt
+/archiv&gt; ls -d
+/archiv&gt; quit</pre>
+
+<h2 id="amicloud-sync">11. amicloud-sync – synchronizing folders <span class="platform-tag">Amiga + PC</span></h2>
+
+<pre>amicloud-sync [Optionen] &lt;lokaler-ordner&gt; &lt;remote-ordner&gt;</pre>
+
+<table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td><code>-s</code>, <code>-u</code>, <code>-p</code>, <code>-c</code></td><td>as for <code>amicloud</code></td></tr>
+<tr><td><code>-k</code></td><td>do not verify the certificate (for testing only)</td></tr>
+<tr><td><code>-n</code></td><td>dry run: shows what would happen, changes nothing</td></tr>
+<tr><td><code>-f</code>, <code>FORCE</code></td><td>deletes without asking, even many files at once (for scripts, since 0.3)</td></tr>
+<tr><td><code>--help</code></td><td>short help</td></tr>
+</table>
+
+<p>amicloud-sync synchronizes a local folder once, in both directions, with a
+folder on the server and then exits – it is not a background service. This
+is how it decides:</p>
+<ul>
+<li>changed on one side only → transferred to the other side</li>
+<li>changed identically on both sides → nothing to do</li>
+<li>changed differently on both sides → <strong>conflict</strong> (since 0.3):
+both versions are kept. The version from the server keeps the name, the
+local one becomes the <em>conflict copy</em> <code>Name_KJJMMTT-HHMM.ext</code>
+(e.g. <code>brief_K261031-2237.txt</code>) and is uploaded as well.
+If both versions have identical content, nothing happens.</li>
+<li>deleted on one side, changed on the other → the changed version is
+transferred to the other side again; nothing that was changed is lost</li>
+<li>file on one side, folder with the same name on the other side → the
+file becomes a conflict copy, the folder stays</li>
+<li>deleted on one side, unchanged on the other → the deletion is
+transferred</li>
+</ul>
+<p>amicloud-sync remembers the state of the last sync in the file
+<code>.amicloudsync</code> in the local folder. On the first sync, missing
+folders are created on both sides (not during a dry run).
+Return code 1 if errors occurred, otherwise 0.</p>
+<h4>Protection against data loss (since 0.2)</h4>
+<ul>
+<li>If a folder on one side cannot be read (network error, locked folder),
+the sync aborts before it changes anything.</li>
+<li>Ctrl-C aborts after the current transfer. An aborted sync deletes
+nothing; the next one does the rest.</li>
+<li>If the folder on the server has disappeared (e.g. renamed), it is not
+recreated empty; the sync aborts.</li>
+<li>If <code>.amicloudsync</code> belongs to a different server, user or
+server folder, the saved state is discarded. The sync then only merges and
+deletes nothing.</li>
+<li>A folder is only deleted if everything in it is deleted too. If there
+is something new inside, it is recreated.</li>
+<li>Files that are changed during the sync are neither overwritten nor
+deleted.</li>
+<li>A file is only uploaded if the file on the server is still the one seen
+during the sync. Otherwise the file stays until the next sync, which keeps
+both versions.</li>
+<li>Names that differ only in case (also Ä/ä), and names that are too long
+for the file system (classic FFS: 30 characters), are skipped and
+reported.</li>
+<li>Never synced are <code>.DS_Store</code>, <code>._*</code>,
+<code>Thumbs.db</code>, <code>desktop.ini</code>, <code>~$*</code>,
+<code>*.part</code> as well as names with a backslash or control
+characters.</li>
+</ul>
+<p><strong>Many deletions at once (since 0.3):</strong> If a sync would
+delete more than 20 entries <em>and</em> more than half of the last state on
+one side (e.g. because a folder was emptied by mistake), it asks first. If
+you say no, you keep the files: the next sync copies them back to the
+emptied side. In a dry run (<code>-n</code>) there is a warning instead. In
+scripts without asking: <code>-f</code> or <code>FORCE</code> (before or
+after the folders).</p>
+<p>The summary line also counts conflict copies (“1 Konfliktkopie(n)” (1
+conflict copy/copies)) and deletions that were not carried out (“20
+Loeschung(en) zurueckgehalten” (20 deletion(s) held back)).</p>
+<p>Local files get the local time according to <code>gmt_offset</code> and
+<code>dst</code> from <code>amicloud.cfg</code> (daylight saving time is
+switched by hand).</p>
+<p><strong>Faster with large folders (since 0.3):</strong> If something has
+changed on the server, the sync now fetches only the list of changes since
+the last time instead of querying every folder individually. Every 20th sync
+still reads everything, as does a sync after a conflict, after a pause of
+more than 30 days or when the server folder itself was renamed. This requires
+the server with <code>migrate_006.sql</code> or later.</p>
+<p><strong>Virus check (since 0.3, optional):</strong> If <code>xvs.library</code>
+is installed (Aminet <code>util/virus</code>), the sync, the command line, the
+shell and the file manager check every file up to 2&nbsp;MB before uploading and
+before storing a download. An infected file is neither transferred nor deleted,
+but reported as an error with the name of the virus. Without the library, no
+check takes place.</p>
+
+<pre>amicloud-sync -n Work:Texte /texte      ; look first
+amicloud-sync Work:Texte /texte         ; then synchronize</pre>
+
+<h3 id="desktop">AmiCloud Desktop – background sync <span class="platform-tag">macOS</span></h3>
+<p>Like the ownCloud client, AmiCloud Desktop syncs a folder in the
+background. It sits as a cloud icon in the menu bar and uses the same sync
+as <code>amicloud-sync</code>, with all the protection rules above (conflict
+copies, confirmation before many deletions). It runs on Macs with Apple
+silicon, macOS&nbsp;26 or later. The program is not part of the Aminet
+archive; a public download will follow with the release on GitHub, Windows
+and Linux later.</p>
+<ul>
+<li><strong>Setup:</strong> On the first start, an assistant asks for the
+server address, user and app password (the button “App-Passwort im Browser
+anlegen” (Create app password in browser) opens the matching page of the web
+interface), the local folder (default <code>~/AmiCloud</code>) and the
+selection.</li>
+<li><strong>Selection:</strong> A start folder on the server (default
+<code>/</code>) and below it a tree with checkboxes. What is stored is what is
+<em>deselected</em>; new server folders are therefore included automatically.
+If you deselect a folder that already exists on the Mac, the program asks:
+move it to the Trash or keep it (then it is no longer synced). On the server
+it stays in any case. A folder selected again later is merged as in the first
+sync; nothing is deleted in the process.</li>
+<li><strong>Menu:</strong> status and current transfer, “Jetzt abgleichen”
+(Sync now), “Pause”/“Fortsetzen” (Pause/Resume) (also halts a running
+transfer; the rest follows afterwards), “Ordner öffnen” (Open folder), “Im
+Browser öffnen” (Open in browser), “Aktivität …” (Activity …) (all actions,
+conflicts and errors), “Einstellungen …” (Settings …) (account, folder and
+selection, interval between syncs, limits for the confirmation before
+deleting).</li>
+<li><strong>Rejected login:</strong> If the server rejects the app password
+(e.g. because it was revoked), the program stops trying until a new one has
+been entered. That way the server's login throttling does not lock the
+account for the other devices, the Amiga included.</li>
+<li><strong>Password:</strong> The app password is stored in a separate file
+that only the user can read (<code>~/Library/Preferences/AmiCloud/AmiCloud
+Desktop/credentials</code>), not in the keychain.</li>
+</ul>
+<ul>
+<li><strong>When it syncs:</strong> a few seconds after a change in the local
+folder, and also on a schedule (default every 5&nbsp;minutes), so that
+changes on the server arrive.</li>
+<li><strong>Trash:</strong> What the sync deletes on the Mac because it was
+deleted on the server goes to the Trash, a whole folder as one unit. If that
+is not possible, nothing is deleted; an error is reported instead.</li>
+<li><strong>Start at login:</strong> Einstellungen → Abgleich → “Bei der
+Anmeldung starten” (Settings → Sync → Start at login). macOS may ask for
+permission under System Settings → General → Login Items.</li>
+<li><strong>Installation:</strong> Open <code>AmiCloud-Desktop-0.7.dmg</code>
+and drag the program to “Applications”. It is not notarized by Apple: on the
+first start, choose “Open Anyway” under System Settings → Privacy &amp;
+Security.</li>
+</ul>
+
+<h2 id="commander">12. amicloud-commander – file manager</h2>
+
+<p>A file manager with two panels side by side. Using its switch, each panel
+shows either local files (<em>Local</em>) or the cloud
+(<em>AmiCloud</em>). The panel clicked last is the active one.</p>
+
+<h3>MUI version <span class="platform-tag">Amiga</span></h3>
+
+<p>Usage: <code>amicloud-commander [-v]</code> (requires MUI&nbsp;3.8).
+Server and credentials come from <code>ENV:amicloud.cfg</code> (otherwise
+<code>amicloud.cfg</code> in the current directory); if
+<code>server</code>, <code>user</code> or <code>pass</code> is missing there,
+the Commander reports this and quits. At startup the left panel shows the
+current directory, the right one the base path in the cloud.</p>
+
+<table>
+<tr><th>Key/button</th><th>Action</th></tr>
+<tr><td>F2</td><td>Reload (“Neu laden”)</td></tr>
+<tr><td>F3</td><td>Info on the selected entry</td></tr>
+<tr><td>F4</td><td>Search: pattern (<code>*</code> <code>?</code> <code>#?</code>), recursively from the path of the active panel; hits in a separate window, double-click or “Gehe zu” (Go to) jumps there</td></tr>
+<tr><td>F5</td><td>Copy to the other panel (multiple selection possible)</td></tr>
+<tr><td>F6</td><td>Move the selected entry to the other panel – only between Local and AmiCloud, with confirmation</td></tr>
+<tr><td>F7</td><td>Create a directory</td></tr>
+<tr><td>F8</td><td>Delete the selected entry, with confirmation; directories in the cloud including their contents, local ones only if empty</td></tr>
+<tr><td>F10</td><td>Quit (“Beenden”)</td></tr>
+<tr><td>Menu Projekt (Project)</td><td>Über AmiCloud Commander… (About AmiCloud Commander…) (Amiga-?), Prüfsumme anzeigen (Show checksum) (Amiga-M, MD5 of the selection), Umbenennen (Rename) (Amiga-R), Suchen… (Search…) (Amiga-S), Beenden (Quit) (Amiga-Q)</td></tr>
+</table>
+
+<p>Normally the Commander prints nothing to the console. For
+troubleshooting: <code>-v</code> when starting from the shell, or, when
+starting from the Workbench, the tooltype <code>DEBUG</code> in the icon. The
+MUI version has seen little testing on real hardware so far.</p>
+
+<h3>Qt version <span class="platform-tag">PC</span></h3>
+
+<p>Usage: <code>amicloud-commander [-v|--verbose]</code>. Reads
+<code>~/.amicloudrc</code>; if details are missing, a connection dialog asks
+for them (without saving). Same function keys F2–F10 (in addition,
+<kbd>Tab</kbd> switches the panel, <kbd>Entf</kbd> (Del) deletes, <kbd>Esc</kbd>
+quits). Differences:</p>
+<ul>
+<li><strong>F6</strong> moves between Local and AmiCloud (with confirmation)
+and renames when both panels show the same source.</li>
+<li><strong>F4</strong> additionally asks for the search scope (current
+folder or everything) and whether folders are included in the search.</li>
+<li>Menus: <em>Ansicht</em> (View) (Versteckte Dateien ausblenden (Hide
+hidden files)), <em>Extras</em> (Tools) (Prüfsumme anzeigen (Show checksum),
+Suchen… (Search…)), <em>Hilfe</em> (Help) (Über AmiCloud Commander… (About
+AmiCloud Commander…)).</li>
+</ul>
+
+<h3>Common to both</h3>
+<ul>
+<li>If a file already exists when copying, a requester shows size, date and
+MD5 of both sides; the choices are Überschreiben (Overwrite), Überspringen
+(Skip), Alle überschreiben (Overwrite all), Alle überspringen (Skip all) and
+Abbruch (Cancel).</li>
+<li>Running transfers show a progress bar with an Abbrechen (Cancel)
+button.</li>
+<li>The status line shows the used cloud storage (queried again at most every
+30&nbsp;seconds).</li>
+<li>Copying from cloud to cloud is not possible.</li>
+</ul>
+
+<h2 id="handler">13. AMICLOUD: handler – the cloud as a volume <span class="platform-tag">Amiga</span></h2>
+
+<p>The handler turns your own cloud area into an AmigaDOS volume
+<code>AMICLOUD:</code>; on the Workbench it appears as the volume
+<code>AmiCloud</code>. Installation: <code>amicloud-handler</code> and
+<code>amicloud-worker</code> to <code>L:</code>, the DOSDriver
+<code>AMICLOUD</code> to <code>DEVS:DOSDrivers/</code>, plus a complete
+<code>ENV:amicloud.cfg</code> (<a href="#installation">chapter 3</a>).</p>
+
+<pre>Mount AMICLOUD:          ; immediately (otherwise automatically at the next system start)
+Dir AMICLOUD:
+MakeDir AMICLOUD:Texte
+Copy DH0:bericht.txt AMICLOUD:Texte/
+Copy AMICLOUD:Texte/bericht.txt RAM:
+Rename AMICLOUD:Texte/bericht.txt AMICLOUD:Texte/alt.txt
+Protect AMICLOUD:Texte/alt.txt +p
+FileNote AMICLOUD:Texte/alt.txt "Mein Kommentar"
+SetDate AMICLOUD:Texte/alt.txt today
+Delete AMICLOUD:Texte ALL</pre>
+
+<p><strong>What works:</strong> reading, writing, creating, deleting and
+renaming files and directories, protection bits, file comments (up to 79
+characters), setting dates, Workbench windows on
+<code>AmiCloud</code>.</p>
+
+<p><strong>How it works:</strong> The handler itself
+(<code>amicloud-handler</code>) only answers the DOS packets. All the network
+work is done by a second process, <code>amicloud-worker</code>, which the
+handler starts from <code>L:</code> when mounting (it waits up to
+30&nbsp;seconds for it). The worker reads <code>ENV:amicloud.cfg</code> once
+at startup and only establishes the network connection with the first
+request – mounting at boot time therefore works even if the TCP/IP stack
+starts later. Directory listings are cached for 30&nbsp;seconds
+(<code>cache_ttl</code>). When reading, the handler fetches only the parts of
+a file that a program actually reads – if the Workbench shows “Alle Dateien”
+(All files), a file without an icon costs only 4&nbsp;KB, not its whole size.
+When a file is changed, it loads it completely into memory and uploads it
+again when it is closed.</p>
+
+<h4>Limits</h4>
+<ul>
+<li>No unmounting: <code>AMICLOUD:</code> stays mounted until the next reboot.
+New program versions and changed settings only take effect after it.</li>
+<li>Requests to the server run one after another. During a slow transfer,
+<code>AMICLOUD:</code> still answers everything that works without the server:
+<code>Info</code>, reading and writing files that are already open, contents
+of recently read directories. Everything else waits until the transfer has
+finished.</li>
+<li>If no data flows for <code>timeout</code> seconds (default 120) or the
+connection breaks, the request fails with “No disk present”; DOS then offers
+<em>Wiederholen</em> (Retry). The worker itself resumes aborted downloads at
+the point where they broke off. A running transfer can be aborted with
+<code>Break</code> (<code>Status</code> shows the number of
+<code>amicloud-worker</code>).</li>
+<li>If uploading fails when a changed file is closed, <code>Close()</code>
+reports an error, and the content is kept in
+<code>T:AmiCloud-unsaved/</code> – so nothing is lost.</li>
+<li>A non-empty directory cannot be deleted directly;
+<code>Delete … ALL</code> works (DOS deletes entry by entry).</li>
+<li><code>Info AMICLOUD:</code> shows the usage of your own account: with a
+storage quota, its size, otherwise used plus free space on the server. The
+figures arrive with the next directory read and are up to 30&nbsp;seconds
+old; before that (and with older servers) a fixed capacity is shown. Some old
+programs compute the free space in 32&nbsp;bits and show more than
+4&nbsp;GB incorrectly.</li>
+<li>When the quota is full, writing fails with “Disk full”.</li>
+<li>One volume, no disk change, no formatting, no renaming of the
+volume.</li>
+<li>Changing a file needs as much free memory as the file is large (reading
+alone does not).</li>
+<li>A file named <code>debuglog</code> in the root directory of the cloud
+cannot be reached via <code>AMICLOUD:</code> (the name is reserved for
+diagnostics, see <a href="#fehlersuche">Troubleshooting</a>).</li>
+</ul>
+
+<h2 id="fehlersuche">14. Troubleshooting</h2>
+
+<table>
+<tr><th>Problem</th><th>Remedy</th></tr>
+<tr><td>“server URL required”, “username required”, “password required”</td><td>The configuration is missing or incomplete: check <code>ENV:amicloud.cfg</code> or <code>~/.amicloudrc</code>; on the Amiga, start AmiCloudPrefs and choose <em>Speichern</em> (Save).</td></tr>
+<tr><td>“network initialisation failed”</td><td>The TCP/IP stack is not running (<code>bsdsocket.library</code> is missing) or AmiSSL&nbsp;6 is not installed. With <code>-v</code>, <code>amicloud</code> and <code>amicloud-shell</code> on the Amiga show where it fails.</td></tr>
+<tr><td>Certificate errors</td><td>Check the Amiga's clock (a wrong date makes certificates invalid) as well as the AmiSSL installation including the CA certificates. For testing only: <code>-k</code> or <code>verify_ssl=0</code>.</td></tr>
+<tr><td>Login rejected (401)</td><td>Check user name/password – was the app password revoked or the account locked? On the server side with PHP-FPM: <code>CGIPassAuth On</code> (<a href="#server">chapter 6</a>). <code>AMICLOUD:</code> then reports “Disk not validated”.</td></tr>
+<tr><td>“Zu viele Fehlversuche” (Too many failed attempts) (429)</td><td>After 5 failed logins the server blocks for 15&nbsp;minutes. Usually another device still has an old password in <code>amicloud.cfg</code>.</td></tr>
+<tr><td>“Quota exceeded” (507)</td><td>Storage quota full: <code>amicloud quota</code> shows the usage; delete files or ask the administrator.</td></tr>
+<tr><td>File dates are wrong</td><td>Set <code>gmt_offset</code>/<code>dst</code> to match the Amiga's clock and compare them with the server's <code>AMICLOUD_TIMEZONE</code>.</td></tr>
+<tr><td><code>Mount AMICLOUD:</code> fails</td><td>Is <code>amicloud-worker</code> in <code>L:</code>? The handler waits up to 30&nbsp;seconds for the worker.</td></tr>
+<tr><td><code>AMICLOUD:</code> does not behave as expected</td><td>Add e.g. <code>debug=T:amicloud.log</code> to <code>ENV:amicloud.cfg</code>, reboot, trigger the error and look at the log – the worker logs every step from opening the libraries to the HTTP request. In addition, <code>Type AMICLOUD:debuglog</code> shows the log of the handler side.</td></tr>
+<tr><td>Commander does not start</td><td>Is MUI&nbsp;3.8 installed? Is the configuration complete? For troubleshooting, start it from the shell with <code>-v</code>.</td></tr>
+<tr><td>Slow connection (modem), transfers break off</td><td>All timeouts only apply when no data flows at all. If it still breaks off, set <code>timeout=300</code> in <code>amicloud.cfg</code>. Aborted downloads are resumed where they broke off, not restarted. <kbd>Ctrl-C</kbd> aborts a running transfer in <code>amicloud</code>, <code>amicloud-shell</code> and <code>amicloud-sync</code>. For <code>AMICLOUD:</code>, <code>cache_ttl=300</code> is worthwhile. On the server side: <code>INSTALL.md</code> in the server package, section “Langsame Clients” (Slow clients).</td></tr>
+<tr><td>Arrow keys do not work in <code>amicloud-shell</code></td><td>The shell needs an interactive console window; with input from a file or pipe there is no line editing.</td></tr>
+</table>
+
+<h3 id="dateinamen">Long file names (FFS: 30 characters)</h3>
+<p>The classic Amiga file system (FFS and OFS) stores at most <strong>30&nbsp;characters</strong> per file or folder name. It truncates longer names without warning – when creating and when opening. Two files with the same beginning thus end up in the same file, and the extension is lost. An icon needs five more characters (<code>.info</code>): a file with an icon should have at most 25&nbsp;characters on FFS.</p>
+<ul>
+<li><code>amicloud get</code>, <code>amicloud-shell</code>, <code>amicloud-sync</code> and the Commander check beforehand how long the names are that the destination volume can store. Whatever does not fit is skipped and reported; existing files remain untouched. With a short destination name it works anyway: <code>amicloud get /Ein_sehr_langer_Dateiname_2026.txt Kurz.txt</code></li>
+<li><code>AMICLOUD:</code> shows names up to 106&nbsp;characters. Longer server names do not appear there, and a new name over 106&nbsp;characters is rejected. If you use <code>Copy</code> to copy from <code>AMICLOUD:</code> to an FFS volume, you get FFS's truncation.</li>
+</ul>
+<p><strong>Amiga mode on the server:</strong> An account in Amiga mode does not create new names over 30&nbsp;characters – not from the PC or the web interface either. Existing files stay as they are and can still be overwritten, deleted and synced. New accounts start in Amiga mode. If you need long names, tick the box <em>Lange Dateinamen erlauben</em> (Allow long file names) in the web interface under <em>Persönliche Einstellungen → Dateinamen</em> (Personal settings → File names) (administrators: <code>amicloud-admin.php user:longnames &lt;name&gt; on</code>). As long as Amiga mode is on, the sync does not upload new long names but reports them.</p>
+<p><strong>Long names on the Amiga:</strong> As of AmigaOS&nbsp;3.2, FFS supports long names (up to 107&nbsp;characters) if the partition is formatted with the file system type <code>DOS\7</code> (or <code>DOS\6</code>). SFS and PFS3 also support long names. The programs detect this themselves and then use the full length.</p>
+
+<h2 id="deinstallation">15. Uninstallation</h2>
+
+<p>Amiga: in the installation drawer, <code>Execute Uninstall-AmiCloud</code>.
+The script deletes the programs from <code>C:</code>, <code>SYS:Tools</code>,
+<code>SYS:Prefs</code> and <code>L:</code>, the DOSDriver and
+<code>HELP:AmiCloud.guide</code>; the configuration only after asking. A
+mounted <code>AMICLOUD:</code> only disappears with the next reboot. By
+hand:</p>
+
+<pre>Delete C:amicloud C:amicloud-shell C:amicloud-sync
+Delete SYS:Tools/amicloud-commander SYS:Prefs/AmiCloudPrefs
+Delete L:amicloud-handler L:amicloud-worker
+Delete DEVS:DOSDrivers/AMICLOUD HELP:AmiCloud.guide
+Delete ENV:amicloud.cfg ENVARC:amicloud.cfg     ; only if wanted</pre>
+
+<p>PC: delete <code>amicloud</code>, <code>amicloud-shell</code>,
+<code>amicloud-sync</code>, <code>amicloud-commander</code> from the
+installation directory and, if applicable, <code>~/.amicloudrc</code>.</p>
+
+<h2 id="bauen">16. Building from source</h2>
+
+<p>The sources are on GitHub: <a href="https://github.com/dangelrk/AmiCloud">github.com/dangelrk/AmiCloud</a>; the Amiga programs are also available as an archive on Aminet. The shared libraries live in the project
+AmiCloudCore, which is included as the
+Git submodule <code>core/</code>. All details are in
+<code>docs/BUILD.md</code>.</p>
+
+<pre>git clone --recurse-submodules https://github.com/dangelrk/AmiCloud.git
+cd AmiCloud
+make pc                   # PC: amicloud, amicloud-shell, amicloud-sync (libcurl)
+make qt                   # PC: Qt Commander (Qt 6, CMake)
+export VBCC=/pfad/zu/vbcc
+make amiga                # Amiga programs via vbcc -> bin/amiga/
+make dist-amiga           # installation drawer build/dist/AmiCloud/</pre>
+
+<p>Natively on the Amiga (vbcc, AmiSSL, Roadshow and MUI SDKs), run
+<code>Execute Build-Amiga</code> in the project directory; the SDK paths are
+set at the top of the script (<code>AMISSL_INC</code>, <code>NET_INC</code>,
+<code>MUI_INC</code>) or via the assigns <code>AmiSSL:</code>,
+<code>NetInclude:</code>, <code>MUI:</code>. The script has not yet been
+tested on real hardware.</p>
+
+<h2 id="api">17. API quick reference and security</h2>
+
+<p>Complete reference: <code>api/API.md</code> in the server package. Base URL
+<code>https://amicloud.example.com/api.php</code>, HTTP Basic Auth with every
+request. Responses: <code>{"status":"ok",…}</code> or
+<code>{"status":"error","code":N,"message":"…"}</code>;
+<code>download</code> returns the raw data.</p>
+
+<table>
+<tr><th>Action</th><th>Meaning</th></tr>
+<tr><td><code>status</code></td><td>version, server time, change counter, account and storage quota</td></tr>
+<tr><td><code>list</code></td><td>list a directory including protection bits, comment, MD5</td></tr>
+<tr><td><code>download</code></td><td>download a file (also partial ranges with <code>offset</code>/<code>length</code>)</td></tr>
+<tr><td><code>upload</code></td><td>upload a file (POST body, optional <code>md5=</code>, 422 on mismatch)</td></tr>
+<tr><td><code>delete</code></td><td>delete (<code>recursive=1</code> for non-empty directories)</td></tr>
+<tr><td><code>info</code></td><td>metadata of a file or a directory</td></tr>
+<tr><td><code>mkdir</code>, <code>rename</code></td><td>create a directory, rename/move</td></tr>
+<tr><td><code>setcomment</code>, <code>setprotect</code>, <code>setdate</code></td><td>set file comment, protection bits, modification date</td></tr>
+<tr><td><code>search</code></td><td>search names recursively (<code>*</code> <code>?</code> <code>#?</code>), at most 2000 hits</td></tr>
+<tr><td><code>changes</code></td><td>changes since a counter value</td></tr>
+</table>
+
+<ul>
+<li>HTTPS enforced (except in the local test mode <code>AMICLOUD_ALLOW_HTTP</code>),
+certificate verification in the clients on by default</li>
+<li>account passwords stored in the database only as a bcrypt hash, app
+passwords as SHA-256; after 5 failed attempts a 15-minute lockout (429)</li>
+<li>public links always deliver files as a download (never rendered in the
+browser), stay within the shared folder and end on expiry or when the owner
+is locked</li>
+<li>storage directory outside the web directory, every user in their own
+subfolder; paths with <code>..</code> and special characters are
+rejected</li>
+<li><code>.htaccess</code> blocks <code>config.php</code>, <code>includes/</code>,
+<code>sql/</code> and <code>bin/</code></li>
+<li>web interface: session cookie only over HTTPS, <code>SameSite=Strict</code>,
+CSRF token in all forms</li>
+<li>on the client side, the password is stored in plain text in
+<code>amicloud.cfg</code> or <code>~/.amicloudrc</code> – protect the file
+accordingly and use a revocable app password</li>
+</ul>
+
+<h2 id="lizenz">18. License</h2>
+
+<p>AmiCloud – Copyright © 2026 Ronny Krueger.</p>
+<p>AmiCloud is free software. You may redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version&nbsp;3 of the License or (at your option) any later
+version.</p>
+<ul>
+<li>You may use, copy and redistribute the program.</li>
+<li>You may modify it and redistribute modified versions.</li>
+<li>Anyone who redistributes it must include the source code or make it
+available, again under the GPL.</li>
+<li>There is <strong>no warranty</strong>, to the extent permitted by
+law.</li>
+</ul>
+<p>Only the English license text in the file <code>LICENSE</code> is
+authoritative. The included JSON parser
+<a href="https://github.com/kgabis/parson">Parson</a> (© Krzysztof Gabis)
+is under the MIT license; its text is in the installation drawer as
+<code>THIRD-PARTY-NOTICES</code>.</p>
+
+<h2 id="autor">19. Author and contact</h2>
+
+<p>AmiCloud was written by Ronny Krueger. Bug reports
+and suggestions: <a href="mailto:amitools@planet-rk.de">amitools@planet-rk.de</a>. Sources and bug reports: <a href="https://github.com/dangelrk/AmiCloud">github.com/dangelrk/AmiCloud</a>.</p>
+<p>Related projects:
+AmiCloudCore (shared libraries),
+AmiOwnCloud (OwnCloud/Nextcloud via WebDAV),
+AmiVCS (version control).</p>
+
+<h2 id="historie">20. Version history</h2>
+
+<dl>
+<dt><strong>Programs 0.12 (13.12.2026)</strong></dt>
+<dd>Built with AmiSSL 6.2 (OpenSSL 4); now requires AmiSSL 6.2 or newer. With an older AmiSSL the programs report “AmiSSL 6 required (installed AmiSSL is too old)”. Manual also in English (<code>AmiCloud_english.guide</code>, <code>AmiCloud-Manual.html</code>); the Installer asks which language it should install. When updating from 0.8–0.10 to 0.11, the old manual stayed in <code>HELP:</code> because the Installer considered it newer – fixed.</dd>
+<dt><strong>Programs 0.11 (19.11.2026)</strong></dt>
+<dd>Classic FFS stores only 30 characters per name: <code>amicloud get</code>, <code>get</code> and <code>mget</code> in the shell, and the Commander now skip names that are too long with a message instead of silently truncating them (previously this could overwrite a different file). <code>amicloud-sync</code> skips and reports files whose names are too long for the Amiga volume; the dry run (<code>-n</code>) already shows this beforehand. <code>AMICLOUD:</code> rejects names over 106 characters instead of creating or displaying them truncated; if Amiga mode is on at the server, it reports a new name that is too long right away as an invalid name instead of “Objekt nicht gefunden” (Object not found). Server: Amiga mode per account, new names at most 30 characters (web interface “Dateinamen” (File names)); requires the database migration <code>migrate_007</code>, see <code>UPDATE.md</code> in the drawer Server. Now requires AmiSSL 5.27 or newer.</dd>
+<dt><strong>Programs 0.10 (08.11.2026)</strong></dt>
+<dd>All windows of the Amiga programs (Commander, AmiCloudPrefs) remember their position. Commander (MUI): the selection in the active panel is clearly visible again. If TLS fails because of a wrong Amiga clock (e.g. empty RTC battery), the message states the time and asks you to check it.</dd>
+<dt><strong>Programs 0.9 (07.11.2026)</strong></dt>
+<dd><code>AMICLOUD:</code> now also creates empty files on the server: <code>Copy</code> of an empty file previously created nothing at all, and a file emptied with <code>MODE_NEWFILE</code> kept its old content on the server. If a file is extended with <code>SetFileSize</code>, the new bytes are zeros. <code>amicloud-commander</code> converts local file times using <code>gmt_offset</code> and <code>dst</code>. Server: deleting and simultaneously uploading the same file no longer get in each other's way; uploading below a file results in 409, an invalid range is ignored, the web interface reports a full quota with 507. Added a note on the experimental status.</dd>
+<dt><strong>Programs 0.8 (07.11.2026)</strong></dt>
+<dd>Manual revised. The Installer now reports when it is not started from its drawer, instead of aborting with “object in use”.</dd>
+<dt><strong>Programs 0.7 (02.11.2026)</strong></dt>
+<dd>Names that differ only in case (also umlauts):
+<code>AMICLOUD:</code> shows the second one as <code>name_2</code>, each leads to its own
+file; sync, <code>get -r</code>/<code>get</code> with a pattern and the Commanders do not fetch
+such names but report them. Commander: moving now deletes the source only
+after a successful copy. AmiCloud Desktop: macOS&nbsp;26 or later.</dd>
+<dt><strong>Programs 0.6 (02.11.2026)</strong></dt>
+<dd>No changes to the programs; the version number follows the
+joint release with AmiOwnCloud and AmiVCS.</dd>
+<dt><strong>Programs 0.5 (01.11.2026)</strong></dt>
+<dd>If a login is rejected (wrong password), the programs do not try again
+with the same credentials for 15 minutes and report the error immediately.
+Previously, one access after another could trigger the server's lockout
+against too many failed attempts and extend it again and again.</dd>
+<dt><strong>Programs 0.4 (01.11.2026)</strong></dt>
+<dd><code>AMICLOUD:</code>: <code>SetDate</code> and <code>Copy CLONE</code>
+keep the date (previously it always became 01.01.1978). The server is
+included in the Amiga archive (drawer <code>Server</code>).</dd>
+<dt><strong>Programs 0.3 (01.11.2026)</strong></dt>
+<dd>Umlauts in file names (via <code>codesets.library</code>, otherwise
+ISO-8859-1); spaces and special characters in paths. Sync: in case of
+conflicts both versions are kept, confirmation before deleting many files,
+optional virus check via <code>xvs.library</code>, faster with large folders
+(the server's change list). New: AmiCloud Desktop for macOS. Server: change
+list paged and with renames (migration 006).</dd>
+<dt><strong>Programs 0.2 (31.10.2026)</strong></dt>
+<dd>Sync (<code>amicloud-sync</code>) safer: abort on read errors,
+<kbd>Ctrl-C</kbd> without deletions, no empty recreation of a server folder
+that has disappeared, upload only onto the state seen during the sync; names
+that are too long or differ only in case are skipped. Local time for local
+files. At least a 68020. Server: conditional upload
+(<code>if_revision</code>, <code>create_only</code>).</dd>
+<dt><strong>Programs 0.1 (2026)</strong></dt>
+<dd>First version: server with REST API and web interface,
+<code>amicloud</code>, <code>amicloud-shell</code>,
+<code>amicloud-commander</code> (MUI and Qt), <code>amicloud-sync</code>,
+AmiCloudPrefs and the <code>AMICLOUD:</code> handler; search in all programs;
+keep-alive connections on the Amiga. User management, app passwords, storage
+quotas and public links; web interface in the style of ownCloud;
+<code>quota</code> in the CLI and the shell, usage in the Commander status
+lines and with <code>Info AMICLOUD:</code>. For slow connections: timeouts
+only when stalled (<code>timeout</code>), resuming aborted downloads,
+<kbd>Ctrl-C</kbd> aborts, <code>AMICLOUD:</code> stays usable during a
+transfer.</dd>
+<dt><strong>Manual 1.7 (13.12.2026)</strong></dt>
+<dd>Also in English (<code>AmiCloud_english.guide</code>, <code>AmiCloud-Manual.html</code>); AmiSSL&nbsp;6.2 as a requirement.</dd>
+<dt><strong>Manual 1.5 (08.11.2026)</strong></dt>
+<dd>Linked to the sources and bug reports on GitHub.</dd>
+<dt><strong>Manual 1.3 (07.11.2026)</strong></dt>
+<dd>Minimum processor 68020 mentioned everywhere, archive names as on Aminet, sources to follow later on GitHub, new contact address, note on starting the Installer from the shell.</dd>
+<dt><strong>Manual 1.2 (23.10.2026)</strong></dt>
+<dd>Slow connections: <code>timeout</code>, <code>cache_ttl</code>,
+<kbd>Ctrl-C</kbd>, resuming downloads,
+<code>T:AmiCloud-unsaved</code>.</dd>
+<dt><strong>Manual 1.1 (22.10.2026)</strong></dt>
+<dd>Web interface, app passwords, user management, <code>quota</code>.</dd>
+<dt><strong>Manual 1.0 (27.09.2026)</strong></dt>
+<dd>Rewritten for the standalone project AmiCloud with installation drawer,
+Install-AmiCloud and Uninstall-AmiCloud.</dd>
+</dl>
+
+<footer>
+AmiCloud manual 1.7 · Amiga version: <code>docs/user/AmiCloud_english.guide</code>
+(AmigaGuide) · Server: <code>INSTALL.md</code> in the server package
+</footer>
+
+</div>
+</body>
+</html>

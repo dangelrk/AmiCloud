@@ -167,16 +167,32 @@ EndIf
 ; ---- Handbuch ------------------------------------------------------------
 Assign >NIL: EXISTS HELP:
 If WARN
-  Echo "HELP: ist nicht zugewiesen, Handbuch bleibt in Docs/AmiCloud.guide."
+  Echo "HELP: ist nicht zugewiesen, die Handbuecher bleiben in Docs/"
+  Echo "(HELP: is not assigned, the manuals stay in Docs/)."
 Else
-  Copy Docs/AmiCloud.guide TO HELP: QUIET
-  If ERROR
-    Echo "Hinweis: Handbuch konnte nicht nach HELP: kopiert werden."
-  Else
-    If NOT EXISTS HELP:AmiCloud.guide.info
-      Copy Docs/AmiCloud.guide.info TO HELP: QUIET
+  Ask "Deutsches Handbuch nach HELP: kopieren? / German manual? (y/n)"
+  If WARN
+    Copy Docs/AmiCloud.guide TO HELP: QUIET
+    If ERROR
+      Echo "Hinweis: Handbuch konnte nicht nach HELP: kopiert werden."
+    Else
+      If NOT EXISTS HELP:AmiCloud.guide.info
+        Copy Docs/AmiCloud.guide.info TO HELP: QUIET
+      EndIf
+      Echo "Handbuch nach HELP:AmiCloud.guide kopiert."
     EndIf
-    Echo "Handbuch nach HELP:AmiCloud.guide kopiert."
+  EndIf
+  Ask "Englisches Handbuch / English manual to HELP:? (y/n)"
+  If WARN
+    Copy Docs/AmiCloud_english.guide TO HELP: QUIET
+    If ERROR
+      Echo "Note: the manual could not be copied to HELP:."
+    Else
+      If NOT EXISTS HELP:AmiCloud_english.guide.info
+        Copy Docs/AmiCloud_english.guide.info TO HELP: QUIET
+      EndIf
+      Echo "Manual copied to HELP:AmiCloud_english.guide."
+    EndIf
   EndIf
 EndIf
 

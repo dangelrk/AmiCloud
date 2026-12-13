@@ -41,8 +41,31 @@ Experimental software, developed with the help of Claude (an AI
 assistant by Anthropic) and written primarily for the author's own use.
 Try it with copies of your data first; use at your own risk.
 
-Documentation and user interface are in German.
-Die Dokumentation (Docs/AmiCloud.guide) und die Programme sind deutsch.
+Language: the manual is in English (Docs/AmiCloud_english.guide) and German
+(Docs/AmiCloud.guide); the installer asks which one to install.
+The user interface is German for now; localization is planned.
+
+Deutsch
+-------
+AmiCloud verbindet den Amiga ueber HTTPS mit einem eigenen
+AmiCloud-Server (PHP + MariaDB, liegt in der Schublade Server bei).
+Dateien lassen sich per Kommandozeile (amicloud), in einer interaktiven
+Shell (amicloud-shell), mit einem Dateimanager mit zwei Fenstern (MUI,
+amicloud-commander), per Ordnerabgleich (amicloud-sync) oder als ganz
+normales Laufwerk AMICLOUD: benutzen. AmiCloudPrefs bearbeitet die
+Einstellungen.
+
+Installation: Archiv auspacken und "Install-AmiCloud" doppelt anklicken
+(Commodore-Installer, ab OS 3.2 in SYS:System). Ohne Installer:
+CD AmiCloud  und  Execute Install-AmiCloud.shell
+Vorhandene Einstellungen und DOSDriver werden nie ueberschrieben.
+
+Voraussetzungen: AmigaOS 3.x, 68020, TCP/IP-Stack, AmiSSL 6.2 oder
+neuer, MUI 3.8 nur fuer amicloud-commander; optional codesets.library
+und xvs.library (Virenpruefung). Einzelheiten oben (englisch).
+
+Die Oberflaeche der Programme ist deutsch, das Handbuch gibt es
+deutsch und englisch.
 
 Disclaimer
 ----------

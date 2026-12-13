@@ -60,11 +60,12 @@ Dir AMICLOUD:
 | [docs/BUILD.md](docs/BUILD.md) | Bauen: PC (macOS/Linux/Windows, CLI + Qt), Amiga (Cross-Compile mit vbcc, nativ mit `Build-Amiga`), Emulator |
 | [docs/user/AmiCloud.guide](docs/user/AmiCloud.guide) | Handbuch im AmigaGuide-Format (Latin-1) |
 | [docs/user/AmiCloud-Handbuch.html](docs/user/AmiCloud-Handbuch.html) | dasselbe Handbuch als HTML |
+| [docs/user/AmiCloud_english.guide](docs/user/AmiCloud_english.guide), [docs/user/AmiCloud-Manual.html](docs/user/AmiCloud-Manual.html) | das Handbuch auf Englisch (English manual) |
 | [docs/api/API.md](docs/api/API.md) | REST-API-Referenz des Servers |
 | [config-examples/README.md](config-examples/README.md) | Konfigurationsdateien, Ablageorte, Schlüssel |
 | [handler/cloudhandler/README.md](handler/cloudhandler/README.md) | Innenleben des `AMICLOUD:`-Handlers (englisch) |
 | [docs/adr/](docs/adr/), [docs/design/](docs/design/) | Architekturentscheidungen und historische Planungsdokumente |
-| [TODO.md](TODO.md) | bekannte offene Punkte |
+| [TODO.md](TODO.md) | Verweis auf die gemeinsame ToDo-Liste und die Wunschliste im Core |
 
 ## Verzeichnisse
 

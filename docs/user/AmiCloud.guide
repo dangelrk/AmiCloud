@@ -1,5 +1,5 @@
 @database "AmiCloud.guide"
-@$VER: AmiCloud.guide 1.6 (19.11.2026)
+@$VER: AmiCloud.guide 1.7 (13.12.2026)
 @author "Ronny Krueger"
 @(c) "2026 Ronny Krueger, GPL-3.0-or-later"
 @wordwrap
@@ -56,7 +56,7 @@ AmiCloud ist ein selbst betriebener Cloud-Speicher, der für den Amiga
 gemacht ist. Ein kleiner PHP-Server auf einem Linux-Rechner hält die
 Dateien, jeder Benutzer hat seinen eigenen Bereich. Alle Programme
 sprechen den Server ausschließlich über HTTPS an; auf dem Amiga
-übernehmen das bsdsocket.library und AmiSSL 5.
+übernehmen das bsdsocket.library und AmiSSL 6.
 
 Bestandteile auf dem Amiga:
 
@@ -90,7 +90,7 @@ Amiga:
   - AmigaOS 3.x, Prozessor 68020 oder besser
   - ein TCP/IP-Stack mit bsdsocket.library (Version 4 oder neuer),
     zum Beispiel Roadshow, AmiTCP oder Miami
-  - AmiSSL 6 (amisslmaster.library) mit den CA-Zertifikaten der
+  - AmiSSL 6.2 oder neuer (amisslmaster.library) mit den CA-Zertifikaten der
     AmiSSL-Installation - ohne AmiSSL startet kein Netzwerkprogramm
   - MUI 3.8 oder neuer (muimaster.library ab Version 19), nur für
     amicloud-commander
@@ -505,7 +505,7 @@ Beispiele:
 
 Überschreiben: Gibt es das Ziel schon (bei put auf dem Server, bei
 get lokal), fragen get und put nach:
-  '/bericht.txt' already exists on the server. Overwrite? [y/N]
+  '/bericht.txt' already exists on the server. Overwrite? [j/N]
 Nur "y" überschreibt. Mit -f (auch --force oder FORCE direkt nach
 get/put) wird ohne Frage überschrieben. Ohne Eingabe (z.B. in
 Skripten, stdin leer) wird nichts überschrieben und amicloud endet
@@ -1104,6 +1104,15 @@ Verwandte Projekte desselben Autors:
 @prev Autor
 
 VERSIONSGESCHICHTE
+
+Programme 0.12 (13.12.2026)
+  - Gebaut mit AmiSSL 6.2 (OpenSSL 4). Benötigt jetzt AmiSSL 6.2
+    oder neuer; mit einem älteren AmiSSL melden die Programme
+    "AmiSSL 6 required (installed AmiSSL is too old)".
+  - Handbuch auch auf Englisch (AmiCloud_english.guide). Der
+    Installer fragt, welche Sprache er installiert.
+  - Beim Update von 0.8-0.10 auf 0.11 blieb das alte Handbuch in
+    HELP: stehen (der Installer hielt es für neuer). Behoben.
 
 Programme 0.11 (19.11.2026)
   - Klassisches FFS speichert nur 30 Zeichen pro Name. amicloud get,

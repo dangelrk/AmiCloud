@@ -149,7 +149,8 @@
           "Passwort, mit Icon nach SYS:Prefs.\n\n"
           "Laufwerk AMICLOUD:: Handler und Netzwerk-Prozess nach L: und "
           "ein DOSDriver.\n\n"
-          "Handbuch: AmiCloud.guide nach HELP: (falls zugewiesen).\n\n"
+          "Handbuch: AmiCloud.guide (deutsch) und/oder AmiCloud_english.guide "
+          "(englisch) nach HELP: (falls zugewiesen).\n\n"
           @askoptions-help)
     (choices "Kommandozeilenprogramme (C:)"
              "Dateimanager amicloud-commander (SYS:Tools)"
@@ -160,6 +161,24 @@
 
 (if (= #teile 0)
   (exit "Es wurde nichts ausgewählt - nichts installiert." (quiet)))
+
+; ---- Sprache des Handbuchs / language of the manual ---------------------
+; #sprache: 0 = deutsch, 1 = englisch, 2 = beide. Vorgabe nach der Sprache
+; der Workbench (@language kommt aus der Locale).
+(set #sprache (if (= @language "deutsch") 0 1))
+(if (IN #teile 4)
+  (set #sprache
+    (askchoice
+      (prompt "Handbuch in welcher Sprache?\n"
+              "Which language for the manual?")
+      (help "Deutsch: AmiCloud.guide\n"
+            "English: AmiCloud_english.guide\n"
+            "Beide / Both: beide Dateien / both files.\n\n"
+            "Die Programme selbst sind (noch) deutsch.\n"
+            "The programs themselves are in German (for now).\n\n"
+            @askchoice-help)
+      (choices "Deutsch" "English" "Beide / Both")
+      (default #sprache))))
 
 ; ---- Kommandozeilenprogramme --------------------------------------------
 (if (IN #teile 0)
@@ -294,7 +313,10 @@
   (if (= 2 (exists "HELP:" (noreq)))
     (
       (set #qdir "Docs") (set #icon 1) (set #ziel "HELP:")
-      (set #datei "AmiCloud.guide") (P_KOPIE)
+      (if (<> #sprache 1)
+        ((set #datei "AmiCloud.guide") (P_KOPIE)))
+      (if (<> #sprache 0)
+        ((set #datei "AmiCloud_english.guide") (P_KOPIE)))
     )
     (message "\nHELP: ist nicht zugewiesen - das Handbuch bleibt in "
              "Docs/AmiCloud.guide in der Installationsschublade.")))
@@ -309,6 +331,6 @@
   "Zugangsdaten: SYS:Prefs/AmiCloudPrefs\n"
   "Test in der Shell:  amicloud list /\n"
   "Laufwerk:  Dir AMICLOUD:\n"
-  "Handbuch:  Docs/AmiCloud.guide\n\n"
+  "Handbuch:  Docs/" (if (= #sprache 1) "AmiCloud_english.guide" "AmiCloud.guide") "\n\n"
   "Entfernen: Icon Uninstall-AmiCloud")
 (exit (quiet))
