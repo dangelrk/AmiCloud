@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <h1>AmiCloud</h1>
-<p class="subtitle">Manual — your own cloud storage for AmigaOS 3.x and PC · as of 13.12.2026 (program version 0.12)</p>
+<p class="subtitle">Manual — your own cloud storage for AmigaOS 3.x and PC · as of 13.12.2026 (program version 0.13)</p>
 
 <div class="callout"><strong>Note:</strong> Experimental software, developed with the help of Claude (an AI assistant by Anthropic) and written primarily for the author's own use. Please try it with copies of your data first; use at your own risk.</div>
 
@@ -1043,8 +1043,8 @@ AmiVCS (version control).</p>
 <h2 id="historie">20. Version history</h2>
 
 <dl>
-<dt><strong>Programs 0.12 (13.12.2026)</strong></dt>
-<dd>Built with AmiSSL 6.2 (OpenSSL 4); now requires AmiSSL 6.2 or newer. With an older AmiSSL the programs report “AmiSSL 6 required (installed AmiSSL is too old)”. Manual also in English (<code>AmiCloud_english.guide</code>, <code>AmiCloud-Manual.html</code>); the Installer asks which language it should install. When updating from 0.8–0.10 to 0.11, the old manual stayed in <code>HELP:</code> because the Installer considered it newer – fixed.</dd>
+<dt><strong>Programs 0.13 (13.12.2026)</strong></dt>
+<dd>Built with AmiSSL 6.2 (OpenSSL 4); now requires AmiSSL 6.2 or newer. With an older AmiSSL the programs report “AmiSSL 6 required (installed AmiSSL is too old)”. Manual also in English (<code>AmiCloud_english.guide</code>, <code>AmiCloud-Manual.html</code>); the Installer asks which language it should install. When updating from 0.8–0.10 to 0.11, the old manual stayed in <code>HELP:</code> because the Installer considered it newer – fixed. Commander (MUI): input windows (rename, make directory, search pattern) now show the question inside the window too; in the title alone it was cut off.</dd>
 <dt><strong>Programs 0.11 (19.11.2026)</strong></dt>
 <dd>Classic FFS stores only 30 characters per name: <code>amicloud get</code>, <code>get</code> and <code>mget</code> in the shell, and the Commander now skip names that are too long with a message instead of silently truncating them (previously this could overwrite a different file). <code>amicloud-sync</code> skips and reports files whose names are too long for the Amiga volume; the dry run (<code>-n</code>) already shows this beforehand. <code>AMICLOUD:</code> rejects names over 106 characters instead of creating or displaying them truncated; if Amiga mode is on at the server, it reports a new name that is too long right away as an invalid name instead of “Objekt nicht gefunden” (Object not found). Server: Amiga mode per account, new names at most 30 characters (web interface “Dateinamen” (File names)); requires the database migration <code>migrate_007</code>, see <code>UPDATE.md</code> in the drawer Server. Now requires AmiSSL 5.27 or newer.</dd>
 <dt><strong>Programs 0.10 (08.11.2026)</strong></dt>

@@ -23,7 +23,7 @@ DIST = WEB / "dist"
 
 # Fuer welche Programmversion die Bilder aufgenommen wurden. Nach neuen
 # Aufnahmen hier nachziehen; solange die Zahl abweicht, warnt der Bau.
-BILDER_VERSION = {"amicloud": "0.12", "amivcs": "0.12", "amiowncloud": "0.12", "amidevide": "0.7"}
+BILDER_VERSION = {"amicloud": "0.13", "amivcs": "0.13", "amiowncloud": "0.13", "amidevide": "0.8"}
 
 PROJEKTE = {
     "amicloud": ("AmiCloud", "Eigener Cloud-Speicher"),
@@ -100,7 +100,9 @@ HANDBUCH_BILDER = {
                   ("vc-web-blob", "Dateiansicht mit Zeilennummern."),
                   ("vc-web-history", "Die Historie mit Commit-Graph."),
                   ("vc-web-diff", "Ein Commit mit den zeilenweisen Änderungen."),
+                  ("vc-web-blame", "Blame: welcher Commit hat welche Zeile zuletzt geändert."),
                   ("vc-web-branches", "Die Branches eines Repositorys."),
+                  ("vc-web-tags", "Die Tags eines Repositorys, jeder als ZIP herunterladbar."),
                   ("vc-web-repo-settings", "Einstellungen eines Repositorys: Beschreibung, öffentlich oder privat, Löschen."),
                   ("vc-web-einstellungen", "Persönliche Einstellungen mit den App-Passwörtern.")],
     },

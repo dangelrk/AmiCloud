@@ -38,6 +38,10 @@ amivcs add -A
 amivcs commit -m "Experiment"
 amivcs switch main
 amivcs merge experiment</code></pre>
+<p>Einen fertigen Stand hältst du seit Version 0.13 mit einem Tag fest. <code>blame</code> zeigt zu jeder Zeile, welcher Commit sie zuletzt geändert hat:</p>
+<pre><code>amivcs tag v1.0
+amivcs checkout v1.0      ; diesen Stand ansehen
+amivcs blame main.c</code></pre>
 
 <h2 id="gui">Die Oberfläche</h2>
 <p>Dasselbe geht mit <strong>amivcs-gui</strong>. Links stehen die geänderten Dateien und darunter das, was in den nächsten Commit kommt, rechts, was sich an der angeklickten Datei geändert hat (Diff: grün hinzugefügt, „-“ entfernt). Der Reiter <strong>History</strong> zeigt die Historie aller Branches. Oben stehen Branch, Repository und Remote-URL.</p>
@@ -56,7 +60,8 @@ amivcs merge experiment</code></pre>
 <pre><code>amivcs push https://amivcs.example.com/projekt-x    ; auf dem ersten Rechner
 amivcs clone https://amivcs.example.com/projekt-x   ; auf dem zweiten Rechner
 amivcs pull                                         ; Stand der Gegenseite holen
-amivcs push                                         ; eigene Commits senden</code></pre>
+amivcs push                                         ; eigene Commits senden
+amivcs push --tags                                  ; Tags senden (Server ab 0.13)</code></pre>
 <p>Der Server liegt dem Archiv als Schublade <code>Server</code> bei, die Einrichtung steht im <a href="amivcs-handbuch.html#server">Handbuch</a>.</p>
 
 <h2 id="web">Die Weboberfläche</h2>
@@ -70,6 +75,10 @@ amivcs push                                         ; eigene Commits senden</cod
 {{fig:vc-web-history|Die Historie mit Commit-Graph.}}</li>
 <li>Ein Klick auf einen Commit zeigt, was sich Zeile für Zeile geändert hat.
 {{fig:vc-web-diff|Ein Commit mit seinen Änderungen.}}</li>
+<li>In der Dateiansicht zeigt <strong>Blame</strong>, welcher Commit welche Zeile zuletzt geändert hat.
+{{fig:vc-web-blame|Blame von main.c: die Schleife stammt aus einem anderen Commit als der Rest.}}</li>
+<li><strong>Tags</strong> listet die festgehaltenen Stände, jeden auch als ZIP.
+{{fig:vc-web-tags|Die Tags eines Repositorys.}}</li>
 </ol>
 <p class="hinweis">Gib auf deinen Geräten nicht dein Kontopasswort ein, sondern ein App-Passwort. Du legst es in der Weboberfläche unter <strong>Einstellungen</strong> an und kannst es einzeln widerrufen.</p>
 

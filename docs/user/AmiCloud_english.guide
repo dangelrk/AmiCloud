@@ -1115,7 +1115,7 @@ Related projects by the same author:
 
 VERSION HISTORY
 
-Programs 0.12 (13.12.2026)
+Programs 0.13 (13.12.2026)
   - Built with AmiSSL 6.2 (OpenSSL 4). Now requires AmiSSL 6.2 or
     newer; with an older AmiSSL the programs report
     "AmiSSL 6 required (installed AmiSSL is too old)".
@@ -1123,6 +1123,9 @@ Programs 0.12 (13.12.2026)
     asks which language it should install.
   - When updating from 0.8-0.10 to 0.11, the old manual stayed in
     HELP: (the Installer considered it newer). Fixed.
+  - Commander (MUI): input windows (rename, make directory, search
+    pattern) now show the question inside the window too; in the
+    title alone it was cut off.
 
 Programs 0.11 (19.11.2026)
   - Classic FFS stores only 30 characters per name. amicloud get,
