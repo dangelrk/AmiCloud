@@ -20,7 +20,7 @@ class Users
     const BCRYPT_COST = 10;
 
     const COLS = 'id, username, pass_hash, created_at, active, display_name, email,
-                  is_admin, quota_bytes, last_login, session_epoch';
+                  is_admin, quota_bytes, last_login, session_epoch, must_change_pw';
 
     public static function find(int $id): ?array
     {
@@ -40,15 +40,16 @@ class Users
         return $row ?: null;
     }
 
-    /* Alle Benutzer inkl. Belegung, fuer die Admin-Seite und user:list */
-    public static function all(): array
+    /* Alle Benutzer inkl. Belegung: fuer die Admin-Seite nur die normalen
+     * Benutzer, fuer user:list ($withAdmins) auch die Verwaltungskonten. */
+    public static function all(bool $withAdmins = false): array
     {
         return DB::get()->query(
             'SELECT u.id, u.username, u.created_at, u.active, u.display_name, u.email,
-                    u.is_admin, u.quota_bytes, u.last_login,
+                    u.is_admin, u.must_change_pw, u.quota_bytes, u.last_login,
                     (SELECT COALESCE(SUM(f.size_bytes), 0) FROM files f
                       WHERE f.user_id = u.id AND f.deleted_at IS NULL AND f.is_dir = 0) AS used_bytes
-             FROM users u ORDER BY u.username'
+             FROM users u ' . ($withAdmins ? '' : 'WHERE u.is_admin = 0 ') . 'ORDER BY u.username'
         )->fetchAll();
     }
 
@@ -86,6 +87,15 @@ class Users
         }
         unset(self::$nameMax[$id]);
         return null;
+    }
+
+    /* Zeile eines normalen Benutzers, den die Weboberflaeche verwalten
+     * darf -- null fuer unbekannte IDs und fuer Verwaltungskonten
+     * (is_admin = 1). Verwaltungskonten sind nur per Admin-CLI aenderbar. */
+    public static function managed(int $id): ?array
+    {
+        $row = self::find($id);
+        return ($row !== null && !(int)$row['is_admin']) ? $row : null;
     }
 
     public static function displayName(array $row): string
@@ -187,7 +197,7 @@ class Users
      * Dateien erbt. */
     public static function create(
         string $name, string $pass, string $display = '', string $email = '',
-        ?int $quota = null, bool $admin = false
+        ?int $quota = null, bool $admin = false, bool $mustChange = false
     ): array {
         $err = self::validateName($name) ?? self::validatePassword($pass)
             ?? self::validateProfile($display, $email);
@@ -197,21 +207,22 @@ class Users
         if (self::byName($name) !== null) {
             return [0, "Den Benutzer $name gibt es schon."];
         }
+        /* Verwaltungskonten haben keine Dateien und keinen Speicherordner */
         $dir = self::userDir($name);
-        if (is_dir($dir) && count(scandir($dir)) > 2) {
+        if (!$admin && is_dir($dir) && count(scandir($dir)) > 2) {
             return [0, "Der Speicherordner $dir existiert bereits und ist nicht leer."];
         }
-        if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
+        if (!$admin && !is_dir($dir) && !@mkdir($dir, 0755, true)) {
             return [0, "Der Speicherordner $dir konnte nicht angelegt werden."];
         }
 
         DB::get()->prepare(
-            'INSERT INTO users (username, pass_hash, display_name, email, quota_bytes, is_admin)
-             VALUES (?, ?, ?, ?, ?, ?)'
+            'INSERT INTO users (username, pass_hash, display_name, email, quota_bytes, is_admin, must_change_pw)
+             VALUES (?, ?, ?, ?, ?, ?, ?)'
         )->execute([
             $name,
             password_hash($pass, PASSWORD_BCRYPT, ['cost' => self::BCRYPT_COST]),
-            $display, $email, $quota, $admin ? 1 : 0,
+            $display, $email, $quota, $admin ? 1 : 0, $mustChange ? 1 : 0,
         ]);
         return [(int)DB::get()->lastInsertId(), null];
     }
@@ -258,16 +269,19 @@ class Users
     }
 
     /* Beendet alle Web-Sessions dieses Benutzers (session_epoch++).
-     * App-Passwoerter bleiben gueltig (wie bei ownCloud). */
-    public static function setPassword(int $id, string $pass): ?string
+     * App-Passwoerter bleiben gueltig (wie bei ownCloud).
+     * $mustChange: Benutzer muss das Passwort beim naechsten Web-Login
+     * selbst aendern (Admin setzt ein Startpasswort); sonst wird ein
+     * offener Wechselzwang aufgehoben. */
+    public static function setPassword(int $id, string $pass, bool $mustChange = false): ?string
     {
         $err = self::validatePassword($pass);
         if ($err !== null) {
             return $err;
         }
         DB::get()->prepare(
-            'UPDATE users SET pass_hash = ?, session_epoch = session_epoch + 1 WHERE id = ?'
-        )->execute([password_hash($pass, PASSWORD_BCRYPT, ['cost' => self::BCRYPT_COST]), $id]);
+            'UPDATE users SET pass_hash = ?, must_change_pw = ?, session_epoch = session_epoch + 1 WHERE id = ?'
+        )->execute([password_hash($pass, PASSWORD_BCRYPT, ['cost' => self::BCRYPT_COST]), $mustChange ? 1 : 0, $id]);
         return null;
     }
 

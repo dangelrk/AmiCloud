@@ -73,7 +73,7 @@ HANDBUCH_BILDER = {
                   ("ac-web-suche", "Die Suche findet Dateien nach Muster, hier *.txt."),
                   ("ac-web-zuletzt", "„Zuletzt geändert“ zeigt die neuesten Dateien."),
                   ("ac-web-freigaben", "Die Übersicht der Freigaben."),
-                  ("ac-web-benutzer", "Die Benutzerverwaltung für Administratoren.")],
+                  ("ac-web-benutzer", "Die Benutzerverwaltung des Verwaltungskontos admin.")],
         "apppw": [("ac-web-einstellungen", "Unter „Einstellungen“ legst du je Gerät ein eigenes App-Passwort an.")],
         "prefs": [("ac-prefs", "AmiCloudPrefs auf der Workbench.")],
         "shell": [("ac-shell", "amicloud-shell: Ordner wechseln und Dateien holen.")],

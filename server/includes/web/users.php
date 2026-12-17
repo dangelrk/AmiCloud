@@ -32,19 +32,18 @@ function renderUsers(): string
 
 <div class="table-scroll">
 <table class="datatable users">
-  <thead><tr><th>Benutzer</th><th>E-Mail</th><th>Speicher</th><th>Rolle</th><th>Letzte Anmeldung</th><th></th></tr></thead>
+  <thead><tr><th>Benutzer</th><th>E-Mail</th><th>Speicher</th><th>Status</th><th>Letzte Anmeldung</th><th></th></tr></thead>
   <tbody>
   <?php foreach ($users as $u):
       $used  = (int)$u['used_bytes'];
       $quota = $u['quota_bytes'] === null ? null : (int)$u['quota_bytes'];
-      $pct   = $quota ? min(100, (int)round($used * 100 / max(1, $quota))) : 0;
-      $self  = (int)$u['id'] === Auth::$user_id; ?>
+      $pct   = $quota ? min(100, (int)round($used * 100 / max(1, $quota))) : 0; ?>
     <tr class="<?= $u['active'] ? '' : 'inactive' ?>">
       <td>
         <div class="usercell">
           <span class="avatar"><?= h(initials($u['display_name'] !== '' ? $u['display_name'] : $u['username'])) ?></span>
           <span><strong><?= h($u['display_name'] !== '' ? $u['display_name'] : $u['username']) ?></strong>
-            <small><?= h($u['username']) ?><?= $self ? ' · Sie' : '' ?></small></span>
+            <small><?= h($u['username']) ?></small></span>
         </div>
       </td>
       <td><?= h($u['email']) ?></td>
@@ -53,25 +52,25 @@ function renderUsers(): string
         <?php if ($quota !== null): ?><div class="quota-bar small"><span style="width: <?= $pct ?>%"<?= $pct >= 90 ? ' class="full"' : '' ?>></span></div><?php endif; ?>
       </td>
       <td>
-        <?php if ($u['is_admin']): ?><span class="pill pill-admin">Admin</span><?php endif; ?>
+        <?php if ($u['must_change_pw']): ?><span class="pill pill-pw" title="Muss beim nächsten Web-Login ein eigenes Passwort festlegen">PW-Wechsel</span><?php endif; ?>
         <?php if (!$u['active']): ?><span class="pill pill-off">Deaktiviert</span><?php endif; ?>
       </td>
       <td><?= $u['last_login'] ? h(relTime(strtotime($u['last_login']))) : 'nie' ?></td>
       <td class="col-right nowrap">
         <button type="button" class="btn" data-edit-user='<?= h(json_encode([
             'id' => (int)$u['id'], 'username' => $u['username'], 'display_name' => $u['display_name'],
-            'email' => $u['email'], 'quota' => $quota, 'is_admin' => (bool)$u['is_admin'],
-            'active' => (bool)$u['active'], 'self' => $self,
+            'email' => $u['email'], 'quota' => $quota,
+            'active' => (bool)$u['active'],
         ], JSON_UNESCAPED_UNICODE)) ?>'><?= icon('edit') ?>Bearbeiten</button>
-        <?php if (!$self): ?>
         <button type="button" class="btn btn-danger-ghost" data-delete-user='<?= h(json_encode(['id' => (int)$u['id'], 'username' => $u['username']])) ?>'>Löschen</button>
-        <?php endif; ?>
       </td>
     </tr>
   <?php endforeach; ?>
   </tbody>
 </table>
 </div>
+<p class="form-hint">Das Verwaltungskonto <strong><?= h(Auth::$username) ?></strong> erscheint hier nicht: Es hat keine
+   eigenen Daten und kann sich mit keinem Client verbinden. Sein Passwort ändern Sie unter „Einstellungen“.</p>
 
 <dialog id="dlgUserNew" class="dlg dlg-wide">
   <form method="post" action="/web.php" class="form-grid">
@@ -88,7 +87,7 @@ function renderUsers(): string
     <input id="nuMail" name="email" type="email" maxlength="255">
     <label for="nuQuota">Kontingent</label>
     <div class="row"><?= quotaSelect('nuQuota', null) ?></div>
-    <span></span><label class="check"><input type="checkbox" name="is_admin" value="1"> Administrator</label>
+    <span></span><label class="check"><input type="checkbox" name="must_change" value="1" checked> Muss beim ersten Web-Login ein eigenes Passwort festlegen</label>
     <div class="dlg-actions">
       <button type="button" class="btn" data-close-dialog>Abbrechen</button>
       <button type="submit" class="btn btn-primary">Anlegen</button>
@@ -108,7 +107,7 @@ function renderUsers(): string
     <div class="row" data-quota-slot></div>
     <label for="euPass">Neues Passwort</label>
     <input id="euPass" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="leer = unverändert">
-    <span></span><label class="check"><input type="checkbox" name="is_admin" value="1"> Administrator</label>
+    <span></span><label class="check"><input type="checkbox" name="must_change" value="1" checked> Beim neuen Passwort: muss es beim nächsten Web-Login selbst ändern</label>
     <span></span><label class="check"><input type="checkbox" name="revoke_tokens" value="1" checked> Beim neuen Passwort alle App-Passwörter widerrufen</label>
     <span></span><label class="check"><input type="checkbox" name="active" value="1"> Aktiv (darf sich anmelden)</label>
     <div class="dlg-actions">

@@ -10,10 +10,13 @@ function renderLayout(string $title, string $active, string $body, string $query
 {
     $u       = Auth::$user;
     $name    = Users::displayName($u);
-    $quota   = Users::quotaInfo($u);
-    $pct     = $quota['total'] > 0 ? min(100, (int)round($quota['used'] * 100 / $quota['total'])) : 0;
+    /* Verwaltungskonto: keine Dateien -- weder Dateinavigation noch
+     * Suche noch Kontingent, nur Benutzer und Einstellungen */
+    $admin   = Auth::$is_admin;
+    $quota   = $admin ? null : Users::quotaInfo($u);
+    $pct     = $quota && $quota['total'] > 0 ? min(100, (int)round($quota['used'] * 100 / $quota['total'])) : 0;
     $flashes = takeFlashes();
-    $nav = [
+    $nav = $admin ? [] : [
         'files'  => ['folder', 'Alle Dateien', webUrl()],
         'recent' => ['clock', 'Zuletzt geändert', webUrl(['view' => 'recent'])],
         'shares' => ['share', 'Freigaben', webUrl(['view' => 'shares'])],
@@ -35,11 +38,13 @@ function renderLayout(string $title, string $active, string $body, string $query
     <img src="/logo.svg" alt="" width="30" height="28">
     <span><span class="c-ami">Ami</span><span class="c-cloud">Cloud</span></span>
   </a>
+  <?php if (!$admin): ?>
   <form class="appbar-search" method="get" action="/web.php" role="search">
     <input type="hidden" name="view" value="search">
     <?= icon('search') ?>
     <input type="search" name="q" value="<?= h($query) ?>" placeholder="Dateien durchsuchen …" aria-label="Dateien durchsuchen">
   </form>
+  <?php endif; ?>
   <div class="usermenu">
     <button type="button" class="avatar-btn" aria-haspopup="menu" aria-expanded="false" data-menu="usermenu">
       <span class="avatar"><?= h(initials($name)) ?></span>
@@ -67,12 +72,14 @@ function renderLayout(string $title, string $active, string $body, string $query
       <?php endforeach; ?>
     </ul>
     <div class="nav-bottom">
+      <?php if ($quota !== null): ?>
       <div class="quota" title="<?= $quota['unlimited'] ? 'Unbegrenztes Kontingent; Gesamt = belegt + freier Plattenplatz' : '' ?>">
         <div class="quota-bar"><span style="width: <?= $pct ?>%"<?= $pct >= 90 ? ' class="full"' : '' ?>></span></div>
         <div class="quota-text">
           <?= h(fmtSize($quota['used'])) ?> von <?= $quota['unlimited'] ? 'unbegrenzt' : h(fmtSize($quota['total'])) ?> verwendet
         </div>
       </div>
+      <?php endif; ?>
       <ul class="nav">
         <li><a href="<?= h(webUrl(['view' => 'settings'])) ?>"<?= $active === 'settings' ? ' class="active"' : '' ?>><?= icon('gear') ?>Einstellungen</a></li>
         <?php if (Auth::$is_admin): ?>
@@ -125,6 +132,52 @@ function renderLogin(string $error): void
         <input type="password" name="password" autocomplete="current-password">
       </label>
       <button type="submit">Anmelden</button>
+    </form>
+  </div>
+</body>
+</html>
+<?php
+}
+
+/* Erzwungener Passwortwechsel (must_change_pw): Seite im Stil der
+ * Anmeldung, ohne Navigation -- vorher geht nichts anderes. */
+function renderForcePassword(string $error): void
+{
+?><!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passwort ändern – AmiCloud</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="<?= h(cssUrl()) ?>">
+</head>
+<body class="login-page">
+  <div class="login-box">
+    <a href="/" class="login-logo"><img src="/logo.svg" alt="" width="96" height="89"></a>
+    <h1><span class="c-ami">Ami</span><span class="c-cloud">Cloud</span></h1>
+    <p class="login-note">Hallo <?= h(Auth::$username) ?>, bitte legen Sie jetzt ein eigenes Passwort fest
+      (mindestens 8 Zeichen).</p>
+    <?php if ($error !== ''): ?>
+      <div class="msg-error"><?= h($error) ?></div>
+    <?php endif; ?>
+    <form method="post" action="/web.php">
+      <?= csrfField() ?><input type="hidden" name="do" value="password_forced">
+      <input type="text" name="username" value="<?= h(Auth::$username) ?>" autocomplete="username" hidden>
+      <label>Bisheriges Passwort
+        <input type="password" name="current" required autofocus autocomplete="current-password">
+      </label>
+      <label>Neues Passwort
+        <input type="password" name="new" required minlength="8" autocomplete="new-password">
+      </label>
+      <label>Neues Passwort wiederholen
+        <input type="password" name="new2" required minlength="8" autocomplete="new-password">
+      </label>
+      <button type="submit">Passwort ändern</button>
+    </form>
+    <form method="post" action="/web.php?do=logout" class="login-alt">
+      <?= csrfField() ?>
+      <button type="submit" class="link-btn">Abmelden</button>
     </form>
   </div>
 </body>

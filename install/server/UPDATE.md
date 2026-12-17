@@ -15,10 +15,10 @@ in der Reihenfolge ihrer Nummer, **vor** dem Kopieren der neuen Dateien.
 
 | Server bisher | einspielen |
 |---|---|
-| 0.11 (oder neuer) | nichts |
-| 0.3 bis 0.10 | `migrate_007.sql` |
-| 0.1 oder 0.2 | `migrate_006.sql`, `migrate_007.sql` |
-| älter als 0.1 | `migrate_001.sql` bis `migrate_007.sql` |
+| 0.11 bis 0.13 | `migrate_008.sql` |
+| 0.3 bis 0.10 | `migrate_007.sql`, `migrate_008.sql` |
+| 0.1 oder 0.2 | `migrate_006.sql` bis `migrate_008.sql` |
+| älter als 0.1 | `migrate_001.sql` bis `migrate_008.sql` |
 
 Wer nicht weiß, welcher Stand läuft: Jede Migration nennt oben in der Datei
 eine Abfrage, die zeigt, ob sie schon eingespielt ist. Liefert sie eine
@@ -33,6 +33,7 @@ Zeile, ist die Migration schon drin:
 | `migrate_005.sql` | `SHOW CREATE TABLE files;` zeigt `path` als `varbinary(1024)` |
 | `migrate_006.sql` | `SHOW COLUMNS FROM users LIKE 'tombstone_seq';` |
 | `migrate_007.sql` | `SHOW COLUMNS FROM users LIKE 'long_names';` |
+| `migrate_008.sql` | `SHOW COLUMNS FROM users LIKE 'must_change_pw';` |
 
 ```sh
 sudo mysql amicloud -e "SHOW COLUMNS FROM users LIKE 'long_names';"
@@ -57,6 +58,7 @@ Daten gehen dabei nicht verloren.
    Beispiel von 0.10 auf @VERSION@:
    ```sh
    sudo mysql amicloud < server/sql/migrate_007.sql
+   sudo mysql amicloud < server/sql/migrate_008.sql
    ```
 3. **Dateien kopieren.** Das Archiv enthält keine `config.php`, die
    vorhandene bleibt erhalten. `server/.` mit Punkt, damit die
@@ -78,6 +80,23 @@ Daten gehen dabei nicht verloren.
    Ordner an und löschen ihn danach wieder.
 
 ## Was sich mit @VERSION@ ändert
+
+**Eigenes Verwaltungskonto `admin` (`migrate_008.sql`).** Ein Administrator ist ein **reines Verwaltungskonto**: Er legt
+Benutzer an und verwaltet sie, hat aber selbst keine Dateien, sieht in der
+Weboberfläche nur *Benutzer* und *Einstellungen* und kann sich mit keinem
+Programm (`api.php`) verbinden. Normale Benutzer sind nie Administratoren.
+
+- Die Migration legt `admin` mit dem Passwort **`12345`** an. Gleich nach
+  dem Update unter `/web.php` als `admin` anmelden: Die Weboberfläche
+  verlangt sofort ein eigenes Passwort.
+- **Alle bisherigen Administratoren werden zu normalen Benutzern** und
+  behalten ihre Dateien; die Benutzerverwaltung macht ab jetzt `admin`.
+- Gibt es schon einen Benutzer namens `admin`, bleibt er ein normaler Benutzer; dann
+  ein Verwaltungskonto mit anderem Namen anlegen:
+  `sudo -u apache php /var/www/amicloud/bin/amicloud-admin.php user:add --admin verwaltung`.
+- Neue Benutzer lassen sich mit dem Zwang anlegen, das Startpasswort beim
+  ersten Web-Login zu ersetzen. Die Programme (Amiga, PC) sind davon nicht
+  betroffen.
 
 **Amiga-Modus für Dateinamen (`migrate_007.sql`).** Das klassische
 Amiga-Dateisystem (FFS/OFS) speichert höchstens 30 Zeichen pro Name und

@@ -22,7 +22,8 @@ CREATE TABLE IF NOT EXISTS users (
     last_login      DATETIME         NULL DEFAULT NULL,
     session_epoch   INT UNSIGNED     NOT NULL DEFAULT 0,   -- ++ macht Web-Sessions ungueltig
     tombstone_seq   BIGINT UNSIGNED  NOT NULL DEFAULT 0,   -- aufgeraeumte Grabsteine bis hier (migrate_006)
-    long_names      TINYINT(1)       NOT NULL DEFAULT 0    -- 0 = Amiga-Modus: neue Namen <= 30 Zeichen (migrate_007)
+    long_names      TINYINT(1)       NOT NULL DEFAULT 0,   -- 0 = Amiga-Modus: neue Namen <= 30 Zeichen (migrate_007)
+    must_change_pw  TINYINT(1)       NOT NULL DEFAULT 0    -- Passwortwechsel beim naechsten Web-Login (migrate_008)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS files (
@@ -82,6 +83,9 @@ CREATE TABLE IF NOT EXISTS auth_failures (
     KEY idx_ip_scope_at (ip, scope, at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Ersten Admin anlegen (nicht per SQL):
---   sudo -u apache php bin/amicloud-admin.php user:add --admin <name>
+-- Verwaltungskonto (migrate_008): admin / 12345, muss beim ersten Login
+-- geaendert werden. Es hat keine Dateien und keinen Client-Zugang; alle
+-- Benutzer legt es danach in der Weboberflaeche unter "Benutzer" an.
+INSERT IGNORE INTO users (username, pass_hash, display_name, is_admin, must_change_pw, long_names)
+    VALUES ('admin', '$2y$10$eLu2XqxUcynB1V/uhO4GUeynzMde/VrC.tAEMIu.MQiYlRqqWHJ7q', 'Administrator', 1, 1, 1);
 

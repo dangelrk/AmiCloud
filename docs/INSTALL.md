@@ -149,34 +149,40 @@ sudo mysql -e "CREATE USER 'amicloud'@'localhost' IDENTIFIED BY 'ein-langes-db-p
 
 `schema.sql` legt die Datenbank `amicloud` mit allen Tabellen (`users`,
 `files`, `app_passwords`, `shares`, `auth_failures`) an. Die Dateien
-`sql/migrate_001.sql` bis `migrate_007.sql` sind **nur** für ältere,
+`sql/migrate_001.sql` bis `migrate_008.sql` sind **nur** für ältere,
 bereits laufende Installationen gedacht; sie werden der Reihe nach
 eingespielt (`mysql amicloud < migrate_00x.sql`) und sind nicht
 wiederholbar – vorher mit dem in jeder Datei genannten
 `SHOW COLUMNS …` prüfen, ob sie schon angewendet wurden.
 
-### 6. Ersten Administrator anlegen
+### 6. Als Administrator anmelden und Benutzer anlegen
 
-Den ersten Benutzer legt man auf der Kommandozeile an, als Benutzer des
-Webservers (dann gehört sein Speicherordner gleich Apache); das Passwort
-wird ohne Echo abgefragt:
+`schema.sql` legt das Verwaltungskonto **`admin`** mit dem Passwort
+**`12345`** an. Gleich nach der Installation unter
+`https://amicloud.example.com/web.php` damit anmelden: Die Weboberfläche
+verlangt sofort ein eigenes Passwort (mindestens 8 Zeichen) und lässt
+vorher nichts anderes zu.
 
-```sh
-cd /var/www/amicloud
-sudo -u apache php bin/amicloud-admin.php user:add --admin --display="Bob Beispiel" bob
-```
+Ein Administrator ist ein **reines Verwaltungskonto**: Er legt
+Benutzer an und verwaltet sie, hat aber selbst keine Dateien, sieht in der
+Weboberfläche nur *Benutzer* und *Einstellungen* und kann sich mit keinem
+Programm (`api.php`) verbinden. Normale Benutzer sind nie Administratoren.
 
-Alle weiteren Benutzer verwaltet der Administrator in der Weboberfläche
-(Benutzermenü → *Benutzer*): anlegen, Kontingent setzen, Passwort
-zurücksetzen, deaktivieren, löschen. Dasselbe geht mit dem
-Kommandozeilenwerkzeug:
+Danach unter *Benutzer* die eigentlichen Benutzer anlegen: Name,
+Startpasswort, Kontingent. Das Häkchen „Muss beim ersten Web-Login ein
+eigenes Passwort festlegen“ zwingt den neuen Benutzer, das Startpasswort
+bei seiner ersten Anmeldung in der Weboberfläche zu ersetzen; die
+Programme (Amiga, PC) funktionieren mit dem Startpasswort sofort. Ebenso
+lassen sich dort Passwörter zurücksetzen, Konten deaktivieren und löschen.
+Dasselbe geht auf der Kommandozeile, als Benutzer des Webservers (dann
+gehört der Speicherordner gleich Apache):
 
 | Befehl | Wirkung |
 |---|---|
-| `user:list` | alle Benutzer mit Belegung und letzter Anmeldung |
-| `user:add [--admin] [--quota=5G] [--display=…] [--email=…] <name>` | Benutzer anlegen |
-| `user:passwd <name>` | Passwort setzen (beendet dessen Browser-Sitzungen) |
-| `user:admin <name> on\|off` | Administratorrecht vergeben/entziehen |
+| `user:list` | alle Benutzer und Verwaltungskonten mit Belegung und letzter Anmeldung |
+| `user:add [--admin] [--quota=5G] [--display=…] [--email=…] <name>` | Benutzer anlegen; mit `--admin` ein weiteres Verwaltungskonto (ohne Speicher) |
+| `user:passwd <name>` | Passwort setzen (beendet dessen Browser-Sitzungen) – auch, wenn das admin-Passwort vergessen ist |
+| `user:admin <name> on\|off` | Konto zum Verwaltungskonto machen bzw. zurück (seine Dateien sind solange in der Weboberfläche unsichtbar) |
 | `user:quota <name> <größe\|unbegrenzt>` | Kontingent, z. B. `500M`, `5G` |
 | `user:longnames <name> on\|off` | lange Dateinamen erlauben; `off` = Amiga-Modus (neue Namen höchstens 30 Zeichen, Standard) |
 | `user:disable <name>` / `user:enable <name>` | Anmeldung sperren/erlauben |
@@ -187,12 +193,12 @@ einer Zeile der Standardeingabe (für Skripte). Benutzernamen bestehen aus
 Kleinbuchstaben, Ziffern, `.`, `-` und `_` und lassen sich später nicht
 ändern (sie bilden den Speicherordner); änderbar ist der Anzeigename.
 Der letzte aktive Administrator kann weder gelöscht noch deaktiviert noch
-herabgestuft werden.
+herabgestuft werden; die Weboberfläche zeigt und ändert Verwaltungskonten
+gar nicht, das geht nur mit dem Kommandozeilenwerkzeug.
 
 **Nachrüsten einer bestehenden Installation:** `migrate_004.sql` und `migrate_005.sql` als
 MariaDB-root einspielen (der Datenbankbenutzer `amicloud` darf kein
-`ALTER`), danach einen vorhandenen Benutzer zum Administrator machen:
-`sudo -u apache php bin/amicloud-admin.php user:admin bob on`.
+`ALTER`).
 Für die Programme ab 0.3 (Abgleich über die Änderungsliste) zusätzlich
 `migrate_006.sql`.
 Für den Amiga-Modus (neue Datei- und Ordnernamen höchstens 30 Zeichen,
@@ -202,6 +208,9 @@ außer für die, die schon Namen über 30 Zeichen haben; deren bisherige
 Arbeitsweise (z. B. ein Desktop-Abgleich am PC) läuft unverändert weiter.
 Vorhandene Dateien bleiben immer unberührt. Ohne diese Migration
 verhält sich der Server wie bisher (keine Grenze).
+`migrate_008.sql` führt das Verwaltungskonto `admin` (Passwort `12345`,
+beim ersten Login zu ändern) ein und macht alle bisherigen Administratoren
+zu normalen Benutzern.
 Die vollständige Anleitung zum Aktualisieren – welche Migrationen von
 welcher Fassung aus nötig sind, Sicherung, Prüfen, Zurück – liegt jedem
 Server-Paket als **`UPDATE.md`** bei.

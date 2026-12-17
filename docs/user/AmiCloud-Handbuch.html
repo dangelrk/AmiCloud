@@ -348,10 +348,12 @@ kopieren und ausfüllen (Tabelle unten).</li>
 dann einen DB-Benutzer mit <code>SELECT, INSERT, UPDATE, DELETE</code> auf
 <code>amicloud.*</code> anlegen. <code>sql/migrate_001.sql</code> bis
 <code>migrate_004.sql</code> sind nur für ältere Installationen.</li>
-<li><strong>Ersten Administrator anlegen</strong> (Passwort wird abgefragt):
-<pre>cd /var/www/amicloud
-sudo -u apache php bin/amicloud-admin.php user:add --admin bob</pre>
-Weitere Benutzer legt der Administrator in der Weboberfläche an.</li>
+<li><strong>Als Administrator anmelden</strong>: <code>schema.sql</code> legt das
+Verwaltungskonto <code>admin</code> mit dem Passwort <code>12345</code> an. Unter
+<code>https://amicloud.example.com/web.php</code> damit anmelden – die Weboberfläche
+verlangt sofort ein eigenes Passwort. Danach unter <em>Benutzer</em> die Benutzer
+anlegen, z.&nbsp;B. <code>bob</code>. Der Administrator ist ein reines Verwaltungskonto:
+ohne eigene Dateien und ohne Zugang für die Programme.</li>
 <li><strong>Testen</strong>:
 <pre>curl -u bob:geheim "https://amicloud.example.com/api.php?action=status"
 AC_SERVER=https://amicloud.example.com AC_USER=bob AC_PASS=geheim \
@@ -387,8 +389,10 @@ Amiga-Dateikommentar, der sich dort auch ändern lässt</li>
 freigeben, wahlweise mit Passwort und Ablaufdatum</li>
 <li><strong>Persönliche Einstellungen</strong>: Anzeigename, E-Mail,
 Passwort und App-Passwörter</li>
-<li>für Administratoren: <strong>Benutzer</strong> anlegen,
-Speicherkontingent festlegen, Passwort zurücksetzen, sperren, löschen</li>
+<li>für das Verwaltungskonto <code>admin</code>: <strong>Benutzer</strong> anlegen,
+Speicherkontingent festlegen, Passwort zurücksetzen (wahlweise mit Zwang, es beim
+nächsten Login selbst zu ändern), sperren, löschen. Der Administrator hat keine
+eigenen Dateien und sieht nur die Benutzerverwaltung und seine Einstellungen.</li>
 </ul>
 
 <h3 id="apppw">App-Passwörter</h3>

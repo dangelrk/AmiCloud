@@ -78,6 +78,62 @@ if (!Auth::loadSessionUser()) {
 }
 $uid = Auth::$user_id;
 
+/* Eigenes Passwort aendern (Einstellungen und erzwungener Wechsel): altes
+ * Passwort pruefen, neues zweimal gleich und anders als das alte. Haelt
+ * die eigene Session, alle anderen enden ueber session_epoch; hebt
+ * must_change_pw auf. null = ok, sonst Fehlermeldung. */
+function changeOwnPassword(): ?string
+{
+    $cur = (string)($_POST['current'] ?? '');
+    $new = (string)($_POST['new'] ?? '');
+    $err = Auth::confirmPassword($cur);
+    if ($err === null && $new !== (string)($_POST['new2'] ?? '')) {
+        $err = 'Die neuen Passwörter stimmen nicht überein.';
+    }
+    if ($err === null && $new === $cur) {
+        $err = 'Das neue Passwort muss sich vom bisherigen unterscheiden.';
+    }
+    $err = $err ?? Users::setPassword(Auth::$user_id, $new);
+    if ($err === null) {
+        Auth::startSession(Users::find(Auth::$user_id));
+    }
+    return $err;
+}
+
+/* ── Passwortwechsel erzwingen (must_change_pw) ──────────────────────────
+ * Startpasswort (admin/12345 oder vom Admin vergeben): bis zum Wechsel
+ * gibt es nur dieses Formular und Abmelden. */
+if ((int)Auth::$user['must_change_pw'] && !($isPost && $do === 'logout')) {
+    if ($isAjax) {
+        Response::error(403, 'Bitte zuerst das Passwort ändern.');
+    }
+    $err = '';
+    if ($isPost && $do === 'password_forced') {
+        $err = changeOwnPassword();
+        if ($err === null) {
+            flash('Passwort geändert.');
+            redirect('/web.php');
+        }
+    }
+    renderForcePassword((string)$err);
+    exit;
+}
+
+/* ── Verwaltungskonto (is_admin): nur Benutzerverwaltung und eigene
+ *    Einstellungen. Es hat keine Dateien, keine Links, keine
+ *    App-Passwoerter. ───────────────────────────────────────────────── */
+if (Auth::$is_admin) {
+    $adminPosts = ['logout', 'profile', 'password', 'user_create', 'user_update', 'user_delete'];
+    if ($isPost && !in_array($do, $adminPosts, true)) {
+        http_response_code(403);
+        exit('Das Verwaltungskonto hat keine Dateien.');
+    }
+    if (!$isPost && ($do !== '' || isset($_GET['ajax'])
+                     || !in_array((string)($_GET['view'] ?? 'users'), ['users', 'settings'], true))) {
+        redirect(webUrl(['view' => 'users']));
+    }
+}
+
 /* Rueckkehr-URL aus dem Formular, nur innerhalb von web.php */
 function backUrl(string $fallback = '/web.php'): string
 {
@@ -297,16 +353,9 @@ if ($isPost) {
         redirect(webUrl(['view' => 'settings']));
 
     case 'password':
-        $new = (string)($_POST['new'] ?? '');
-        $err = Auth::confirmPassword((string)($_POST['current'] ?? ''));
-        if ($err === null && $new !== (string)($_POST['new2'] ?? '')) {
-            $err = 'Die neuen Passwörter stimmen nicht überein.';
-        }
-        $err = $err ?? Users::setPassword($uid, $new);
+        $err = changeOwnPassword();
         $msg = 'Passwort geändert. Andere Browser-Sitzungen wurden abgemeldet.';
         if ($err === null) {
-            /* Eigene Session behalten, alle anderen sind ueber session_epoch raus */
-            Auth::startSession(Users::find($uid));
             if (!empty($_POST['revoke_tokens'])) {
                 $n   = AppPasswords::revokeAll($uid);
                 $msg .= $n > 0 ? " $n App-Passwort/-Passwörter widerrufen." : '';
@@ -344,10 +393,12 @@ if ($isPost) {
             flash('Ungültiges Kontingent.', 'error');
             redirect(webUrl(['view' => 'users']));
         }
+        /* Ueber die Weboberflaeche entstehen nur normale Benutzer;
+         * Verwaltungskonten legt das Admin-CLI an (user:add --admin). */
         [$id, $err] = Users::create(
             trim((string)($_POST['username'] ?? '')), (string)($_POST['password'] ?? ''),
             trim((string)($_POST['display_name'] ?? '')), trim((string)($_POST['email'] ?? '')),
-            $quota, !empty($_POST['is_admin'])
+            $quota, false, !empty($_POST['must_change'])
         );
         flash($err ?? 'Benutzer ' . trim((string)$_POST['username']) . ' angelegt.', $err ? 'error' : 'info');
         redirect(webUrl(['view' => 'users']));
@@ -356,16 +407,14 @@ if ($isPost) {
         requireAdmin();
         $id    = (int)($_POST['id'] ?? 0);
         $quota = postedQuota();
-        $err   = $quota === false ? 'Ungültiges Kontingent.' : null;
+        $err   = Users::managed($id) === null ? 'Benutzer nicht gefunden.' : null;
+        $err   = $err ?? ($quota === false ? 'Ungültiges Kontingent.' : null);
         $err   = $err ?? Users::updateProfile($id, trim((string)($_POST['display_name'] ?? '')), trim((string)($_POST['email'] ?? '')));
-        $err   = $err ?? Users::updateAdmin($id, $quota, !empty($_POST['is_admin']), !empty($_POST['active']));
+        $err   = $err ?? Users::updateAdmin($id, $quota, false, !empty($_POST['active']));
         if ($err === null && (string)($_POST['password'] ?? '') !== '') {
-            $err = Users::setPassword($id, (string)$_POST['password']);
+            $err = Users::setPassword($id, (string)$_POST['password'], !empty($_POST['must_change']));
             if ($err === null && !empty($_POST['revoke_tokens'])) {
                 AppPasswords::revokeAll($id);
-            }
-            if ($err === null && $id === $uid) {
-                Auth::startSession(Users::find($uid));
             }
         }
         flash($err ?? 'Änderungen gespeichert.', $err ? 'error' : 'info');
@@ -373,8 +422,10 @@ if ($isPost) {
 
     case 'user_delete':
         requireAdmin();
-        $row = Users::find((int)($_POST['id'] ?? 0));
-        if ($row === null || (string)($_POST['confirm'] ?? '') !== $row['username']) {
+        $row = Users::managed((int)($_POST['id'] ?? 0));
+        if ($row === null) {
+            flash('Benutzer nicht gefunden.', 'error');
+        } elseif ((string)($_POST['confirm'] ?? '') !== $row['username']) {
             flash('Löschen abgebrochen: Der eingetippte Name stimmt nicht.', 'error');
         } else {
             $err = Users::delete((int)$row['id'], $uid);
@@ -412,7 +463,7 @@ function normalizeEntries(array $raw, string $dir = ''): array
     return $out;
 }
 
-$view = (string)($_GET['view'] ?? 'files');
+$view = (string)($_GET['view'] ?? (Auth::$is_admin ? 'users' : 'files'));
 $sort = [
     'by'           => in_array($_GET['sort'] ?? '', ['name', 'size', 'modified'], true) ? $_GET['sort'] : 'name',
     'dir'          => ($_GET['dir'] ?? '') === 'desc' ? 'desc' : 'asc',

@@ -285,9 +285,11 @@ Short version (example name amicloud.example.com):
   5. Database: mysql < sql/schema.sql, then create a DB user with
      SELECT, INSERT, UPDATE, DELETE on amicloud.*.
      sql/migrate_00x.sql are only for older installations.
-  6. Create the first administrator (the password is prompted for):
-       sudo -u apache php bin/amicloud-admin.php user:add --admin bob
-     The administrator creates further users in the web interface.
+  6. Sign in to the web interface https://amicloud.example.com/web.php
+     as admin with the password 12345 and set a new password right
+     away. Then create the users under "Users" (e.g. bob). admin is
+     a pure management account without files and cannot be used by
+     the programs.
   7. Test: https://amicloud.example.com/api.php?action=status
      (user bob, password geheim) and the web interface
      https://amicloud.example.com/web.php
@@ -309,8 +311,9 @@ browser, similar to ownCloud:
   - Public links: share a file or a folder with others, optionally
     with a password and an expiry date.
   - Personal settings: display name, password and app passwords.
-  - For administrators: create users, set the storage quota, reset
-    passwords, lock, delete.
+  - For the management account admin: create users, set the storage
+    quota, reset passwords (optionally forcing a change at the next
+    login), lock, delete. admin has no files of its own.
 
 APP PASSWORDS
 

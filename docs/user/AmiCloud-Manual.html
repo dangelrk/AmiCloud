@@ -351,10 +351,12 @@ and fill it in (table below).</li>
 then create a DB user with <code>SELECT, INSERT, UPDATE, DELETE</code> on
 <code>amicloud.*</code>. <code>sql/migrate_001.sql</code> to
 <code>migrate_004.sql</code> are only for older installations.</li>
-<li><strong>Create the first administrator</strong> (the password is prompted for):
-<pre>cd /var/www/amicloud
-sudo -u apache php bin/amicloud-admin.php user:add --admin bob</pre>
-The administrator creates further users in the web interface.</li>
+<li><strong>Sign in as administrator</strong>: <code>schema.sql</code> creates the
+management account <code>admin</code> with the password <code>12345</code>. Sign in at
+<code>https://amicloud.example.com/web.php</code> – the web interface asks for a new
+password right away. Then create the users under <em>Users</em>, e.g. <code>bob</code>.
+The administrator is a pure management account: it has no files of its own and
+cannot be used by the programs.</li>
 <li><strong>Test</strong>:
 <pre>curl -u bob:geheim "https://amicloud.example.com/api.php?action=status"
 AC_SERVER=https://amicloud.example.com AC_USER=bob AC_PASS=geheim \
@@ -391,8 +393,9 @@ comment, which can also be changed there</li>
 a password and an expiry date</li>
 <li><strong>Personal settings</strong>: display name, e-mail, password and
 app passwords</li>
-<li>for administrators: create <strong>users</strong>, set the storage
-quota, reset passwords, lock, delete</li>
+<li>for the management account <code>admin</code>: create <strong>users</strong>, set the storage
+quota, reset passwords (optionally forcing a change at the next login), lock, delete.
+The administrator has no files of its own and only sees the user management and its settings.</li>
 </ul>
 
 <h3 id="apppw">App passwords</h3>

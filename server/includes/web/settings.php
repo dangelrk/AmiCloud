@@ -9,8 +9,9 @@ if (!defined('AMICLOUD')) { http_response_code(403); exit; }
 function renderSettings(?array $newToken): string
 {
     $u      = Auth::$user;
-    $quota  = Users::quotaInfo($u);
-    $tokens = AppPasswords::listFor(Auth::$user_id);
+    $admin  = Auth::$is_admin;   /* Verwaltungskonto: nur Profil und Passwort */
+    $quota  = $admin ? null : Users::quotaInfo($u);
+    $tokens = $admin ? [] : AppPasswords::listFor(Auth::$user_id);
     $server = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'amicloud.example.com');
     ob_start();
 ?>
@@ -41,12 +42,17 @@ function renderSettings(?array $newToken): string
       <input id="pwNew" type="password" name="new" autocomplete="new-password" minlength="8" required>
       <label for="pwNew2">Wiederholen</label>
       <input id="pwNew2" type="password" name="new2" autocomplete="new-password" minlength="8" required>
+      <?php if (!$admin): ?>
       <span></span><label class="check"><input type="checkbox" name="revoke_tokens" value="1" checked> Alle App-Passwörter widerrufen</label>
       <p class="form-hint">Andere angemeldete Browser werden abgemeldet. Widerrufene Geräte brauchen danach ein neues App-Passwort.</p>
+      <?php else: ?>
+      <p class="form-hint">Andere angemeldete Browser werden abgemeldet.</p>
+      <?php endif; ?>
       <div class="form-actions"><button type="submit" class="btn btn-primary">Passwort ändern</button></div>
     </form>
   </section>
 
+  <?php if (!$admin): ?>
   <section class="card card-wide" id="devices">
     <h2>Geräte &amp; App-Passwörter</h2>
     <p class="form-hint">Für jeden Amiga oder PC ein eigenes Passwort anlegen und in <code>amicloud.cfg</code>
@@ -125,6 +131,7 @@ function renderSettings(?array $newToken): string
     <pre data-copy-src><?= h($server) ?></pre>
     <button type="button" class="btn" data-copy><?= icon('copy') ?>Kopieren</button>
   </section>
+  <?php endif; ?>
 </div>
 <?php
     return (string)ob_get_clean();
