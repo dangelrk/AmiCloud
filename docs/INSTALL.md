@@ -170,7 +170,7 @@ Weboberfläche nur *Benutzer* und *Einstellungen* und kann sich mit keinem
 Programm (`api.php`) verbinden. Normale Benutzer sind nie Administratoren.
 
 Jedes neue Benutzerkonto enthält als erste Datei `Disk.info`, das
-Workbench-Symbol für `AMICLOUD:`. Der Benutzer kann sie ersetzen oder
+Workbench-Symbol für `AMICLOUD:` (Fassung für 640x256). Der Benutzer kann sie ersetzen oder
 löschen. Vorhandene Konten bekommen sie nicht nachträglich.
 
 Danach unter *Benutzer* die eigentlichen Benutzer anlegen: Name,

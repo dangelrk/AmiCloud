@@ -22,6 +22,11 @@ Examples/AMICLOUD.mountlist project doc      tool=SYS:Utilities/MultiView pos=23
 Storage/DOSDrivers         drawer  drawer    win=80,50,300,100 pos=82,6
 Storage/DOSDrivers/AMICLOUD project mount    tool=C:Mount pos=82,6
 Server/ReadMe              project doc       tool=SYS:Utilities/MultiView pos=62,6
-# Symbol fuer das Laufwerk: nach AMICLOUD:Disk.info kopieren
-Storage/Icons/Disk         disk    disk-amicloud pos=82,6
-Storage/Icons              drawer  drawer    win=80,50,300,120 pos=192,6
+# Symbol fuer das Laufwerk, je nach Workbench-Aufloesung. Disk-Icons zeigt
+# Workbench in Schubladen nicht an; die Skripte Symbol-* tragen dasselbe
+# Bild und kopieren das passende nach AMICLOUD:Disk.info
+Storage/Icons/Disk-640x256 disk    disk-amicloud-flat
+Storage/Icons/Disk-640x512 disk    disk-amicloud
+Storage/Icons/Symbol-640x256 project disk-amicloud-flat tool=C:IconX tt=WINDOW=CON:40/60/560/80/Symbol/CLOSE/WAIT pos=52,6
+Storage/Icons/Symbol-640x512 project disk-amicloud tool=C:IconX tt=WINDOW=CON:40/60/560/80/Symbol/CLOSE/WAIT pos=192,6
+Storage/Icons              drawer  drawer    win=80,50,320,120 pos=192,6

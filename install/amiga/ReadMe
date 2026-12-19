@@ -34,7 +34,8 @@ Contents of this drawer
   C/amicloud-handler    handler for the volume AMICLOUD:
   C/amicloud-worker     network process of the handler
   Storage/DOSDrivers/AMICLOUD   DOSDriver for AMICLOUD:
-  Storage/Icons/Disk.info   volume icon, copy to AMICLOUD:
+  Storage/Icons/         volume icon for 640x256 and 640x512: double-click
+                         one to copy it to AMICLOUD:
   Docs/AmiCloud_english.guide   manual, English (AmigaGuide)
   Docs/AmiCloud.guide   manual, German (AmigaGuide)
   Examples/             example configuration and mountlist
@@ -114,7 +115,8 @@ Inhalt dieser Schublade
   C/amicloud-handler    Handler für das Laufwerk AMICLOUD:
   C/amicloud-worker     Netzwerk-Prozess des Handlers
   Storage/DOSDrivers/AMICLOUD   DOSDriver für AMICLOUD:
-  Storage/Icons/Disk.info   Laufwerkssymbol, nach AMICLOUD: kopieren
+  Storage/Icons/         Laufwerkssymbol für 640x256 und 640x512: Doppel-
+                         klick kopiert es nach AMICLOUD:
   Docs/AmiCloud.guide   Handbuch, deutsch (AmigaGuide)
   Docs/AmiCloud_english.guide   Handbuch, englisch (AmigaGuide)
   Examples/             Beispielkonfiguration und Mountlist

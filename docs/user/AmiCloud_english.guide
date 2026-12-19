@@ -880,12 +880,19 @@ Limits:
 @{b}Volume icon@{ub}
 
 For AMICLOUD: Workbench shows the icon Disk.info from its root
-directory. A matching one is in the installation drawer:
+directory. The installation drawer has two matching ones in
+Storage/Icons, depending on the Workbench resolution. Double-click
+Symbol-640x256 or Symbol-640x512 to copy it to the mounted volume.
+The same in a shell:
 
-  Copy Storage/Icons/Disk.info AMICLOUD:
+  Copy Storage/Icons/Disk-640x256.info AMICLOUD:Disk.info
+     (PAL hires, no interlace)
+  Copy Storage/Icons/Disk-640x512.info AMICLOUD:Disk.info
+     (interlace or graphics card)
 
 Then reboot. The file is stored on the server.
-New user accounts already contain it (older ones do not).
+New user accounts already contain the one for 640x256 (older ones
+do not).
 @endnode
 
 @node Dateinamen "Long file names (FFS: 30 characters)"

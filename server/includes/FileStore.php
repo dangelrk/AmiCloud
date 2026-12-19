@@ -582,8 +582,8 @@ class FileStore
     }
 
     /* Erste Datei eines neuen Kontos: das Laufwerkssymbol, das Workbench
-     * fuer AMICLOUD: anzeigt (skel/Disk.info, Bild disk-amicloud aus
-     * core/tools/mkicon.py). Eine normale Datei: der Benutzer darf sie
+     * fuer AMICLOUD: anzeigt (skel/Disk.info, Bild disk-amicloud-flat fuer
+     * 640x256 aus core/tools/mkicon.py). Eine normale Datei: der Benutzer darf sie
      * ersetzen oder loeschen. Angelegt wird sie im Namen des neuen
      * Benutzers, danach gilt wieder der angemeldete (Admin). Klappt es
      * nicht (z. B. winziges Kontingent), bleibt das Konto trotzdem gueltig. */

@@ -871,12 +871,18 @@ Grenzen:
 @{b}Laufwerkssymbol@{ub}
 
 Workbench zeigt für AMICLOUD: das Symbol Disk.info aus dessen
-Hauptverzeichnis. Ein passendes liegt in der Installationsschublade:
+Hauptverzeichnis. In der Installationsschublade liegen unter
+Storage/Icons zwei passende, je nach Auflösung der Workbench. Ein
+Doppelklick auf Symbol-640x256 oder Symbol-640x512 kopiert es auf das
+gemountete Laufwerk. Dasselbe in der Shell:
 
-  Copy Storage/Icons/Disk.info AMICLOUD:
+  Copy Storage/Icons/Disk-640x256.info AMICLOUD:Disk.info
+     (PAL Hires, ohne Interlace)
+  Copy Storage/Icons/Disk-640x512.info AMICLOUD:Disk.info
+     (Interlace oder Grafikkarte)
 
 Danach neu starten. Die Datei liegt dann auf dem Server.
-Neue Benutzerkonten enthalten sie schon (ältere nicht).
+Neue Benutzerkonten enthalten schon die für 640x256 (ältere nicht).
 @endnode
 
 @node Dateinamen "Lange Dateinamen (FFS: 30 Zeichen)"
