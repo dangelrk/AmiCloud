@@ -22,3 +22,6 @@ Examples/AMICLOUD.mountlist project doc      tool=SYS:Utilities/MultiView pos=23
 Storage/DOSDrivers         drawer  drawer    win=80,50,300,100 pos=82,6
 Storage/DOSDrivers/AMICLOUD project mount    tool=C:Mount pos=82,6
 Server/ReadMe              project doc       tool=SYS:Utilities/MultiView pos=62,6
+# Symbol fuer das Laufwerk: nach AMICLOUD:Disk.info kopieren
+Storage/Icons/Disk         disk    disk-amicloud pos=82,6
+Storage/Icons              drawer  drawer    win=80,50,300,120 pos=192,6

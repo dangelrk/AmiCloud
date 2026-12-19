@@ -877,6 +877,15 @@ Limits:
     be reached via AMICLOUD: (the name is reserved for diagnostics,
     see @{" Troubleshooting " link Fehlersuche}).
 
+@{b}Volume icon@{ub}
+
+For AMICLOUD: Workbench shows the icon Disk.info from its root
+directory. A matching one is in the installation drawer:
+
+  Copy Storage/Icons/Disk.info AMICLOUD:
+
+Then reboot. The file is stored on the server.
+New user accounts already contain it (older ones do not).
 @endnode
 
 @node Dateinamen "Long file names (FFS: 30 characters)"

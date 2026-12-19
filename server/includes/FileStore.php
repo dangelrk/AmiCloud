@@ -581,6 +581,34 @@ class FileStore
         ]];
     }
 
+    /* Erste Datei eines neuen Kontos: das Laufwerkssymbol, das Workbench
+     * fuer AMICLOUD: anzeigt (skel/Disk.info, Bild disk-amicloud aus
+     * core/tools/mkicon.py). Eine normale Datei: der Benutzer darf sie
+     * ersetzen oder loeschen. Angelegt wird sie im Namen des neuen
+     * Benutzers, danach gilt wieder der angemeldete (Admin). Klappt es
+     * nicht (z. B. winziges Kontingent), bleibt das Konto trotzdem gueltig. */
+    public static function seedNewUser(int $id): void
+    {
+        $row  = Users::find($id);
+        $data = @file_get_contents(dirname(__DIR__) . '/skel/Disk.info');
+        if ($row === null || $data === false) {
+            error_log('AmiCloud: skel/Disk.info fehlt, neues Konto bleibt leer');
+            return;
+        }
+        $saved = [Auth::$user_id, Auth::$username, Auth::$is_admin, Auth::$user];
+        try {
+            Auth::setUser($row);
+            $r = self::uploadImpl('/Disk.info', $data, null, null, null, true);
+            if ($r[0] !== 0) {
+                error_log('AmiCloud: Disk.info nicht angelegt: ' . $r[1]);
+            }
+        } catch (Throwable $e) {
+            error_log('AmiCloud: Disk.info nicht angelegt: ' . $e->getMessage());
+        } finally {
+            [Auth::$user_id, Auth::$username, Auth::$is_admin, Auth::$user] = $saved;
+        }
+    }
+
     /* ------------------------------------------------------------------ */
     public static function delete(string $path, bool $recursive = false,
                                   ?int $ifRevision = null, ?int $ifId = null): void

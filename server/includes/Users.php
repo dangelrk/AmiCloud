@@ -224,7 +224,11 @@ class Users
             password_hash($pass, PASSWORD_BCRYPT, ['cost' => self::BCRYPT_COST]),
             $display, $email, $quota, $admin ? 1 : 0, $mustChange ? 1 : 0,
         ]);
-        return [(int)DB::get()->lastInsertId(), null];
+        $id = (int)DB::get()->lastInsertId();
+        if (!$admin) {
+            FileStore::seedNewUser($id);
+        }
+        return [$id, null];
     }
 
     /* Wuerde die Aenderung den letzten aktiven Admin entfernen? */

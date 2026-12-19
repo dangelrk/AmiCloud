@@ -35,6 +35,7 @@ Der Server liegt im Ordner `server/`:
 | `share.php` | öffentliche Linkseite (Download ohne Konto, optional mit Passwort/Ablaufdatum) |
 | `bin/amicloud-admin.php` | Verwaltung auf der Kommandozeile (Benutzer anlegen, Passwort, Admin, Kontingent …); `bin/` ist für den Browser gesperrt |
 | `includes/` | PHP-Klassen (per `.htaccess` für Browser gesperrt) |
+| `skel/Disk.info` | Laufwerkssymbol für `AMICLOUD:`; jedes neue Benutzerkonto bekommt es als erste Datei (`skel/` ist für den Browser gesperrt) |
 | `sql/schema.sql` | Datenbankschema für eine Neuinstallation (`sql/` per `.htaccess` für Browser gesperrt) |
 | `sql/migrate_001.sql` … `migrate_007.sql` | Nachrüsten älterer Installationen |
 | `config.php.example` | Vorlage für `config.php` |
@@ -167,6 +168,10 @@ Ein Administrator ist ein **reines Verwaltungskonto**: Er legt
 Benutzer an und verwaltet sie, hat aber selbst keine Dateien, sieht in der
 Weboberfläche nur *Benutzer* und *Einstellungen* und kann sich mit keinem
 Programm (`api.php`) verbinden. Normale Benutzer sind nie Administratoren.
+
+Jedes neue Benutzerkonto enthält als erste Datei `Disk.info`, das
+Workbench-Symbol für `AMICLOUD:`. Der Benutzer kann sie ersetzen oder
+löschen. Vorhandene Konten bekommen sie nicht nachträglich.
 
 Danach unter *Benutzer* die eigentlichen Benutzer anlegen: Name,
 Startpasswort, Kontingent. Das Häkchen „Muss beim ersten Web-Login ein

@@ -332,6 +332,7 @@ baut zuerst alles für den Amiga und legt dann unter
 | `Examples/` | `config-examples/*` |
 | `Storage/DOSDrivers/AMICLOUD` | `handler/cloudhandler/mount/AMICLOUD` (über `DIST_EXTRA` im Makefile) |
 | `Install-AmiCloud` (Installer), `Install-AmiCloud.shell`, `Uninstall-AmiCloud`, `ReadMe` | `install/amiga/` |
+| `Storage/Icons/Disk.info` | Laufwerkssymbol für `AMICLOUD:`, ebenfalls aus `icons.spec` |
 | `*.info` | erzeugt nach `install/amiga/icons.spec` |
 | `LICENSE` | GPLv3-Text |
 

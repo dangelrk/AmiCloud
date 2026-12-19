@@ -868,6 +868,15 @@ Grenzen:
     AMICLOUD: nicht erreichbar (der Name ist für die Diagnose reserviert,
     siehe @{" Fehlersuche " link Fehlersuche}).
 
+@{b}Laufwerkssymbol@{ub}
+
+Workbench zeigt für AMICLOUD: das Symbol Disk.info aus dessen
+Hauptverzeichnis. Ein passendes liegt in der Installationsschublade:
+
+  Copy Storage/Icons/Disk.info AMICLOUD:
+
+Danach neu starten. Die Datei liegt dann auf dem Server.
+Neue Benutzerkonten enthalten sie schon (ältere nicht).
 @endnode
 
 @node Dateinamen "Lange Dateinamen (FFS: 30 Zeichen)"
