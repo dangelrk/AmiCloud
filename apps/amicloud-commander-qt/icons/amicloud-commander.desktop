@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AmiCloud Commander
+GenericName=File Manager
+Comment=Dual-pane file manager for AmiCloud
+Comment[de]=Zwei-Fenster-Dateimanager für AmiCloud
+Exec=amicloud-commander
+Icon=amicloud-commander
+Terminal=false
+Categories=Qt;Utility;FileManager;

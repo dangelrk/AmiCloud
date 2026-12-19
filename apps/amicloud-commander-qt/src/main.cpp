@@ -18,6 +18,7 @@ extern int ac_errors_to_stderr;
 }
 
 #include <QApplication>
+#include <QIcon>
 #include <QMessageBox>
 #include <cstring>
 #include <cstdlib>
@@ -52,6 +53,14 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
     QApplication::setApplicationName("AmiCloud Commander");
     QApplication::setApplicationVersion(AC_VERSION);
+    // macOS takes it from the bundle; setting it here would replace that one
+#ifndef Q_OS_MACOS
+    QIcon icon;
+    for (int s : {16, 24, 32, 48, 64, 128, 256})
+        icon.addFile(QStringLiteral(":/icons/%1.png").arg(s), QSize(s, s));
+    QApplication::setWindowIcon(icon);
+    QGuiApplication::setDesktopFileName(QStringLiteral("amicloud-commander"));   // Linux: amicloud-commander.desktop
+#endif
 
     AcConfig cfg;
     std::memset(&cfg, 0, sizeof(cfg));

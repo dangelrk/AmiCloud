@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="AmiCloud Commander">
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <!-- Copyright (C) 2026 Ronny Krueger -->
+  <!-- vereinfachte Fassung bis 32 Pixel -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3766"/>
+      <stop offset="1" stop-color="#141b33"/>
+    </linearGradient>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="560">
+      <stop offset="0" stop-color="#7cb8ff"/>
+      <stop offset=".45" stop-color="#3c7fe0"/>
+      <stop offset="1" stop-color="#2050a8"/>
+    </linearGradient>
+    <linearGradient id="case" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f7fa"/>
+      <stop offset="1" stop-color="#b4bac8"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)"/>
+  <g>
+    <rect x="170" y="610" width="318" height="230" rx="20" fill="#fff"/>
+    <rect x="536" y="610" width="318" height="230" rx="20" fill="#fff"/>
+    <rect x="170" y="700" width="318" height="50" fill="#3c7fe0"/>
+    <rect x="536" y="700" width="318" height="50" fill="#f29b26"/>
+  </g>
+  <g transform="translate(-101 -74) scale(1.2)">
+    <g fill="#0d1530" stroke="#0d1530" stroke-width="44" stroke-linejoin="round"><circle cx="312" cy="462" r="112"/><circle cx="494" cy="372" r="172"/><circle cx="704" cy="446" r="128"/><rect x="312" y="400" width="392" height="174"/></g>
+    <g fill="url(#blue)"><circle cx="312" cy="462" r="112"/><circle cx="494" cy="372" r="172"/><circle cx="704" cy="446" r="128"/><rect x="312" y="400" width="392" height="174"/></g>
+    <path fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="18" stroke-linecap="round" d="M362 330 A140 140 0 0 1 440 246 M232 448 A82 82 0 0 1 276 390"/>
+  </g>
+  <path fill="#fff" fill-rule="evenodd" transform="translate(356 214) scale(1.62) skewX(-10)" d="M78 0 H136 L186 198 H212 V220 H112 V198 H132 L121 152 H66 L52 198 H74 V220 H0 V198 H24 Z M73 130 H116 L98 56 Z"/>
+</svg>

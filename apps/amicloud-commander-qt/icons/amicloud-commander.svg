@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="AmiCloud Commander">
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <!-- Copyright (C) 2026 Ronny Krueger -->
+  <!-- Wolke mit dem Amiga-A ueber zwei Dateifenstern -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3766"/>
+      <stop offset="1" stop-color="#141b33"/>
+    </linearGradient>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="574">
+      <stop offset="0" stop-color="#7cb8ff"/>
+      <stop offset=".45" stop-color="#3c7fe0"/>
+      <stop offset="1" stop-color="#2050a8"/>
+    </linearGradient>
+    <linearGradient id="case" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f7fa"/>
+      <stop offset="1" stop-color="#b4bac8"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)"/>
+  <rect x="196" y="560" width="632" height="264" rx="34" fill="url(#case)" stroke="#0d1530" stroke-width="14"/>
+  <g>
+    <rect x="228" y="618" width="270" height="176" rx="12" fill="#0d1530"/>
+    <rect x="236" y="626" width="254" height="160" rx="6" fill="#fff"/>
+    <rect x="236" y="626" width="254" height="30" fill="#3c7fe0"/>
+    <rect x="256" y="674" width="150" height="16" rx="4" fill="#39456b"/>
+    <rect x="256" y="712" width="190" height="16" rx="4" fill="#39456b"/>
+    <rect x="256" y="750" width="120" height="16" rx="4" fill="#39456b"/>
+  </g>
+  <g>
+    <rect x="526" y="618" width="270" height="176" rx="12" fill="#0d1530"/>
+    <rect x="534" y="626" width="254" height="160" rx="6" fill="#fff"/>
+    <rect x="534" y="626" width="254" height="30" fill="#3c7fe0"/>
+    <rect x="554" y="674" width="150" height="16" rx="4" fill="#39456b"/>
+    <rect x="534" y="704" width="254" height="32" fill="#f29b26"/>
+    <rect x="554" y="712" width="190" height="16" rx="4" fill="#fff"/>
+    <rect x="554" y="750" width="120" height="16" rx="4" fill="#39456b"/>
+  </g>
+  <g transform="translate(0 0) scale(1)">
+    <g fill="#0d1530" stroke="#0d1530" stroke-width="60" stroke-linejoin="round"><circle cx="312" cy="462" r="112"/><circle cx="494" cy="372" r="172"/><circle cx="704" cy="446" r="128"/><rect x="312" y="400" width="392" height="174"/></g>
+    <g fill="url(#blue)"><circle cx="312" cy="462" r="112"/><circle cx="494" cy="372" r="172"/><circle cx="704" cy="446" r="128"/><rect x="312" y="400" width="392" height="174"/></g>
+    <path fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="18" stroke-linecap="round" d="M362 330 A140 140 0 0 1 440 246 M232 448 A82 82 0 0 1 276 390"/>
+  </g>
+  <path fill="#fff" fill-rule="evenodd" transform="translate(424 276) scale(1.14) skewX(-10)" d="M78 0 H136 L186 198 H212 V220 H112 V198 H132 L121 152 H66 L52 198 H74 V220 H0 V198 H24 Z M73 130 H116 L98 56 Z"/>
+</svg>

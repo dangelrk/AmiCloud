@@ -13,7 +13,8 @@
 #   make qt        (top level, see docs/BUILD.md), or directly:
 #   cmake -S apps/amicloud-commander-qt -B build/amicloud-commander-qt
 #   cmake --build build/amicloud-commander-qt
-# Output: <repo-root>/bin/pc/amicloud-commander (shared top-level bin dir)
+# Output: <repo-root>/bin/pc/amicloud-commander (shared top-level bin dir); on macOS
+#         "AmiCloud Commander.app" there and amicloud-commander as a launcher script
 cmake_minimum_required(VERSION 3.16)
 project(amicloud-commander LANGUAGES C CXX)
 
@@ -75,6 +76,7 @@ set(CORE_SRCS
 set_source_files_properties(${CORE_SRCS} PROPERTIES LANGUAGE C)
 
 add_executable(amicloud-commander
+    icons/icons.qrc
     ${CORE_SRCS}
     src/main.cpp
     src/mainwindow.cpp
@@ -101,3 +103,35 @@ set_target_properties(amicloud-commander PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../../bin/pc
     WIN32_EXECUTABLE ON
 )
+
+# Program icon (icons/, made by core/tools/mkappicon.py). macOS: a bundle
+# "AmiCloud Commander.app", plus a launcher script under the old name for the shell.
+if(WIN32)
+    target_sources(amicloud-commander PRIVATE icons/amicloud-commander.rc)
+    # windres looks for the .ico in the include paths, not next to the .rc
+    target_include_directories(amicloud-commander PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/icons)
+elseif(APPLE)
+    set(APP_ICON ${CMAKE_CURRENT_SOURCE_DIR}/icons/amicloud-commander.icns)
+    set_source_files_properties(${APP_ICON} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    target_sources(amicloud-commander PRIVATE ${APP_ICON})
+    file(STRINGS ${LIBS_DIR}/libcloudcore/include/cloudcore/version.h AC_VERSION_LINE
+         REGEX "#define AC_VERSION ")
+    string(REGEX REPLACE ".*\"([^\"]+)\".*" "\\1" AC_VERSION "${AC_VERSION_LINE}")
+    set_target_properties(amicloud-commander PROPERTIES
+        MACOSX_BUNDLE ON
+        OUTPUT_NAME "AmiCloud Commander"
+        MACOSX_BUNDLE_BUNDLE_NAME "AmiCloud Commander"
+        MACOSX_BUNDLE_GUI_IDENTIFIER de.planet-rk.amicloud-commander
+        MACOSX_BUNDLE_ICON_FILE amicloud-commander.icns
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "${AC_VERSION}"
+        MACOSX_BUNDLE_BUNDLE_VERSION "${AC_VERSION}"
+        MACOSX_BUNDLE_COPYRIGHT "© 2026 Ronny Krueger, GPL-3.0-or-later"
+    )
+    # the linker signs only the program; with the icon the bundle needs its own
+    add_custom_command(TARGET amicloud-commander POST_BUILD
+        COMMAND codesign --force --sign - "$<TARGET_BUNDLE_DIR:amicloud-commander>"
+        COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/icons/launcher-macos.sh
+                ${ROOT_DIR}/bin/pc/amicloud-commander
+        VERBATIM
+    )
+endif()

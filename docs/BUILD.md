@@ -66,6 +66,13 @@ cmake -S apps/amicloud-commander-qt -B build/amicloud-commander-qt
 cmake --build build/amicloud-commander-qt           # Qt
 ```
 
+Die Programmsymbole liegen fertig unter `apps/<programm>/icons/`: `.icns` (macOS),
+`.ico` mit `.rc` (Windows, landet in der `.exe`), `png/` und `.desktop`
+(Linux). Nach einer Änderung an der `.svg` erzeugt `core/tools/mkappicon.py`
+sie neu (nur macOS, Python mit Pillow).
+Für AmiCloud Desktop macht das `scripts/make_desktop_icon.sh` aus
+`server/logo.svg`.
+
 AmiCloud Desktop hat einen Selbsttest ohne Oberfläche gegen einen echten
 Server (am besten ein leeres Testkonto; er legt `/dt_<pid>/` an):
 
@@ -80,7 +87,7 @@ AC_TEST_SERVER=http://127.0.0.1:8099 AC_TEST_USER=tester AC_TEST_PASS=… \
 | `apps/amicloud` | `amicloud` | ja | – | ja |
 | `apps/amicloud-shell` | `amicloud-shell` | ja | – | ja |
 | `apps/amicloud-sync` | `amicloud-sync` | ja | – | ja |
-| `apps/amicloud-commander-qt` | `amicloud-commander` (Qt 6) | – | ja | – |
+| `apps/amicloud-commander-qt` | `amicloud-commander` (Qt 6; macOS: `AmiCloud Commander.app` mit Startskript `amicloud-commander`) | – | ja | – |
 | `apps/amicloud-desktop-qt` | `AmiCloud Desktop.app` (Qt 6, macOS; Abgleich im Hintergrund) | – | ja | – |
 | `apps/amicloud-commander-mui` | `amicloud-commander` (MUI) | – | – | ja |
 | `apps/amicloud-prefs` | `AmiCloudPrefs` | – | – | ja |

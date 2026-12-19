@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AmiCloud Desktop
+GenericName=Folder Sync
+Comment=Keep folders in sync with AmiCloud
+Comment[de]=Ordner im Hintergrund mit AmiCloud abgleichen
+Exec=amicloud-desktop
+Icon=amicloud-desktop
+Terminal=false
+Categories=Qt;Network;FileTransfer;

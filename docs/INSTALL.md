@@ -496,10 +496,14 @@ make install PREFIX=$HOME/.local         # oder in das eigene Home
 make install DESTDIR=/tmp/paket          # für Paketbau
 ```
 
-`make install` kopiert alles aus `bin/pc/`. Alternativ die Programme von
+`make install` kopiert die Programme aus `bin/pc/`, unter macOS auch
+`AmiCloud Commander.app` (AmiCloud Desktop kommt dort per `.dmg`), unter
+Linux dazu Startmenü-Eintrag und Symbole nach `share/`. Alternativ die Programme von
 Hand aus `bin/pc/` an einen Ort im `PATH` kopieren. Deinstallieren: die
 Dateien `amicloud`, `amicloud-shell`, `amicloud-sync`, `amicloud-commander`
-dort wieder löschen.
+dort wieder löschen, unter macOS auch `AmiCloud Commander.app`, unter Linux
+`share/applications/amicloud-*.desktop` und
+`share/icons/hicolor/*/apps/amicloud-*.png`.
 
 ### Konfiguration (PC)
 

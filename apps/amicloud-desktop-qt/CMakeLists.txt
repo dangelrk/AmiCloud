@@ -15,6 +15,7 @@ project(amicloud-desktop LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
 # no AUTOUIC: it would take ui_hooks.h for a generated .ui header
 
 if(APPLE)
@@ -91,17 +92,23 @@ endif()
 
 if(APPLE)
     # app icon, made by scripts/make_desktop_icon.sh from server/logo.svg
-    set(APP_ICON ${CMAKE_CURRENT_SOURCE_DIR}/macos/AmiCloud.icns)
+    set(APP_ICON ${CMAKE_CURRENT_SOURCE_DIR}/icons/amicloud-desktop.icns)
     set_source_files_properties(${APP_ICON} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
     add_executable(amicloud-desktop MACOSX_BUNDLE ${CORE_SRCS} ${APP_SRCS} ${APP_ICON})
     set_target_properties(amicloud-desktop PROPERTIES
         OUTPUT_NAME "AmiCloud Desktop"
         MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/macos/Info.plist.in
         MACOSX_BUNDLE_GUI_IDENTIFIER de.planet-rk.amicloud-desktop
-        MACOSX_BUNDLE_ICON_FILE AmiCloud.icns
+        MACOSX_BUNDLE_ICON_FILE amicloud-desktop.icns
     )
 else()
-    add_executable(amicloud-desktop ${CORE_SRCS} ${APP_SRCS})
+    # window icon from the resources; Windows also needs it in the .exe
+    add_executable(amicloud-desktop ${CORE_SRCS} ${APP_SRCS} icons/icons.qrc)
+    if(WIN32)
+        target_sources(amicloud-desktop PRIVATE icons/amicloud-desktop.rc)
+        # windres looks for the .ico in the include paths, not next to the .rc
+        target_include_directories(amicloud-desktop PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/icons)
+    endif()
 endif()
 
 # version from the core (AC_VERSION) for Info.plist

@@ -13,6 +13,7 @@
 #include "trayapp.h"
 
 #include <QApplication>
+#include <QIcon>
 #include <QLockFile>
 #include <QMessageBox>
 #include <QSystemTrayIcon>
@@ -27,6 +28,14 @@ int main(int argc, char **argv)
     QApplication::setOrganizationName(QStringLiteral("AmiCloud"));
     QApplication::setApplicationName(QStringLiteral("AmiCloud Desktop"));
     QApplication::setApplicationVersion(QStringLiteral(AC_VERSION));
+    // macOS takes it from the bundle; setting it here would replace that one
+#ifndef Q_OS_MACOS
+    QIcon icon;
+    for (int s : {16, 24, 32, 48, 64, 128, 256})
+        icon.addFile(QStringLiteral(":/icons/%1.png").arg(s), QSize(s, s));
+    QApplication::setWindowIcon(icon);
+    QGuiApplication::setDesktopFileName(QStringLiteral("amicloud-desktop"));   // Linux: amicloud-desktop.desktop
+#endif
     QApplication::setQuitOnLastWindowClosed(false);   // lives in the menu bar
 
     // one instance per user: two would sync the same folder at once
