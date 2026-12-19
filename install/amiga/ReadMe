@@ -24,6 +24,7 @@ Contents of this drawer
   Install-Datei           helper script of the shell variant
   Uninstall-AmiCloud    uninstall script (icon or Execute)
   ReadMe                this file
+  Icons/                program icons for 640x512 and in colour (RTG)
   LICENSE               GNU General Public License, version 3
   THIRD-PARTY-NOTICES   license of the third-party component Parson (MIT)
   C/amicloud            command line client (one command per call)
@@ -34,8 +35,8 @@ Contents of this drawer
   C/amicloud-handler    handler for the volume AMICLOUD:
   C/amicloud-worker     network process of the handler
   Storage/DOSDrivers/AMICLOUD   DOSDriver for AMICLOUD:
-  Storage/Icons/         volume icon for 640x256 and 640x512: double-click
-                         one to copy it to AMICLOUD:
+  Storage/Icons/         volume icon for 640x256, 640x512 and RTG: double-
+                         click one to copy it to AMICLOUD:
   Docs/AmiCloud_english.guide   manual, English (AmigaGuide)
   Docs/AmiCloud.guide   manual, German (AmigaGuide)
   Examples/             example configuration and mountlist
@@ -105,6 +106,7 @@ Inhalt dieser Schublade
   Install-Datei           Hilfsskript der Shell-Variante
   Uninstall-AmiCloud    Deinstallationsskript (Icon oder Execute)
   ReadMe                diese Datei
+  Icons/                Programm-Icons für 640x512 und in Farbe (RTG)
   LICENSE               GNU General Public License, Version 3
   THIRD-PARTY-NOTICES   Lizenz der Fremdkomponente Parson (MIT)
   C/amicloud            Kommandozeilen-Client (ein Befehl je Aufruf)
@@ -115,7 +117,7 @@ Inhalt dieser Schublade
   C/amicloud-handler    Handler für das Laufwerk AMICLOUD:
   C/amicloud-worker     Netzwerk-Prozess des Handlers
   Storage/DOSDrivers/AMICLOUD   DOSDriver für AMICLOUD:
-  Storage/Icons/         Laufwerkssymbol für 640x256 und 640x512: Doppel-
+  Storage/Icons/         Laufwerkssymbol für 640x256, 640x512 und RTG: Doppel-
                          klick kopiert es nach AMICLOUD:
   Docs/AmiCloud.guide   Handbuch, deutsch (AmigaGuide)
   Docs/AmiCloud_english.guide   Handbuch, englisch (AmigaGuide)

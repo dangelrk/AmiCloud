@@ -184,6 +184,19 @@ Test:
   amicloud list /
   Dir AMICLOUD:
 
+@{b}Icons für andere Auflösungen@{ub}
+
+Die Programm-Icons sind für 640x256 gezeichnet. Andere Fassungen
+liegen in der Schublade Icons:
+
+  Icons/640x512   vier Farben, für Interlace und Grafikkarte
+  Icons/RTG       in Farbe, ab OS 3.5 (icon.library 44)
+
+Zum Austauschen über das vorhandene Icon kopieren, zum Beispiel:
+
+  Copy Icons/RTG/amicloud-commander.info SYS:Tools/
+
+Eigene Tooltypes und die Position des alten Icons gehen dabei verloren.
 @endnode
 
 @node Manuell "Manuelle Installation"
@@ -872,9 +885,9 @@ Grenzen:
 
 Workbench zeigt für AMICLOUD: das Symbol Disk.info aus dessen
 Hauptverzeichnis. In der Installationsschublade liegen unter
-Storage/Icons zwei passende, je nach Auflösung der Workbench. Ein
-Doppelklick auf Symbol-640x256 oder Symbol-640x512 kopiert es auf das
-gemountete Laufwerk. Dasselbe in der Shell:
+Storage/Icons drei passende, je nach Auflösung der Workbench. Ein
+Doppelklick auf Symbol-640x256, Symbol-640x512 oder Symbol-RTG (Farbe,
+ab OS 3.5) kopiert es auf das gemountete Laufwerk. Dasselbe in der Shell:
 
   Copy Storage/Icons/Disk-640x256.info AMICLOUD:Disk.info
      (PAL Hires, ohne Interlace)

@@ -332,7 +332,7 @@ baut zuerst alles für den Amiga und legt dann unter
 | `Examples/` | `config-examples/*` |
 | `Storage/DOSDrivers/AMICLOUD` | `handler/cloudhandler/mount/AMICLOUD` (über `DIST_EXTRA` im Makefile) |
 | `Install-AmiCloud` (Installer), `Install-AmiCloud.shell`, `Uninstall-AmiCloud`, `ReadMe` | `install/amiga/` |
-| `Storage/Icons/Disk-640x256.info`, `Disk-640x512.info`, `Symbol-*` | Laufwerkssymbol für `AMICLOUD:` (flach bzw. für Interlace/Grafikkarte), ebenfalls aus `icons.spec`; die Skripte `Symbol-*` (`install/amiga/Storage/Icons/`) kopieren es per Doppelklick, weil Workbench Disk-Icons in Schubladen nicht anzeigt |
+| `Storage/Icons/Disk-640x256.info`, `Disk-640x512.info`, `Disk-RTG.info`, `Symbol-*` | Laufwerkssymbol für `AMICLOUD:` (flach, für Interlace/Grafikkarte, in Farbe), ebenfalls aus `icons.spec`; die Skripte `Symbol-*` (`install/amiga/Storage/Icons/`) kopieren es per Doppelklick, weil Workbench Disk-Icons in Schubladen nicht anzeigt |
 | `*.info` | erzeugt nach `install/amiga/icons.spec` |
 | `LICENSE` | GPLv3-Text |
 
