@@ -2,7 +2,7 @@
 
 Diese Seite beschreibt, was auf einem neuen Windows-Rechner nötig ist, um
 die Windows-Programme von **AmiCloud, AmiVCS, AmiOwnCloud und AmiDevIDE**
-sowie den **AmiCloud-Installer** zu bauen. Einzelschritte und Hintergründe
+sowie die **Installer** von AmiCloud und AmiVCS zu bauen. Einzelschritte und Hintergründe
 stehen in [BUILD.md](BUILD.md#windows-nativ-mit-qtmingw) und in der
 `INSTALL.md` von AmiDevIDE.
 
@@ -15,7 +15,7 @@ stehen in [BUILD.md](BUILD.md#windows-nativ-mit-qtmingw) und in der
 | Qt „6.12 → MinGW 15.1.0 64-bit“ | 6.12.0 | Qt Online Installer | Fensterprogramme |
 | Qt „Build Tools“: MinGW 15.1.0 64-bit, CMake, Ninja | CMake 3.30.5 | Qt Online Installer | Compiler und Build |
 | Python ab 3.11 (von python.org, nicht aus dem Microsoft Store) | 3.13 | <https://www.python.org> | AmiDevIDE |
-| Inno Setup 7 | 7 | <https://jrsoftware.org/isinfo.php> | AmiCloud-Installer |
+| Inno Setup 7 | 7 | <https://jrsoftware.org/isinfo.php> | Installer |
 | 7-Zip | – | <https://www.7-zip.org> | nur für die Amiga-Toolchain (Abschnitt 5) |
 
 MSYS2 wird nicht gebraucht. **libcurl** muss nicht installiert werden: Das
@@ -54,7 +54,7 @@ Alles liegt in `_winbuild/` neben den Projekten (anderer Ort: `WORK=…`):
 
 | Ordner | Inhalt |
 |---|---|
-| `dist/setup/` | `AmiCloud-Setup-<version>.exe` |
+| `dist/setup/` | `AmiCloud-Setup-<version>.exe`, `AmiVCS-Setup-<version>.exe` |
 | `dist/AmiCloud/` | `amicloud-desktop`, `amicloud-commander`, `amicloud`, `amicloud-shell`, `amicloud-sync` |
 | `dist/AmiVCS/` | `amivcs-gui`, `amivcs` |
 | `dist/AmiOwnCloud/` | `amiowncloud-sync`, `amiowncloud-synctest` |
@@ -62,7 +62,9 @@ Alles liegt in `_winbuild/` neben den Projekten (anderer Ort: `WORK=…`):
 | `log/` | ein Protokoll je Projekt |
 
 Die Ordner enthalten die Qt- und MinGW-DLLs und lassen sich so weitergeben.
-Optionen des Installers: [BUILD.md](BUILD.md#windows-installer).
+Die Installer entstehen aus `install/windows/` im jeweiligen Projekt
+(`make_setup.sh` und ein Inno-Setup-Skript). Optionen:
+[BUILD.md](BUILD.md#windows-installer), bei AmiVCS ebenfalls `docs/BUILD.md`.
 
 ## 4. Tests unter Windows
 

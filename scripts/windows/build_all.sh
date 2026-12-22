@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Ronny Krueger
-# Baut aus frischen Clones alle Windows-Programme und den AmiCloud-Installer.
+# Baut aus frischen Clones alle Windows-Programme und die Installer.
 # Voraussetzungen und Erklaerung: docs/BUILD-WINDOWS.md. In der Git-Bash:
 #
 #   sh scripts/windows/build_all.sh [AmiCloud] [AmiVCS] [AmiOwnCloud] [AmiDevIDE]
@@ -41,7 +41,7 @@ need "$QTDIR/bin/windeployqt.exe" "Qt 6.12 fuer MinGW"
 need "$MINGW/bin/mingw32-make.exe" "MinGW 15.1 aus dem Qt-Installer"
 need "$QT_TOOLS/CMake_64/bin/cmake.exe" "CMake aus dem Qt-Installer"
 need "$QT_TOOLS/Ninja/ninja.exe" "Ninja aus dem Qt-Installer"
-if has AmiCloud; then need "$ISCC" "Inno Setup 7"; fi
+if has AmiCloud || has AmiVCS; then need "$ISCC" "Inno Setup 7"; fi
 if has AmiDevIDE; then need "$PYDIR/python.exe" "Python 3.11+"; fi
 export PATH="$MINGW/bin:$QTDIR/bin:$QT_TOOLS/CMake_64/bin:$QT_TOOLS/Ninja:$PYDIR:/c/Program Files/7-Zip:$PATH"
 export CMAKE_GENERATOR=Ninja ISCC
@@ -115,10 +115,10 @@ build() {
     # -B: immer vollstaendig, keine Objekte aelterer Staende
     mingw32-make -B -j"$JOBS" pc PKG_CF="$PKG_CF" PKG_LF="$PKG_LF" &&
     mingw32-make qt && deploy "$1" bin/pc/*.exe || return 1
-    if [ "$1" = AmiCloud ]; then
+    if [ -f install/windows/make_setup.sh ]; then
         CURL_LICENSE="$CURL_SRC/COPYING" sh install/windows/make_setup.sh &&
         mkdir -p "$WORK/dist/setup" &&
-        cp build/release/AmiCloud-Setup-*.exe "$WORK/dist/setup/"
+        cp build/release/"$1"-Setup-*.exe "$WORK/dist/setup/"
     fi
 }
 
