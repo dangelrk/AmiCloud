@@ -201,12 +201,10 @@ QWidget *SettingsDialog::buildSyncTab()
                                "nächsten Abgleich zurück."));
     hint->setWordWrap(true);
     form->addRow(QString(), hint);
-    if (platformAutostartSupported()) {
-        // lives in the system (login items), not in our settings file
-        m_autostart = new QCheckBox(tr("Bei der Anmeldung starten"));
-        m_autostart->setChecked(platformAutostartEnabled());
-        form->addRow(QString(), m_autostart);
-    }
+    // lives in the system (login items), not in our settings file
+    m_autostart = new QCheckBox(tr("Bei der Anmeldung starten"));
+    m_autostart->setChecked(platformAutostartEnabled());
+    form->addRow(QString(), m_autostart);
     return w;
 }
 
@@ -314,7 +312,7 @@ void SettingsDialog::accept()
         }
     }
 
-    if (m_autostart && m_autostart->isChecked() != platformAutostartEnabled()) {
+    if (m_autostart->isChecked() != platformAutostartEnabled()) {
         QString err;
         if (!platformSetAutostart(m_autostart->isChecked(), &err) || !err.isEmpty())
             QMessageBox::information(this, windowTitle(),

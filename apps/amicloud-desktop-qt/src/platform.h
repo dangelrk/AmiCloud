@@ -3,7 +3,8 @@
 //
 // platform.h — the little bit that differs per system. macOS: a status
 // menu app (LSUIElement) is not brought to the front by showing a
-// window, it has to activate itself; start at login via SMAppService.
+// window, it has to activate itself. Start at login: SMAppService on
+// macOS, the Run key on Windows, ~/.config/autostart on Linux.
 #pragma once
 
 #include <QString>
@@ -14,8 +15,7 @@ class QObject;
 
 void platformActivate();
 
-// start at login (macOS: SMAppService.mainApp; elsewhere not yet)
-bool platformAutostartSupported();
+// start at login; Windows and Linux start with --autostart (see main.cpp)
 bool platformAutostartEnabled();
 // false with a message in *error
 bool platformSetAutostart(bool on, QString *error);

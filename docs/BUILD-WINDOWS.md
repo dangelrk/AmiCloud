@@ -76,11 +76,6 @@ Optionen des Installers: [BUILD.md](BUILD.md#windows-installer).
   Voraussetzungen (Tab und Doppelpunkt in Dateinamen, Konfiguration über
   `HOME` statt `USERPROFILE`).
 
-Bekannter Fehler: `localfs_remove()` (`core/libcloudfs/src/localfs_pc.c`)
-löscht unter Windows keine leeren Ordner, weil `remove()` dort nur Dateien
-löscht. AmiVCS lässt deshalb nach `switch` und `merge --abort` leere Ordner
-stehen.
-
 ## 5. Amiga-Programme auf Windows
 
 Für die Windows-Programme nicht nötig. Die vbcc-Toolchain baut AmiDevIDE mit

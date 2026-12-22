@@ -10,11 +10,6 @@ void platformActivate()
     [NSApp activate];   // macOS 14+, the app targets 26
 }
 
-bool platformAutostartSupported()
-{
-    return true;
-}
-
 bool platformAutostartEnabled()
 {
     SMAppServiceStatus st = SMAppService.mainAppService.status;

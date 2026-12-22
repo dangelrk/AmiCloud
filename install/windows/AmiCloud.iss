@@ -210,9 +210,11 @@ Name: "{autodesktop}\AmiCloud Desktop"; Filename: "{app}\amicloud-desktop.exe"; 
 Name: "{autodesktop}\AmiCloud Commander"; Filename: "{app}\amicloud-commander.exe"; Tasks: deskcommander
 Name: "{autodesktop}\AmiCloud Shell"; Filename: "{cmd}"; Parameters: "{#StringChange(ShellArgs, '"', '""')}"; WorkingDir: "%USERPROFILE%"; IconFilename: "{app}\amicloud.ico"; Tasks: deskshell
 
+; Denselben Eintrag schreibt AmiCloud Desktop (Einstellungen -> Abgleich);
+; siehe auch SyncAutostartTask und RemoveUserAutostart
 [Registry]
 Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "AmiCloud Desktop"; Flags: deletevalue; Tasks: not autostart
-Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "AmiCloud Desktop"; ValueData: """{app}\amicloud-desktop.exe"""; Flags: uninsdeletevalue; Tasks: autostart
+Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "AmiCloud Desktop"; ValueData: """{app}\amicloud-desktop.exe"" --autostart"; Flags: uninsdeletevalue; Tasks: autostart
 
 [Run]
 Filename: "{app}\amicloud-desktop.exe"; Description: "{cm:LaunchProgram,AmiCloud Desktop}"; Components: desktop; Flags: nowait postinstall skipifsilent
@@ -287,6 +289,50 @@ begin
     UpdatePath(WizardIsTaskSelected('path'));
 end;
 
+{ ---- Autostart: laesst sich auch im Programm schalten ---- }
+
+const
+  RunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
+  ApprovedKey = 'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run';
+  RunValue = 'AmiCloud Desktop';
+
+var
+  AutostartSynced: Boolean;
+
+{ Setup merkt sich die Auswahl vom letzten Mal; es gilt aber, was jetzt
+  eingetragen ist. Ausdruecklich angegebene Aufgaben haben Vorrang. }
+procedure SyncAutostartTask;
+var
+  I: Integer;
+  P: String;
+begin
+  if AutostartSynced then exit;
+  AutostartSynced := True;
+  for I := 1 to ParamCount do begin
+    P := Uppercase(ParamStr(I));
+    if (Pos('/TASKS=', P) = 1) or (Pos('/MERGETASKS=', P) = 1) then exit;
+  end;
+  if RegValueExists(HKA, RunKey, RunValue) then WizardSelectTasks('autostart')
+  else WizardSelectTasks('!autostart');
+end;
+
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if CurPageID = wpSelectTasks then SyncAutostartTask;
+end;
+
+{ im Programm eingeschaltet: kennt der Uninstaller sonst nicht }
+procedure RemoveUserAutostart;
+var
+  Cmd: String;
+begin
+  if RegQueryStringValue(HKCU, RunKey, RunValue, Cmd) and
+     (Pos(Uppercase(ExpandConstant('"{app}\amicloud-desktop.exe"')), Uppercase(Cmd)) = 1) then begin
+    RegDeleteValue(HKCU, RunKey, RunValue);
+    RegDeleteValue(HKCU, ApprovedKey, RunValue);
+  end;
+end;
+
 function NextButtonClick(CurPageID: Integer): Boolean;
 begin
   Result := True;
@@ -337,8 +383,10 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   Dir: String;
 begin
-  if CurUninstallStep = usUninstall then
+  if CurUninstallStep = usUninstall then begin
     UpdatePath(False);
+    RemoveUserAutostart;
+  end;
   { Einstellungen: nur auf Nachfrage, still nie. Bei einer Installation
     fuer alle ist der Benutzer hier evtl. ein anderer: dann gar nicht. }
   if (CurUninstallStep = usPostUninstall) and not IsAdminInstallMode then begin
