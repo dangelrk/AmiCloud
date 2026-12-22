@@ -66,6 +66,10 @@ Die Installer entstehen aus `install/windows/` im jeweiligen Projekt
 (`make_setup.sh` und ein Inno-Setup-Skript). Optionen:
 [BUILD.md](BUILD.md#windows-installer), bei AmiVCS ebenfalls `docs/BUILD.md`.
 
+**Für ein Release** nicht diese Setups hochladen, sondern mit
+`scripts/windows/release.sh <version>` aus dem Tag bauen. Ablauf:
+[core/docs/RELEASE-ANLEITUNG.md](../core/docs/RELEASE-ANLEITUNG.md).
+
 ## 4. Tests unter Windows
 
 - **AmiDevIDE:** `ctest --test-dir build` (mit dem `PATH` aus BUILD.md).
