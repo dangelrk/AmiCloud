@@ -48,6 +48,11 @@ struct AppSettings
     // where the app password is created (web UI, plan 6.2)
     QString appPasswordUrl() const;
 
+    // Look of the status icon (id from trayStyles()). Not a member: it takes
+    // effect at once, not after the running sync like the rest.
+    static QString trayIcon();
+    static void setTrayIcon(const QString &id);
+
     static QString configDir();
     static QString normalizeServer(const QString &url);
     static QString normalizeRemote(const QString &path);

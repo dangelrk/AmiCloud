@@ -63,6 +63,7 @@ TrayApp::TrayApp(SyncController *ctl, QObject *parent) : QObject(parent), m_ctl(
     m_tray->setContextMenu(m_menu);
     m_tray->setToolTip(tr("AmiCloud Desktop"));
 
+    platformWatchTray(this, [this] { updateState(); });   // light <-> dark
     connect(m_menu, &QMenu::aboutToShow, this, [this] { updateState(); updateProgress(); });
     connect(m_ctl, &SyncController::stateChanged, this, &TrayApp::updateState);
     connect(m_ctl, &SyncController::progressChanged, this, &TrayApp::updateProgress);
@@ -81,7 +82,7 @@ void TrayApp::show()
 void TrayApp::updateState()
 {
     SyncController::State st = m_ctl->state();
-    m_tray->setIcon(makeTrayIcon(st));
+    m_tray->setIcon(makeTrayIcon(st, trayStyleFromId(AppSettings::trayIcon())));
     m_status->setText(m_ctl->statusText());
     m_tray->setToolTip(tr("AmiCloud Desktop — %1").arg(m_ctl->statusText()));
     bool configured = st != SyncController::NotConfigured;
@@ -146,6 +147,7 @@ void TrayApp::openSettings()
     if (!m_settings) {
         m_settings = new SettingsDialog(m_ctl);
         m_settings->setAttribute(Qt::WA_DeleteOnClose);
+        connect(m_settings, &SettingsDialog::trayIconChanged, this, &TrayApp::updateState);
     }
     platformActivate();
     m_settings->show();

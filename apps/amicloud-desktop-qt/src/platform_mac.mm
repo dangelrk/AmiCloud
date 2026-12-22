@@ -38,3 +38,7 @@ bool platformSetAutostart(bool on, QString *error)
     }
     return ok;
 }
+
+// the menu bar colours the template image, nothing to find out
+bool platformTrayDark() { return false; }
+void platformWatchTray(QObject *, std::function<void()>) {}

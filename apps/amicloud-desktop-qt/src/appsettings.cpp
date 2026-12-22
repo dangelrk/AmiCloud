@@ -77,6 +77,18 @@ void AppSettings::save() const
     s->sync();
 }
 
+QString AppSettings::trayIcon()
+{
+    std::unique_ptr<QSettings> s(openSettings());
+    return s->value("ui/tray_icon", "auto").toString();
+}
+
+void AppSettings::setTrayIcon(const QString &id)
+{
+    std::unique_ptr<QSettings> s(openSettings());
+    s->setValue("ui/tray_icon", id);
+}
+
 bool AppSettings::isConfigured() const
 {
     return !server.isEmpty() && !user.isEmpty() && !localFolder.isEmpty() &&

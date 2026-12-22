@@ -4,6 +4,7 @@
 #include "foldertree.h"
 #include "platform.h"
 #include "synccontroller.h"
+#include "trayicon.h"
 
 #include <QCheckBox>
 #include <QDesktopServices>
@@ -15,6 +16,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
+#include <QListWidget>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QSpinBox>
@@ -37,6 +39,7 @@ SettingsDialog::SettingsDialog(SyncController *ctl, QWidget *parent)
     m_tabs->addTab(buildAccountTab(), tr("Konto"));
     m_tabs->addTab(buildFolderTab(), tr("Ordner"));
     m_tabs->addTab(buildSyncTab(), tr("Abgleich"));
+    m_tabs->addTab(buildLookTab(), tr("Darstellung"));
     v->addWidget(m_tabs);
     auto *bb = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
     bb->button(QDialogButtonBox::Ok)->setText(tr("Übernehmen"));
@@ -207,6 +210,32 @@ QWidget *SettingsDialog::buildSyncTab()
     return w;
 }
 
+QWidget *SettingsDialog::buildLookTab()
+{
+    auto *w = new QWidget;
+    auto *v = new QVBoxLayout(w);
+#ifdef Q_OS_MACOS
+    v->addWidget(new QLabel(tr("Symbol in der Menüleiste (Vorschau auf hellem und dunklem Grund):")));
+#else
+    v->addWidget(new QLabel(tr("Symbol im Infobereich (Vorschau auf hellem und dunklem Grund):")));
+#endif
+    m_trayIcon = new QListWidget;
+    const int h = 32;
+    m_trayIcon->setIconSize(QSize(2 * h, h));
+    m_trayIcon->setSpacing(2);
+    const TrayStyle cur = trayStyleFromId(AppSettings::trayIcon());
+    for (const TrayStyleInfo &i : trayStyles()) {
+        QPixmap pm = trayStylePreview(i.style, h, devicePixelRatioF());
+        QIcon icon(pm);
+        icon.addPixmap(pm, QIcon::Selected);   // not tinted when selected
+        auto *it = new QListWidgetItem(icon, i.label, m_trayIcon);
+        it->setData(Qt::UserRole, i.id);
+        if (i.style == cur) m_trayIcon->setCurrentItem(it);
+    }
+    v->addWidget(m_trayIcon, 1);
+    return w;
+}
+
 Account SettingsDialog::formAccount() const
 {
     Account a;
@@ -290,6 +319,13 @@ void SettingsDialog::accept()
         if (!platformSetAutostart(m_autostart->isChecked(), &err) || !err.isEmpty())
             QMessageBox::information(this, windowTitle(),
                                      tr("Start bei der Anmeldung: %1").arg(err));
+    }
+    if (QListWidgetItem *it = m_trayIcon->currentItem()) {
+        QString id = it->data(Qt::UserRole).toString();
+        if (id != AppSettings::trayIcon()) {
+            AppSettings::setTrayIcon(id);
+            emit trayIconChanged();
+        }
     }
     m_ctl->applySettings(s, m_password->text(), trash);
     QDialog::accept();

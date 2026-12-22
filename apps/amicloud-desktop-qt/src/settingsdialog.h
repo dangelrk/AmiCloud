@@ -13,6 +13,7 @@
 #include <QDialog>
 
 class QCheckBox;
+class QListWidget;
 class QLabel;
 class QLineEdit;
 class QSpinBox;
@@ -28,6 +29,9 @@ public:
 
     void showAccountTab();
 
+signals:
+    void trayIconChanged();
+
 protected:
     void accept() override;
 
@@ -35,6 +39,7 @@ private:
     QWidget *buildAccountTab();
     QWidget *buildFolderTab();
     QWidget *buildSyncTab();
+    QWidget *buildLookTab();
     Account formAccount() const;
     void loadTree();
 
@@ -51,4 +56,5 @@ private:
     bool m_treeLoaded = false;
     QSpinBox *m_interval, *m_delMin, *m_delPct;
     QCheckBox *m_autostart = nullptr;
+    QListWidget *m_trayIcon;
 };

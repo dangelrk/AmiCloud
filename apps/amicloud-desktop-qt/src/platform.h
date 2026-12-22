@@ -8,6 +8,10 @@
 
 #include <QString>
 
+#include <functional>
+
+class QObject;
+
 void platformActivate();
 
 // start at login (macOS: SMAppService.mainApp; elsewhere not yet)
@@ -15,3 +19,8 @@ bool platformAutostartSupported();
 bool platformAutostartEnabled();
 // false with a message in *error
 bool platformSetAutostart(bool on, QString *error);
+
+// Is the bar with the status icons dark? (macOS colours the icon itself.)
+bool platformTrayDark();
+// calls "changed" when that may have changed, as long as ctx lives
+void platformWatchTray(QObject *ctx, std::function<void()> changed);
