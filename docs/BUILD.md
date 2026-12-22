@@ -125,6 +125,9 @@ bzw. Qt 6), wurde aber im Rahmen dieses Projekts nicht gebaut.
 
 ### Windows (nativ mit Qt/MinGW)
 
+Alles in einem Schritt, vom frischen Clone bis zum Installer:
+[BUILD-WINDOWS.md](BUILD-WINDOWS.md).
+
 Gebaut unter Windows 11 mit Qt 6.12.0 und dessen MinGW 15.1 (64 Bit). Es
 entstehen native Windows-Programme; MSYS2 wird nicht gebraucht.
 
@@ -178,6 +181,22 @@ windeployqt --release --no-translations amicloud-commander.exe
 Unter Windows suchen `amicloud`, `amicloud-shell` und `amicloud-sync` ihre
 Konfiguration als `amicloud.cfg` im aktuellen Verzeichnis (oder per
 `-c <datei>`).
+
+### Windows-Installer
+
+`install/windows/make_setup.sh` baut aus den fertigen Programmen
+`build/release/AmiCloud-Setup-<version>.exe`. Gebraucht wird dazu
+[Inno Setup 7](https://jrsoftware.org/isinfo.php); Aufruf in der Git-Bash
+mit demselben `PATH` wie oben:
+
+```sh
+CURL_LICENSE=/c/winbuild/curl-8.23.0/COPYING sh install/windows/make_setup.sh
+```
+
+Jedes Programm ist einzeln wählbar, ebenso Verknüpfungen, Autostart und der
+`PATH`-Eintrag. Ohne Adminrechte wird für den aktuellen Benutzer
+installiert. Unbeaufsichtigt: `/VERYSILENT /COMPONENTS="desktop"
+/TASKS="startdesktop,autostart"` (Namen in `install/windows/AmiCloud.iss`).
 
 ## Amiga: Cross-Compile mit vbcc
 

@@ -58,6 +58,7 @@ Dir AMICLOUD:
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | Installation: Server (Apache/PHP/MariaDB), Amiga, PC |
 | [docs/BUILD.md](docs/BUILD.md) | Bauen: PC (macOS/Linux/Windows, CLI + Qt), Amiga (Cross-Compile mit vbcc, nativ mit `Build-Amiga`), Emulator |
+| [docs/BUILD-WINDOWS.md](docs/BUILD-WINDOWS.md) | Windows: alle Programme und den Installer aus einem frischen Clone bauen |
 | [docs/user/AmiCloud.guide](docs/user/AmiCloud.guide) | Handbuch im AmigaGuide-Format (Latin-1) |
 | [docs/user/AmiCloud-Handbuch.html](docs/user/AmiCloud-Handbuch.html) | dasselbe Handbuch als HTML |
 | [docs/user/AmiCloud_english.guide](docs/user/AmiCloud_english.guide), [docs/user/AmiCloud-Manual.html](docs/user/AmiCloud-Manual.html) | das Handbuch auf Englisch (English manual) |
