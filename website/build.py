@@ -23,7 +23,7 @@ DIST = WEB / "dist"
 
 # Fuer welche Programmversion die Bilder aufgenommen wurden. Nach neuen
 # Aufnahmen hier nachziehen; solange die Zahl abweicht, warnt der Bau.
-BILDER_VERSION = {"amicloud": "0.13", "amivcs": "0.13", "amiowncloud": "0.13", "amidevide": "0.8"}
+BILDER_VERSION = {"amicloud": "0.14", "amivcs": "0.14", "amiowncloud": "0.14", "amidevide": "0.9"}
 
 PROJEKTE = {
     "amicloud": ("AmiCloud", "Eigener Cloud-Speicher"),
@@ -82,6 +82,7 @@ HANDBUCH_BILDER = {
                     ("ac-desk-einst-konto", "Einstellungen: das Konto."),
                     ("ac-desk-einst-ordner", "Einstellungen: lokaler Ordner und Server-Ordner."),
                     ("ac-desk-einst-abgleich", "Abgleich-Einstellungen mit der Rückfrage vor Massenlöschungen."),
+                    ("ac-desk-einst-darstellung", "Einstellungen: das Aussehen des Symbols."),
                     ("ac-desk-aktivitaet", "Das Aktivitätsfenster protokolliert jeden Abgleich.")],
         "commander": [("ac-cmd-mui", "Der Commander auf dem Amiga (MUI)."),
                       ("ac-qt-commander", "Der Commander auf dem Mac (Qt)."),
