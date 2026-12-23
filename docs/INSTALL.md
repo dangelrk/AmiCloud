@@ -37,7 +37,7 @@ Der Server liegt im Ordner `server/`:
 | `includes/` | PHP-Klassen (per `.htaccess` für Browser gesperrt) |
 | `skel/Disk.info` | Laufwerkssymbol für `AMICLOUD:`; jedes neue Benutzerkonto bekommt es als erste Datei (`skel/` ist für den Browser gesperrt) |
 | `sql/schema.sql` | Datenbankschema für eine Neuinstallation (`sql/` per `.htaccess` für Browser gesperrt) |
-| `sql/migrate_001.sql` … `migrate_007.sql` | Nachrüsten älterer Installationen |
+| `sql/migrate_001.sql` … `migrate_008.sql` | Nachrüsten älterer Installationen |
 | `config.php.example` | Vorlage für `config.php` |
 | `.user.ini` | Upload-Grenzen für PHP-FPM (100 MB, passend zu `MAX_UPLOAD`) |
 | `.htaccess` | sperrt `config.php`, `config.php.example` und `.user.ini` |
@@ -229,7 +229,7 @@ App-Passwörter*); es lässt sich einzeln widerrufen.
 ```sh
 sudo systemctl reload httpd
 curl -u bob:geheim "https://amicloud.example.com/api.php?action=status"
-# {"status":"ok","version":"0.13",...}
+# {"status":"ok","version":"0.14",...}
 ```
 
 - Startseite: `https://amicloud.example.com/`
@@ -488,7 +488,12 @@ sind Amiga-Programme.
 
 ### Installieren
 
-Nach dem Bauen ([BUILD.md](BUILD.md#pc-macos-linux-windows)):
+**Windows:** `AmiCloud-Setup-<version>.exe` starten (selbst bauen:
+[BUILD.md](BUILD.md#windows-installer)). AmiCloud Desktop, Commander,
+Kommandozeilenprogramme und Handbücher sind einzeln wählbar. Das Setup ist
+nicht signiert, Windows warnt deshalb eventuell vor dem Start.
+
+**macOS und Linux**, nach dem Bauen ([BUILD.md](BUILD.md#pc-macos-linux-windows)):
 
 ```sh
 sudo make install                        # nach /usr/local/bin

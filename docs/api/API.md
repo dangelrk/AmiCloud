@@ -97,7 +97,7 @@ GET api.php?action=status
 ```
 
 ```json
-{ "status": "ok", "version": "0.13", "time": "2026-07-04 12:00:00", "global_revision": 42,
+{ "status": "ok", "version": "0.14", "time": "2026-07-04 12:00:00", "global_revision": 42,
   "user":  { "name": "bob", "display_name": "Bob Beispiel" },
   "quota": { "used": 1234567, "total": 5368709120, "free": 5367474553, "unlimited": false },
   "max_upload": 104857600, "name_max": 30 }

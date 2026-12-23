@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <h1>AmiCloud</h1>
-<p class="subtitle">Manual — your own cloud storage for AmigaOS 3.x and PC · as of 13.12.2026 (program version 0.13)</p>
+<p class="subtitle">Manual — your own cloud storage for AmigaOS 3.x and PC · as of 23.12.2026 (program version 0.14)</p>
 
 <div class="callout"><strong>Note:</strong> Experimental software, developed with the help of Claude (an AI assistant by Anthropic) and written primarily for the author's own use. Please try it with copies of your data first; use at your own risk.</div>
 
@@ -763,10 +763,14 @@ is not possible, nothing is deleted; an error is reported instead.</li>
 Anmeldung starten” (Settings → Sync → Start at login). macOS may ask for
 permission under System Settings → General → Login Items. On Windows it can
 also be switched in the setup and under Settings → Apps → Startup.</li>
-<li><strong>Installation:</strong> Open <code>AmiCloud-Desktop-0.13.dmg</code>
+<li><strong>Installation on the Mac:</strong> Open <code>AmiCloud-Desktop-0.14.dmg</code>
 and drag the program to “Applications”. It is not notarized by Apple: on the
 first start, choose “Open Anyway” under System Settings → Privacy &amp;
 Security.</li>
+<li><strong>Installation on Windows:</strong> Run <code>AmiCloud-Setup-0.14.exe</code>.
+AmiCloud Desktop, Commander, command line programs and manuals can be selected
+individually, as can shortcuts and the start at login. The setup is not signed,
+so Windows may show a warning first.</li>
 </ul>
 
 <h2 id="commander">12. amicloud-commander – file manager</h2>
@@ -1051,6 +1055,8 @@ AmiVCS (version control).</p>
 <h2 id="historie">20. Version history</h2>
 
 <dl>
+<dt><strong>Programs 0.14 (23.12.2026)</strong></dt>
+<dd>Server: separate management account <code>admin</code> without files; existing administrators become normal users, new users can be forced to change their initial password (<code>migrate_008.sql</code>, see <code>UPDATE.md</code>). New accounts contain the volume icon <code>Disk.info</code>. The server now reports its real version instead of 0.1. Amiga: own icons for all programs, plus versions for 640x512 and in colour (drawer <code>Icons</code>), and an icon for the volume <code>AMICLOUD:</code> (<code>Storage/Icons</code>). PC: setup for Windows; own program icons for Commander and Desktop. AmiCloud Desktop: selectable icon in the notification area, start at login on Windows and Linux too. On Windows, empty folders are now deleted.</dd>
 <dt><strong>Programs 0.13 (13.12.2026)</strong></dt>
 <dd>Built with AmiSSL 6.2 (OpenSSL 4); now requires AmiSSL 6.2 or newer. With an older AmiSSL the programs report “AmiSSL 6 required (installed AmiSSL is too old)”. Manual also in English (<code>AmiCloud_english.guide</code>, <code>AmiCloud-Manual.html</code>); the Installer asks which language it should install. When updating from 0.8–0.10 to 0.11, the old manual stayed in <code>HELP:</code> because the Installer considered it newer – fixed. Commander (MUI): input windows (rename, make directory, search pattern) now show the question inside the window too; in the title alone it was cut off.</dd>
 <dt><strong>Programs 0.11 (19.11.2026)</strong></dt>
@@ -1105,6 +1111,8 @@ lines and with <code>Info AMICLOUD:</code>. For slow connections: timeouts
 only when stalled (<code>timeout</code>), resuming aborted downloads,
 <kbd>Ctrl-C</kbd> aborts, <code>AMICLOUD:</code> stays usable during a
 transfer.</dd>
+<dt><strong>Manual 1.8 (23.12.2026)</strong></dt>
+<dd>Management account <code>admin</code>, icons and volume icon, Windows setup.</dd>
 <dt><strong>Manual 1.7 (13.12.2026)</strong></dt>
 <dd>Also in English (<code>AmiCloud_english.guide</code>, <code>AmiCloud-Manual.html</code>); AmiSSL&nbsp;6.2 as a requirement.</dd>
 <dt><strong>Manual 1.5 (08.11.2026)</strong></dt>

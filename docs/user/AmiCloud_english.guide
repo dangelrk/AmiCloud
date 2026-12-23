@@ -1,5 +1,5 @@
 @database "AmiCloud_english.guide"
-@$VER: AmiCloud_english.guide 1.7 (13.12.2026)
+@$VER: AmiCloud_english.guide 1.8 (23.12.2026)
 @author "Ronny Krueger"
 @(c) "2026 Ronny Krueger, GPL-3.0-or-later"
 @wordwrap
@@ -1148,6 +1148,19 @@ Related projects by the same author:
 
 VERSION HISTORY
 
+Programs 0.14 (23.12.2026)
+  - Own icons for all programs, plus versions for 640x512 and in
+    colour (drawer Icons). Icon for the volume AMICLOUD: in
+    Storage/Icons.
+  - Server: separate management account admin without files. Existing
+    administrators become normal users; new users can be forced to
+    change their initial password (migration 008, see UPDATE.md in
+    the server package).
+  - Server: new accounts contain the volume icon Disk.info. The
+    server reports its real version instead of 0.1.
+  - PC: setup for Windows, own program icons. AmiCloud Desktop:
+    selectable icon, start at login on Windows and Linux too.
+
 Programs 0.13 (13.12.2026)
   - Built with AmiSSL 6.2 (OpenSSL 4). Now requires AmiSSL 6.2 or
     newer; with an older AmiSSL the programs report
@@ -1261,6 +1274,9 @@ Programs 0.1 (2026)
   - For slow connections: timeouts only when stalled (timeout=),
     resuming aborted downloads, Ctrl-C aborts, AMICLOUD: stays
     usable during a transfer.
+
+Manual 1.8 (23.12.2026)
+  - Management account admin, icons and volume icon.
 
 Manual 1.6 (19.11.2026)
   - New section "Long file names" (FFS: 30 characters) and the

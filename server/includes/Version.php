@@ -13,5 +13,5 @@ if (!defined('AMICLOUD')) { http_response_code(403); exit; }
  * falls ein noch nicht aktualisiertes config.php die Konstante selbst
  * definiert. */
 if (!defined('AMICLOUD_VERSION')) {
-    define('AMICLOUD_VERSION', '0.13');
+    define('AMICLOUD_VERSION', '0.14');
 }
