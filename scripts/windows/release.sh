@@ -9,19 +9,28 @@
 #   sh scripts/windows/release.sh 0.14            bauen
 #   sh scripts/windows/release.sh 0.14 upload     hochladen (nach dem Testen)
 #
-# Gebaut wird in frischen Clones unter _winbuild/release-<version>/; die
-# Arbeitsordner bleiben unberuehrt. Umgebung wie bei build_all.sh.
+# Das gilt fuer AmiCloud und AmiVCS, die immer dieselbe Version haben.
+# AmiDevIDE zaehlt eigene Versionen und wird dazugeschrieben:
+#
+#   sh scripts/windows/release.sh 0.10 build AmiDevIDE
+#   sh scripts/windows/release.sh 0.10 upload AmiDevIDE
+#
+# Gebaut wird in frischen Clones unter _winbuild/release-<version>/ bzw.
+# _winbuild/release-AmiDevIDE-<version>/; die Arbeitsordner bleiben unberuehrt. Umgebung wie bei build_all.sh.
 set -eu
-PROJECTS="AmiCloud AmiVCS"          # Projekte mit install/windows/
 OWNER=${OWNER:-dangelrk}
 
 die() { echo "FEHLER: $*" >&2; exit 1; }
 V=${1:-}; V=${V#v}
-echo "$V" | grep -qE '^[0-9]+\.[0-9]+$' || die "Aufruf: release.sh <version> [upload], z. B. 0.14"
+echo "$V" | grep -qE '^[0-9]+\.[0-9]+$' || die "Aufruf: release.sh <version> [build|upload] [AmiDevIDE], z. B. 0.14"
 HERE=$(cd "$(dirname "$0")/../.." && pwd)
 WORK=${WORK:-$(dirname "$HERE")/_winbuild}
 mkdir -p "$WORK"; WORK=$(cd "$WORK" && pwd); export WORK
-SRC=$WORK/release-$V
+case ${3:-} in
+"")        PROJECTS="AmiCloud AmiVCS"; SRC=$WORK/release-$V ;;
+AmiDevIDE) PROJECTS=AmiDevIDE;         SRC=$WORK/release-AmiDevIDE-$V ;;
+*)         die "unbekannt: $3 (AmiCloud und AmiVCS: nichts angeben)" ;;
+esac
 OUT=$SRC/setups
 
 case ${2:-build} in
@@ -37,8 +46,12 @@ build)
     for p in $PROJECTS; do
         echo "==> $p v$V holen"
         git -c advice.detachedHead=false clone -q --branch "v$V" --recurse-submodules "$URL/$p.git" "$SRC/$p"
-        h=$(sed -n 's/^#define AC_VERSION *"\([^"]*\)".*/\1/p' "$SRC/$p/core/libcloudcore/include/cloudcore/version.h")
-        [ "$h" = "$V" ] || die "$p: im Tag v$V steht AC_VERSION \"$h\""
+        case $p in
+        AmiDevIDE) h=$SRC/$p/ide/core/include/aide/aide_version.h ;;
+        *)         h=$SRC/$p/core/libcloudcore/include/cloudcore/version.h ;;
+        esac
+        h=$(sed -nE 's/^#define (AC_VERSION|AMIGAIDE_VERSION_STRING) *"([^"]*)".*/\2/p' "$h")
+        [ "$h" = "$V" ] || die "$p: im Tag v$V steht Version \"$h\""
         [ -f "$SRC/$p/install/windows/make_setup.sh" ] || die "$p: v$V hat noch keinen Windows-Installer"
         [ -n "$DAY" ] || DAY=$(git -C "$SRC/$p" for-each-ref --format='%(creatordate:unix)' "refs/tags/v$V")
     done
@@ -47,11 +60,12 @@ build)
     DATE=$(date -d "@$DAY" +%d.%m.%Y); SOURCE_DATE_EPOCH=$DAY
     export DATE SOURCE_DATE_EPOCH
     echo "==> bauen, Datum $DATE"
-    sh "$SRC/AmiCloud/scripts/windows/build_all.sh" $PROJECTS
+    b=$SRC/AmiCloud; [ -d "$b" ] || b=$HERE     # AmiDevIDE: Skript von hier
+    SRC_ROOT=$SRC sh "$b/scripts/windows/build_all.sh" $PROJECTS
     for p in $PROJECTS; do cp "$SRC/$p/build/release/$p-Setup-$V.exe" "$OUT/"; done
     echo; (cd "$OUT" && sha256sum ./*.exe)
     echo "Fertig: $(cygpath -w "$OUT")"
-    echo "Setups testen, dann: sh scripts/windows/release.sh $V upload"
+    echo "Setups testen, dann: sh scripts/windows/release.sh $V upload${3:+ $3}"
     ;;
 upload)
     command -v gh >/dev/null || PATH="$PATH:/c/Program Files/GitHub CLI"

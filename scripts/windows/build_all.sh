@@ -15,10 +15,11 @@
 #   QT_TOOLS  C:/Qt/Tools              (CMake_64, Ninja)
 #   PYDIR     C:/Program Files/Python313
 #   ISCC      C:/Program Files/Inno Setup/ISCC.exe
+#   SRC_ROOT  Ordner mit den Projekten (neben AmiCloud)
 #   WORK      ../_winbuild             (libcurl, Protokolle, dist/)
 set -eu
 HERE=$(cd "$(dirname "$0")/../.." && pwd)
-ROOT=$(dirname "$HERE")
+ROOT=${SRC_ROOT:-$(dirname "$HERE")}
 QTDIR=$(cygpath -u "${QTDIR:-C:/Qt/6.12.0/mingw_64}")
 MINGW=$(cygpath -u "${MINGW:-C:/Qt/Tools/mingw1510_64}")
 QT_TOOLS=$(cygpath -u "${QT_TOOLS:-C:/Qt/Tools}")
@@ -41,7 +42,7 @@ need "$QTDIR/bin/windeployqt.exe" "Qt 6.12 fuer MinGW"
 need "$MINGW/bin/mingw32-make.exe" "MinGW 15.1 aus dem Qt-Installer"
 need "$QT_TOOLS/CMake_64/bin/cmake.exe" "CMake aus dem Qt-Installer"
 need "$QT_TOOLS/Ninja/ninja.exe" "Ninja aus dem Qt-Installer"
-if has AmiCloud || has AmiVCS; then need "$ISCC" "Inno Setup 7"; fi
+if has AmiCloud || has AmiVCS || has AmiDevIDE; then need "$ISCC" "Inno Setup 7"; fi
 if has AmiDevIDE; then need "$PYDIR/python.exe" "Python 3.11+"; fi
 export PATH="$MINGW/bin:$QTDIR/bin:$QT_TOOLS/CMake_64/bin:$QT_TOOLS/Ninja:$PYDIR:/c/Program Files/7-Zip:$PATH"
 export CMAKE_GENERATOR=Ninja ISCC
@@ -109,12 +110,12 @@ build() {
         cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
             -DACD_MAKE="$(cygpath -m "$MINGW/bin/mingw32-make.exe")" \
             -DPython3_EXECUTABLE="$(cygpath -m "$PYDIR/python.exe")" &&
-        cmake --build build && deploy "$1" build/ide/amigaide.exe
-        return
+        cmake --build build && deploy "$1" build/ide/amigaide.exe || return 1
+    else
+        # -B: immer vollstaendig, keine Objekte aelterer Staende
+        mingw32-make -B -j"$JOBS" pc PKG_CF="$PKG_CF" PKG_LF="$PKG_LF" &&
+        mingw32-make qt && deploy "$1" bin/pc/*.exe || return 1
     fi
-    # -B: immer vollstaendig, keine Objekte aelterer Staende
-    mingw32-make -B -j"$JOBS" pc PKG_CF="$PKG_CF" PKG_LF="$PKG_LF" &&
-    mingw32-make qt && deploy "$1" bin/pc/*.exe || return 1
     if [ -f install/windows/make_setup.sh ]; then
         CURL_LICENSE="$CURL_SRC/COPYING" sh install/windows/make_setup.sh &&
         mkdir -p "$WORK/dist/setup" &&

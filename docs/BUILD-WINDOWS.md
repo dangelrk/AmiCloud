@@ -2,7 +2,7 @@
 
 Diese Seite beschreibt, was auf einem neuen Windows-Rechner nötig ist, um
 die Windows-Programme von **AmiCloud, AmiVCS, AmiOwnCloud und AmiDevIDE**
-sowie die **Installer** von AmiCloud und AmiVCS zu bauen. Einzelschritte und Hintergründe
+sowie die **Installer** von AmiCloud, AmiVCS und AmiDevIDE zu bauen. Einzelschritte und Hintergründe
 stehen in [BUILD.md](BUILD.md#windows-nativ-mit-qtmingw) und in der
 `INSTALL.md` von AmiDevIDE.
 
@@ -54,7 +54,7 @@ Alles liegt in `_winbuild/` neben den Projekten (anderer Ort: `WORK=…`):
 
 | Ordner | Inhalt |
 |---|---|
-| `dist/setup/` | `AmiCloud-Setup-<version>.exe`, `AmiVCS-Setup-<version>.exe` |
+| `dist/setup/` | `AmiCloud-Setup-<version>.exe`, `AmiVCS-Setup-<version>.exe`, `AmiDevIDE-Setup-<version>.exe` |
 | `dist/AmiCloud/` | `amicloud-desktop`, `amicloud-commander`, `amicloud`, `amicloud-shell`, `amicloud-sync` |
 | `dist/AmiVCS/` | `amivcs-gui`, `amivcs` |
 | `dist/AmiOwnCloud/` | `amiowncloud-sync`, `amiowncloud-synctest` |
@@ -64,7 +64,8 @@ Alles liegt in `_winbuild/` neben den Projekten (anderer Ort: `WORK=…`):
 Die Ordner enthalten die Qt- und MinGW-DLLs und lassen sich so weitergeben.
 Die Installer entstehen aus `install/windows/` im jeweiligen Projekt
 (`make_setup.sh` und ein Inno-Setup-Skript). Optionen:
-[BUILD.md](BUILD.md#windows-installer), bei AmiVCS ebenfalls `docs/BUILD.md`.
+[BUILD.md](BUILD.md#windows-installer), bei AmiVCS ebenfalls `docs/BUILD.md`,
+bei AmiDevIDE `INSTALL.md`.
 
 **Für ein Release** nicht diese Setups hochladen, sondern mit
 `scripts/windows/release.sh <version>` aus dem Tag bauen. Ablauf:
