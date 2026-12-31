@@ -2,13 +2,14 @@
 beschreibung:Schritt für Schritt zu AmiDevIDE {{v:amidevide}}: AmigaIDE einrichten, Projekt anlegen, bauen, starten und mit AmiVCS versionieren. -->
 <h1>AmiDevIDE</h1>
 <p><span class="versionsmarke">Version {{v:amidevide}}</span><span class="platforms">Amiga · Mac und PC</span> <a class="download" href="{{lha:amidevide}}">AmiDevIDE {{v:amidevide}} direkt laden (LHA)</a> <a class="download" href="{{dl:amidevide}}">AmiDevIDE auf Aminet</a> <a class="download" href="{{gh:amidevide}}">Quellen und Releases auf GitHub</a></p>
-<p class="lead">Amiga-Software in C, Assembler oder ACE BASIC entwickeln, auf dem Amiga oder am PC. Beide Fassungen von AmigaIDE teilen sich dieselben Projektdateien.</p>
+<p class="lead">Amiga-Software in C, Assembler, ACE BASIC oder Amiga E entwickeln, auf dem Amiga oder am PC. Beide Fassungen von AmigaIDE teilen sich dieselben Projektdateien.</p>
 <p class="hinweis"><strong>Experimentell:</strong> Mit Hilfe von Claude (KI-Assistent von Anthropic) entwickelt, in erster Linie für den Eigengebrauch des Autors. Probiere es zuerst mit Kopien deiner Daten aus.</p>
 
 <nav class="inhalt"><strong>In dieser Anleitung</strong><ol>
 <li><a href="#einrichten">Einrichten</a></li>
 <li><a href="#projekt">Ein Projekt anlegen</a></li>
 <li><a href="#bauen">Bauen und starten</a></li>
+<li><a href="#evo">Amiga E mit E-VO</a></li>
 <li><a href="#vcs">Versionsverwaltung</a></li>
 <li><a href="#weiter">Mehr erfahren</a></li>
 </ol></nav>
@@ -30,7 +31,7 @@ Stack 65536</code></pre></li>
 <h2 id="projekt">Ein Projekt anlegen</h2>
 <p>Die Bilder in diesem Abschnitt stammen aus der Mac-Fassung. Die Menünamen hier gelten für das Amiga-Programm.</p>
 <ol class="schritte">
-<li>Wähle <strong>Projekt › Neu…</strong>, dann Ordner, Sprache und Art des Programms. Schneller geht es seit Version 0.8 mit <strong>Projekt › Neu aus Vorlage…</strong>: Es gibt fertige Gerüste für C (minimal, Shell-Werkzeug, MUI-Programm, Commodity, Shared Library), Assembler und ACE BASIC (minimal, mit Fenster), die sich sofort bauen lassen; die Startdatei öffnet sich gleich im Editor.</li>
+<li>Wähle <strong>Projekt › Neu…</strong>, dann Ordner, Sprache und Art des Programms. Schneller geht es seit Version 0.8 mit <strong>Projekt › Neu aus Vorlage…</strong>: Es gibt fertige Gerüste für C (minimal, Shell-Werkzeug, MUI-Programm, Commodity, Shared Library), Assembler, ACE BASIC (minimal, mit Fenster) und seit Version 0.10 Amiga E, die sich sofort bauen lassen; die Startdatei öffnet sich gleich im Editor.</li>
 <li>Füge über <strong>Projekt › Neue Datei</strong> Quelltexte hinzu. Sie erscheinen im Projektbaum links und öffnen sich mit einem Doppelklick im Editor.
 {{fig:ide-qt-haupt|Projektbaum, Editor und Ausgabe in der Mac-Fassung nach einem erfolgreichen Build.}}</li>
 <li>Unter <strong>Projekt › Projekteinstellungen…</strong> stellst du Compiler, Linker, SDKs und das Startverhalten ein.
@@ -47,6 +48,16 @@ Stack 65536</code></pre></li>
 {{fig:ide-qt-speicher|Die Memory Map in der Mac-Fassung.}}</li>
 <li><strong>Build › Run</strong> (<kbd>Amiga</kbd>+<kbd>R</kbd>) startet das Programm.</li>
 </ol>
+
+<h2 id="evo">Amiga E mit E-VO</h2>
+<p>Seit Version 0.10 baut AmigaIDE auch Amiga-E-Projekte, und zwar mit dem Compiler <strong>E-VO</strong> von Darren Coles (<a href="https://aminet.net/package/dev/e/evo">Aminet</a>). Andere E-Compiler werden nicht unterstützt.</p>
+<ol class="schritte">
+<li>Installiere E-VO auf dem Amiga mit seinem Installer. AmigaIDE findet es dann von selbst; sonst trägst du seinen Ordner unter <strong>Projekt › Einstellungen… › E-VO-Root</strong> ein.</li>
+<li>Wähle <strong>Projekt › Neu aus Vorlage… › Leeres Amiga-E-Programm (E-VO)</strong> und baue es wie jedes andere Projekt.</li>
+<li>Eigene Module bindest du mit <code>MODULE '*name'</code> ein. AmigaIDE baut sie in der richtigen Reihenfolge und nach einer Änderung nur, was davon abhängt.</li>
+</ol>
+<p>Am Mac führt das Hilfsprogramm <code>vamos</code> den Compiler aus. Wie du beides einrichtest, steht in der <a href="{{gh:amidevide}}/blob/main/INSTALL.md">INSTALL.md</a>, Abschnitt 4a. Beides ist freiwillig: Fehlt es, lassen sich E-Projekte bearbeiten, nur nicht bauen. Unter Windows und Linux ist das noch nicht getestet.</p>
+<p class="hinweis">Ältere Versionen bis 0.9 öffnen ein E-VO-Projekt als C-Projekt. Speichere es dort nicht.</p>
 
 <h2 id="vcs">Versionsverwaltung</h2>
 <p>AmigaIDE benutzt AmiVCS als eigenes Programm. Ist <a href="amivcs.html">AmiVCS</a> installiert, zeigt das Register <strong>Versionen</strong> Änderungen und Branches, und <strong>Verlauf</strong> zeigt die Historie. Geänderte Dateien sind im Projektbaum markiert.</p>
