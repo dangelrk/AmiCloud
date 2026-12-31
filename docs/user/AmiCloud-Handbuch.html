@@ -883,7 +883,10 @@ zeigt die Nummer von <code>amicloud-worker</code>).</li>
 <code>Close()</code> einen Fehler, und der Inhalt liegt in
 <code>T:AmiCloud-unsaved/</code>. Eine neue Datei erscheint dann nicht in
 <code>AMICLOUD:</code>, denn auf dem Server gibt es sie nicht. <code>T:</code> liegt
-meist in der RAM-Disk: Datei vor einem Neustart sichern.</li>
+meist in der RAM-Disk: Datei vor einem Neustart sichern.
+Heißt sie dort <code>incomplete-&lt;Name&gt;</code>, reichte der Platz nicht, und
+es fehlt der Rest. <code>&lt;Name&gt;.1</code>, <code>.2</code> … sind neuere
+Fassungen, wenn sich die ältere nicht ersetzen ließ.</li>
 <li>Ein nicht leeres Verzeichnis lässt sich nicht direkt löschen;
 <code>Delete … ALL</code> funktioniert (DOS löscht Eintrag für
 Eintrag).</li>

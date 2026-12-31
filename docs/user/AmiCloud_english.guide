@@ -874,6 +874,9 @@ Limits:
     T:AmiCloud-unsaved/. A new file is then not shown in
     AMICLOUD:, as the server does not have it. T: is usually in the
     RAM disk: save the file before you reboot.
+    If it is called incomplete-<name> there, space ran out and the
+    rest is missing. <name>.1, .2 ... are newer versions, if the
+    older one could not be replaced.
   - A non-empty directory cannot be deleted directly;
     Delete ... ALL works (DOS deletes entry by entry).
   - Info AMICLOUD: shows the usage of your own account: with a

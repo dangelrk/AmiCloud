@@ -865,6 +865,9 @@ Grenzen:
     T:AmiCloud-unsaved/. Eine neue Datei erscheint dann
     nicht in AMICLOUD:, denn auf dem Server gibt es sie nicht.
     T: liegt meist in der RAM-Disk: Datei vor einem Neustart sichern.
+    Heißt sie dort incomplete-<Name>, reichte der Platz nicht, und
+    es fehlt der Rest. <Name>.1, .2 ... sind neuere Fassungen, wenn
+    sich die ältere nicht ersetzen ließ.
   - Ein nicht leeres Verzeichnis lässt sich nicht direkt löschen;
     Delete ... ALL funktioniert (DOS löscht Eintrag für Eintrag).
   - Info AMICLOUD: zeigt die Belegung des eigenen Kontos: bei einem

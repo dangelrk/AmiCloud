@@ -171,7 +171,9 @@ hanging the whole machine.
   `Close()` frees the `FileHandle` either way and hardly any program
   retries -- keeping it only leaked the buffer and left the file locked
   until the next mount); the worker saves the data to
-  `T:AmiCloud-unsaved/<name>` first.
+  `T:AmiCloud-unsaved/<name>` first (`incomplete-<name>` if `T:` is full
+  and only a part fits; `<name>.1`, `.2` ... if an older copy cannot be
+  replaced).
 - **Buffer ownership always crosses the process boundary as `AllocVec`/
   `FreeVec`, one owner per direction** (both processes share one flat
   address space -- classic AmigaOS, no IPC copying needed, see `proto.h`):
