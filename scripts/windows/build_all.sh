@@ -10,7 +10,7 @@
 # wird neben AmiCloud geklont. Vorhandene Clones werden nicht aktualisiert.
 #
 # Umgebung (Vorgaben):
-#   QTDIR     C:/Qt/6.12.0/mingw_64
+#   QTDIR     C:/Qt/6.12.1/mingw_64
 #   MINGW     C:/Qt/Tools/mingw1510_64
 #   QT_TOOLS  C:/Qt/Tools              (CMake_64, Ninja)
 #   PYDIR     C:/Program Files/Python313
@@ -20,7 +20,7 @@
 set -eu
 HERE=$(cd "$(dirname "$0")/../.." && pwd)
 ROOT=${SRC_ROOT:-$(dirname "$HERE")}
-QTDIR=$(cygpath -u "${QTDIR:-C:/Qt/6.12.0/mingw_64}")
+QTDIR=$(cygpath -u "${QTDIR:-C:/Qt/6.12.1/mingw_64}")
 MINGW=$(cygpath -u "${MINGW:-C:/Qt/Tools/mingw1510_64}")
 QT_TOOLS=$(cygpath -u "${QT_TOOLS:-C:/Qt/Tools}")
 PYDIR=$(cygpath -u "${PYDIR:-C:/Program Files/Python313}")
@@ -38,7 +38,7 @@ for p in $PROJECTS; do
 done
 has() { case " $PROJECTS " in *" $1 "*) return 0 ;; esac; return 1; }
 
-need "$QTDIR/bin/windeployqt.exe" "Qt 6.12 fuer MinGW"
+need "$QTDIR/bin/windeployqt.exe" "Qt 6.12.1 fuer MinGW"
 need "$MINGW/bin/mingw32-make.exe" "MinGW 15.1 aus dem Qt-Installer"
 need "$QT_TOOLS/CMake_64/bin/cmake.exe" "CMake aus dem Qt-Installer"
 need "$QT_TOOLS/Ninja/ninja.exe" "Ninja aus dem Qt-Installer"

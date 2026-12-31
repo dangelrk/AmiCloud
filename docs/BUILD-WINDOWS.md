@@ -12,7 +12,7 @@ stehen in [BUILD.md](BUILD.md#windows-nativ-mit-qtmingw) und in der
 |---|---|---|---|
 | Windows 11, 64 Bit | – | – | – |
 | Git for Windows (mit Git-Bash) | 2.54 | <https://git-scm.com> | Quellen; `sh`, `sed`, `date`, `curl` |
-| Qt „6.12 → MinGW 15.1.0 64-bit“ | 6.12.0 | Qt Online Installer | Fensterprogramme |
+| Qt „6.12.1 → MinGW 15.1.0 64-bit“ | 6.12.1 | Qt Online Installer | Fensterprogramme |
 | Qt „Build Tools“: MinGW 15.1.0 64-bit, CMake, Ninja | CMake 3.30.5 | Qt Online Installer | Compiler und Build |
 | Python ab 3.11 (von python.org, nicht aus dem Microsoft Store) | 3.13 | <https://www.python.org> | AmiDevIDE |
 | Inno Setup 7 | 7 | <https://jrsoftware.org/isinfo.php> | Installer |
@@ -40,7 +40,7 @@ Das Skript klont fehlende Projekte **neben** AmiCloud und baut alle vier
 gleichzeitig. Einzelne Projekte: Namen anhängen, z. B.
 `build_all.sh AmiCloud`. Liegen Qt, Python oder Inno Setup woanders, die
 Variablen im Kopf des Skripts setzen, z. B.
-`QTDIR=E:/Qt/6.12.0/mingw_64 sh …/build_all.sh`.
+`QTDIR=E:/Qt/6.12.1/mingw_64 sh …/build_all.sh`.
 
 Vorhandene Clones werden nicht verändert. Aktualisieren:
 
