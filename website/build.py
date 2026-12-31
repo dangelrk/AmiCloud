@@ -15,6 +15,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import retro
+
 WEB = Path(__file__).resolve().parent
 DEV = WEB.parent.parent
 SRC = WEB / "src"
@@ -489,6 +491,9 @@ def main():
             shutil.copy(q, DIST / "img" / datei)
         else:
             subprocess.run(["cwebp", "-quiet", "-q", "82", "-m", "6", "-mt", str(q), "-o", str(DIST / "img" / datei)], check=True)
+
+    if not fehlende_bilder:
+        retro.baue(DIST, IMG, PROJEKTE, LHA, versionen)
 
     unbenutzt = {p.stem for p in IMG.glob("*.png")} - {b.rsplit(".", 1)[0] for b in benutzt}
     if unbenutzt:

@@ -15,6 +15,11 @@ python3 website/build.py    # erzeugt website/dist/, braucht cwebp
 - `src/counter.php`: Besucherzähler. Speichert nur die Zahl in `data/counter.txt`,
   keine IP-Adressen und keine Cookies. Gezählt werden Seitenaufrufe, auch Neuladen.
 
+- `retro.py`: erzeugt daraus `dist/retro/*.html` für Amiga-Browser: HTML 3.2 ohne
+  Bilder, die Direkt-Downloads ganz oben, jedes Bild nur als Link auf ein GIF
+  (braucht `ffmpeg`). `src/.htaccess` leitet IBrowse, AWeb usw. per User-Agent
+  dorthin um. Testen mit `?ansicht=retro`, normale Ansicht mit `?ansicht=voll`.
+
 ## Bei jedem neuen Release
 
 1. `amiarca.html` und `img/ar-*.png` kommen aus `AmiArca/website/`; dort ändern und hierher kopieren.

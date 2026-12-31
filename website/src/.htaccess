@@ -7,3 +7,20 @@ AddDefaultCharset utf-8
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
 </IfModule>
+
+# Amiga- und andere alte Browser bekommen die schlanke Fassung ohne Bilder
+# (retro.py). ?ansicht=retro erzwingt sie, ?ansicht=voll die normale. "IBrowse/"
+# mit Schraegstrich: sonst passt auch "MiuiBrowser" (Xiaomi).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{QUERY_STRING} (^|&)ansicht=retro(&|$)
+  RewriteRule ^([a-z-]+\.html)?$ /ami/retro/$1? [R=302,L]
+  RewriteCond %{QUERY_STRING} !(^|&)ansicht=
+  RewriteCond %{HTTP_USER_AGENT} IBrowse/|AWeb|Voyager|NetSurf|AmigaOS|MorphOS|AROS|Lynx|ELinks|^Links|w3m|Dillo|Mosaic|Arachne|MSIE\ [1-6]\. [NC]
+  RewriteRule ^([a-z-]+\.html)?$ /ami/retro/$1 [R=302,L]
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header append Vary User-Agent
+  </FilesMatch>
+</IfModule>
