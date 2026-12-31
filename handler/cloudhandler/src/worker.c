@@ -187,7 +187,7 @@ static LONG map_put_status(int status)
     case 403: return ERROR_WRITE_PROTECTED;
     case 413: return ERROR_DISK_FULL;
     case 507: return ERROR_DISK_FULL;          /* quota exceeded */
-    case 422: return ERROR_DISK_FULL;
+    case 422: return ERROR_SEEK_ERROR;         /* arrived damaged (MD5), twice */
     case 400: return ERROR_INVALID_COMPONENT_NAME; /* the only 400 a write
                                          * gets in practice: a new name over
                                          * the account's limit (Amiga mode),
@@ -312,7 +312,7 @@ static void dispatch(WorkerMsg *m)
             int rc = cmd_get_buf(&g_cfg, upath, &buf, &len, &status);
             ac_log_printf("dispatch: WREQ_GET cmd_get_buf returned %d (status=%d)\n", rc, status);
             if (rc != 0) {
-                m->result = map_get_status(status);
+                m->result = http_out_of_memory ? ERROR_NO_FREE_STORE : map_get_status(status);
                 ac_log_printf("dispatch: WREQ_GET failure branch, m->result=%ld, breaking\n", (long)m->result);
                 break;
             }
@@ -332,7 +332,7 @@ static void dispatch(WorkerMsg *m)
 
         if (!ensure_net_ready()) { m->result = map_get_status(0); break; }
         if (cmd_get_range(&g_cfg, upath, (long)m->offset, (long)m->buflen, &buf, &len, &status) != 0) {
-            m->result = map_get_status(status);
+            m->result = http_out_of_memory ? ERROR_NO_FREE_STORE : map_get_status(status);
             m->buf = NULL;
             m->buflen = 0;
             break;
@@ -344,7 +344,7 @@ static void dispatch(WorkerMsg *m)
     }
 
     case WREQ_PUT: {
-        int status = 0;
+        int status = 0, failed;
 
         if (!ensure_net_ready()) {
             m->result = map_put_status(0);
@@ -353,7 +353,10 @@ static void dispatch(WorkerMsg *m)
         }
         /* Same inverted-check bug as WREQ_GET above -- cmd_put_buf() also
          * returns 0 on success, 1 on failure. */
-        if (cmd_put_buf(&g_cfg, upath, (const char *)m->buf, (long)m->buflen, &status) != 0) {
+        failed = cmd_put_buf(&g_cfg, upath, (const char *)m->buf, (long)m->buflen, &status);
+        if (failed && status == 422) /* damaged on the way: once more */
+            failed = cmd_put_buf(&g_cfg, upath, (const char *)m->buf, (long)m->buflen, &status);
+        if (failed) {
             m->result = map_put_status(status);
             save_unsaved(m->path, m->buf, m->buflen);
             break;

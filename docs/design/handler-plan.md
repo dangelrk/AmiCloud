@@ -136,8 +136,9 @@ protection; comment[80]; LONG result /* fertiger DOS-Fehlercode */ }`
 - Fehler-Mapping im Worker (eine Tabelle in proto.h): 404→ERROR_OBJECT_NOT_FOUND(205),
   401/429→ERROR_READ_PROTECTED(224) bzw. ERROR_WRITE_PROTECTED(223), 403→223 (nicht 213: dabei
   öffnet dos.library einen Dialog und der Aufrufer wartet), 409-exists→ERROR_OBJECT_EXISTS(203), 409-nonempty→216,
-  422/Upload-Fehler→ERROR_DISK_FULL(221), Transportfehler: READ→ERROR_SEEK_ERROR(219),
-  WRITE/END→221, sonst→ERROR_INVALID_LOCK(211).
+  413/507→ERROR_DISK_FULL(221), 422 (MD5, nach einer Wiederholung)→ERROR_SEEK_ERROR(219),
+  zu wenig Speicher→ERROR_NO_FREE_STORE(103), Transportfehler→ERROR_NO_DISK(226, DOS bietet
+  „Wiederholen“ an), sonst→ERROR_INVALID_LOCK(211).
 
 ### Worker-Ablauf (worker.c)
 `config_load("ENV:amicloud.cfg")` → stille `ui_set_hooks()` (notify→Log, confirm→ja,

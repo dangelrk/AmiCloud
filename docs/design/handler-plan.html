@@ -144,11 +144,15 @@ Activate  = 1</code></pre>
 <table>
 <tr><th>HTTP / Zustand</th><th>DOS-Fehler</th></tr>
 <tr><td>404</td><td>ERROR_OBJECT_NOT_FOUND (205)</td></tr>
-<tr><td>401 / 429 / 403</td><td>ERROR_READ_PROTECTED (224) bei Lesen / ERROR_WRITE_PROTECTED (223) bei Schreiben</td></tr>
+<tr><td>401 / 429</td><td>ERROR_READ_PROTECTED (224) bei Lesen / ERROR_WRITE_PROTECTED (223) bei Schreiben</td></tr>
+<tr><td>403</td><td>ERROR_WRITE_PROTECTED (223)</td></tr>
 <tr><td>409 „existiert“ (mkdir/rename)</td><td>ERROR_OBJECT_EXISTS (203)</td></tr>
 <tr><td>409 „Dir nicht leer“ (delete)</td><td>ERROR_DIRECTORY_NOT_EMPTY (216)</td></tr>
-<tr><td>422 MD5-Mismatch / Upload-Fehler</td><td>ERROR_DISK_FULL (221)</td></tr>
-<tr><td>Transportfehler (Netz/TLS/5xx)</td><td>READ → ERROR_SEEK_ERROR (219), WRITE/END → 221, sonst → ERROR_INVALID_LOCK (211)</td></tr>
+<tr><td>413 / 507 (zu groß, Kontingent voll)</td><td>ERROR_DISK_FULL (221)</td></tr>
+<tr><td>422 MD5-Mismatch (nach einer Wiederholung)</td><td>ERROR_SEEK_ERROR (219)</td></tr>
+<tr><td>zu wenig Arbeitsspeicher</td><td>ERROR_NO_FREE_STORE (103)</td></tr>
+<tr><td>Transportfehler (Netz/TLS)</td><td>ERROR_NO_DISK (226), DOS bietet „Wiederholen“ an</td></tr>
+<tr><td>alles andere (5xx ...)</td><td>ERROR_INVALID_LOCK (211)</td></tr>
 <tr><td>Name &gt; 106 Zeichen</td><td>ERROR_INVALID_COMPONENT_NAME (210), handler-seitig</td></tr>
 </table>
 </div>

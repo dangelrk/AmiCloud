@@ -893,9 +893,9 @@ the point where they broke off. A running transfer can be aborted with
 <code>amicloud-worker</code>).</li>
 <li>If uploading fails when a changed file is closed, <code>Close()</code>
 reports an error, and the content is kept in
-<code>T:AmiCloud-unsaved/</code>. <code>T:</code> is usually in the RAM disk:
-save the file before you reboot. A new file then disappears from
-<code>AMICLOUD:</code> again, as the server does not have it.</li>
+<code>T:AmiCloud-unsaved/</code>. A new file is then not shown in
+<code>AMICLOUD:</code>, as the server does not have it. <code>T:</code> is usually in
+the RAM disk: save the file before you reboot.</li>
 <li>A non-empty directory cannot be deleted directly;
 <code>Delete … ALL</code> works (DOS deletes entry by entry).</li>
 <li><code>Info AMICLOUD:</code> shows the usage of your own account: with a
