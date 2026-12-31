@@ -1,6 +1,6 @@
 # Bebilderte Anleitung (planet-rk.de/ami/)
 
-Anleitungen und Handbücher für AmiCloud, AmiVCS, AmiOwnCloud und AmiDevIDE als
+Anleitungen und Handbücher für AmiCloud, AmiVCS, AmiOwnCloud, AmiDevIDE und AmiArca als
 reine HTML-Seiten. Kein PDF.
 
 ```sh
@@ -17,11 +17,12 @@ python3 website/build.py    # erzeugt website/dist/, braucht cwebp
 
 ## Bei jedem neuen Release
 
-1. `build.py` ausführen. Versionsnummern und Handbuchtexte sind damit aktuell.
-2. Warnt der Bau wegen `BILDER_VERSION`: Bilder der geänderten Oberflächen neu
+1. `amiarca.html` und `img/ar-*.png` kommen aus `AmiArca/website/`; dort ändern und hierher kopieren.
+2. `build.py` ausführen. Versionsnummern und Handbuchtexte sind damit aktuell.
+3. Warnt der Bau wegen `BILDER_VERSION`: Bilder der geänderten Oberflächen neu
    aufnehmen, Zahl in `BILDER_VERSION` nachziehen.
-3. `src/*.html` auf neue oder geänderte Funktionen durchsehen.
-4. Hochladen wie unten.
+4. `src/*.html` auf neue oder geänderte Funktionen durchsehen.
+5. Hochladen wie unten.
 
 ## Suchmaschinen
 

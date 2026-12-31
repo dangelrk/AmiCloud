@@ -1,0 +1,73 @@
+<!-- titel:AmiArca {{v:amiarca}} – Anleitung
+beschreibung:Schritt für Schritt zu AmiArca {{v:amiarca}}: Partitionen und Schubladen auf dem Amiga sichern, prüfen und wiederherstellen, auch von Diskette. -->
+<h1>AmiArca</h1>
+<p><span class="versionsmarke">Version {{v:amiarca}}</span><span class="platforms">Amiga · Mac und PC (Kommandozeile)</span> <a class="download" href="{{lha:amiarca}}">AmiArca {{v:amiarca}} direkt laden (LHA)</a> <a class="download" href="{{dl:amiarca}}">AmiArca auf Aminet</a> <a class="download" href="{{gh:amiarca}}">Quellen auf GitHub</a></p>
+<p class="lead">Backups für den Amiga, die sich auch am PC auspacken lassen: Partition oder Schublade sichern, prüfen und wiederherstellen.</p>
+<p class="hinweis"><strong>Experimentell:</strong> Mit Hilfe von Claude (KI-Assistent von Anthropic) entwickelt, in erster Linie für den Eigengebrauch des Autors, und in der ersten Fassung. Sichern und Prüfen laufen auf einem echten A1200 mit 68030, das Wiederherstellen ist bisher nur in Emulatoren getestet.</p>
+<p class="hinweis"><strong>Keine Garantie für deine Daten:</strong> Niemand garantiert, dass ein Backup vollständig ist, sich wiederherstellen lässt oder dass keine Daten verloren gehen. Du benutzt AmiArca auf eigene Gefahr; soweit das Gesetz es zulässt, haftet der Autor nicht für Datenverlust. Behalte immer ein zweites Backup, das mit einem anderen Programm gemacht wurde, und probiere das Wiederherstellen aus, bevor du etwas löschst oder formatierst.</p>
+
+<nav class="inhalt"><strong>In dieser Anleitung</strong><ol>
+<li><a href="#kann">Was es kann</a></li>
+<li><a href="#installieren">Installieren</a></li>
+<li><a href="#erstes">Das erste Backup</a></li>
+<li><a href="#zurueck">Wiederherstellen</a></li>
+<li><a href="#boot">Die Bootdiskette</a></li>
+<li><a href="#shell">In der Shell</a></li>
+<li><a href="#pc">Am PC</a></li>
+<li><a href="#weiter">Mehr erfahren</a></li>
+</ol></nav>
+
+<h2 id="kann">Was es kann</h2>
+<ul>
+<li>Schutzbits, Kommentare, Datum, leere Schubladen und Links bleiben erhalten.</li>
+<li>Das Archiv besteht aus Teildateien in wählbarer Größe, passend für Disketten, FAT-Medien oder eine CD.</li>
+<li>Ist eine Teildatei beschädigt oder verloren, stellt AmiArca den Rest trotzdem wieder her und nennt, was fehlt.</li>
+<li>Passt ein langer Name nicht auf das Ziel, fragt AmiArca vorher. Kein Name wird stillschweigend gekürzt.</li>
+<li>Zwei Verfahren sind eingebaut: LZ4 ist schnell genug für einen 68000, das eigene Verfahren Arca packt deutlich kleiner und ist ab 68020 voreingestellt. Wer mag, nimmt PowerPacker oder XPK.</li>
+</ul>
+<p>AmiArca macht vollständige Backups, keine inkrementellen. Es kopiert Dateien, keine Blöcke: Eine Partition wird in eine formatierte Partition wiederhergestellt.</p>
+
+<h2 id="installieren">Installieren</h2>
+<p>Lade <code>AmiArca.lha</code> <a href="{{lha:amiarca}}">direkt hier</a> oder <a href="{{dl:amiarca}}">von Aminet</a>, packe es aus und kopiere die Schublade an eine beliebige Stelle. Du brauchst AmigaOS 2.04 oder neuer; ein 68000 mit 1&nbsp;MB Speicher genügt. <strong>AmiArca</strong> ist das Programm mit Fenster, <strong>AmiArcaCLI</strong> das für die Shell. Beide liegen auch in einer etwas schnelleren Fassung ab 68020 bei.</p>
+
+<h2 id="erstes">Das erste Backup</h2>
+<ol class="schritte">
+<li>Starte <strong>AmiArca</strong>. Trage unter <strong>Files</strong> ein, was gesichert werden soll, zum Beispiel <code>Work:</code>.</li>
+<li>Trage unter <strong>Archive</strong> eine neue Schublade auf einer anderen Partition oder einem anderen Medium ein, zum Beispiel <code>Backup:Work-1</code>.</li>
+<li>Klicke auf <strong>Backup</strong>. Du siehst Fortschritt, Tempo und Restzeit; <strong>Stop</strong> bricht ab.
+{{fig:ar-laeuft|AmiArca sichert eine Partition.}}</li>
+<li>Zum Schluss liest AmiArca das Archiv zurück und prüft es. Probleme stehen in der Liste und in <code>AmiArca.log</code>.
+{{fig:ar-fertig|Das Archiv ist geschrieben und geprüft.}}</li>
+</ol>
+
+<h2 id="zurueck">Wiederherstellen</h2>
+<p>Trage unter <strong>Archive</strong> die Schublade des Backups ein, unter <strong>Files</strong> das Ziel, und klicke auf <strong>Restore</strong>. Das Ziel muss nicht leer sein: Andere Dateien bleiben, und bei vorhandenen fragt AmiArca.</p>
+{{fig:ar-frage|Vor dem Wiederherstellen fragt AmiArca noch einmal nach.}}
+<p class="hinweis">Probiere das Wiederherstellen gleich einmal in eine leere Schublade aus. Erst ein Backup, das du einmal wiederhergestellt hast, ist eines.</p>
+
+<h2 id="boot">Die Bootdiskette</h2>
+<p>Dateien der Systempartition lassen sich nicht ersetzen, solange AmigaOS von ihr läuft. Dafür, und für den Fall, dass die Festplatte nicht mehr startet, gibt es zwei Wege zu einer Bootdiskette:</p>
+<ul>
+<li><strong>Make-Bootdisk</strong> erstellt eine aus deinem laufenden AmigaOS, mit Dateiauswähler und deiner Tastaturbelegung. Gib diese Diskette nicht weiter, sie enthält Dateien von AmigaOS.</li>
+<li><strong>AmiArca-Boot.adf</strong> ist ein fertiges Abbild ohne Dateien von AmigaOS. Pfade tippst du dort ein, die Tastatur ist amerikanisch belegt.</li>
+</ul>
+<p>Formatieren kann die Bootdiskette nicht; dafür nimmst du vorher die Install-Diskette deines AmigaOS. Probiere sie aus, bevor du sie brauchst.</p>
+
+<h2 id="shell">In der Shell</h2>
+<pre><code>AmiArcaCLI BACKUP Work: Backup:Work-1
+AmiArcaCLI BACKUP Work: Backup:Work-2 EXCLUDE *.bak T/
+AmiArcaCLI VERIFY Backup:Work-1
+AmiArcaCLI LIST Backup:Work-1
+AmiArcaCLI RESTORE Backup:Work-1 RAM:Neu Texte/Brief</code></pre>
+<p>Der letzte Befehl holt eine einzelne Datei zurück. Rückgabewerte und eine Berichtsdatei gibt es für Scripts.</p>
+{{fig:ar-cli|AmiArcaCLI LIST zeigt den Inhalt eines Archivs.}}
+
+<h2 id="pc">Am PC</h2>
+<p>Das Kommandozeilenprogramm <code>amiarca</code> liest und schreibt dieselben Archive. Für den Mac (Apple und Intel, ab macOS&nbsp;11) liegt es fertig bei den <a href="{{gh:amiarca}}/releases">Releases auf GitHub</a>, sonst baust du es aus den <a href="{{gh:amiarca}}">Quellen</a>. Getestet ist es bisher unter macOS und Windows, nicht unter Linux.</p>
+<pre><code>amiarca list Backup
+amiarca extract Backup Ziel</code></pre>
+<p>Mit PowerPacker oder XPK gepackte Archive brauchen auf dem Amiga die passende Library. Am PC lassen sich PowerPacker, RAKE und NUKE auspacken. Nimm für Backups, die lange lesbar bleiben sollen, das eingebaute LZ4 oder Arca.</p>
+
+<h2 id="weiter">Mehr erfahren</h2>
+<p>Alle Optionen, Muster zum Auslassen, Backups auf mehreren Disketten und die Hilfe bei Problemen stehen im <a href="amiarca-handbuch.html">vollständigen Handbuch zu AmiArca {{v:amiarca}}</a>. Dem Archiv liegt es als AmigaGuide auf Deutsch und Englisch bei.</p>
+{{fig:ar-guide|Die Anleitung auf dem Amiga.}}

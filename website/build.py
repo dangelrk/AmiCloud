@@ -23,13 +23,14 @@ DIST = WEB / "dist"
 
 # Fuer welche Programmversion die Bilder aufgenommen wurden. Nach neuen
 # Aufnahmen hier nachziehen; solange die Zahl abweicht, warnt der Bau.
-BILDER_VERSION = {"amicloud": "0.15", "amivcs": "0.15", "amiowncloud": "0.15", "amidevide": "0.9"}
+BILDER_VERSION = {"amicloud": "0.15", "amivcs": "0.15", "amiowncloud": "0.15", "amidevide": "0.9", "amiarca": "0.1"}
 
 PROJEKTE = {
     "amicloud": ("AmiCloud", "Eigener Cloud-Speicher"),
     "amivcs": ("AmiVCS", "Versionsverwaltung"),
     "amiowncloud": ("AmiOwnCloud", "ownCloud und Nextcloud"),
     "amidevide": ("AmiDevIDE", "Entwicklungsumgebung"),
+    "amiarca": ("AmiArca", "Backup"),
 }
 
 # Vorerst nicht in Suchmaschinen: nur per Direktlink erreichbar. Zum Freischalten
@@ -43,6 +44,7 @@ DOWNLOADS = {
     "amivcs": "https://aminet.net/package/dev/misc/AmiVCS",
     "amiowncloud": "https://aminet.net/package/comm/net/AmiOwnCloud",
     "amidevide": "https://aminet.net/package/dev/misc/AmiDevIDE",
+    "amiarca": "https://aminet.net/package/disk/bakup/AmiArca",
 }
 # Direkt-Download des neuesten Amiga-Archivs auf planet-rk.de, feste Namen
 # ohne Version; {{lha:projekt}} in den Seiten. Die Dateien gehoeren zur
@@ -53,6 +55,7 @@ LHA = {
     "amivcs": "/files/ami/AmiVCS.lha",
     "amiowncloud": "/files/ami/AmiOwnCloud.lha",
     "amidevide": "/files/ami/AmiDevIDE.lha",
+    "amiarca": "/files/ami/AmiArca.lha",
 }
 # Quellen und Releases (auch die Fassungen fuer Mac und PC) auf GitHub;
 # {{gh:projekt}} in den Seiten.
@@ -61,11 +64,17 @@ GITHUB = {
     "amivcs": "https://github.com/dangelrk/AmiVCS",
     "amiowncloud": "https://github.com/dangelrk/AmiOwnCloud",
     "amidevide": "https://github.com/dangelrk/AmiDevIDE",
+    "amiarca": "https://github.com/dangelrk/AmiArca",
 }
 
 # Handbuch: Anker -> [(Bild, Bildunterschrift)]. Das Bild steht hinter dem
 # ersten Absatz des Kapitels.
 HANDBUCH_BILDER = {
+    "amiarca": {
+        "node-window": [("ar-laeuft", "AmiArca sichert eine Partition.")],
+        "node-restore": [("ar-frage", "Rückfrage vor dem Wiederherstellen.")],
+        "node-verify": [("ar-cli", "AmiArcaCLI LIST zeigt den Inhalt eines Archivs.")],
+    },
     "amicloud": {
         "installation": [("ac-install-modus", "Der Installer fragt zuerst nach dem Installationsmodus."),
                          ("ac-install-teile", "Im Modus „Geübter Benutzer“ lassen sich die Teile einzeln wählen.")],
@@ -145,8 +154,11 @@ def lies_versionen():
     mi = re.search(r'#define\s+AMIGAIDE_VERSION_STRING\s+"([0-9.]+)"', ide_h)
     if not mi:
         sys.exit("aide_version.h: keine AMIGAIDE_VERSION_STRING gefunden")
+    arca = re.search(r'AA_VERSION\s+"([0-9.]+)"', (DEV / "AmiArca/include/version.h").read_text())
+    if not arca:
+        sys.exit("AmiArca/include/version.h: keine AA_VERSION gefunden")
     return {"amicloud": kern_version("AmiCloud"), "amivcs": kern_version("AmiVCS"),
-            "amiowncloud": kern_version("AmiOwnCloud"), "amidevide": mi.group(1)}
+            "amiowncloud": kern_version("AmiOwnCloud"), "amidevide": mi.group(1), "amiarca": arca.group(1)}
 
 
 def bild_html(name, unterschrift, prefix=""):
@@ -286,7 +298,7 @@ def baue_html_handbuch(projekt, pfad, versionen):
     handbuch_seite(projekt, stil + "\n", body, versionen)
 
 
-# --- AmigaGuide und Markdown (nur AmiDevIDE hat kein HTML-Handbuch) ---------
+# --- AmigaGuide und Markdown (AmiDevIDE und AmiArca haben kein HTML-Handbuch) -
 
 def inline_guide(t):
     t = html.escape(t, quote=False)
@@ -413,6 +425,25 @@ def baue_ide_handbuch(versionen):
     handbuch_seite("amidevide", "", body, versionen)
 
 
+def baue_arca_handbuch(versionen):
+    v = versionen["amiarca"]
+    guide = (DEV / "AmiArca/dist/AmiArca_deutsch.guide").read_text(encoding="utf-8").replace("@VERSION@", v)
+    guide = re.sub(r"^@(toc|next|prev) .*\n", "", guide, flags=re.M)
+    teil, inhalt = guide_nach_html(guide)
+
+    def nummeriert(m):
+        punkte = re.split(r"(?:^|\n)\d+\. ", m[1])[1:]
+        return "<ol>" + "".join(f"<li>{' '.join(p.split())}</li>" for p in punkte) + "</ol>"
+    teil = re.sub(r"<pre>(1\. .*?)</pre>", nummeriert, teil, flags=re.S)
+    teil = re.sub(r'(?<!["=])(https://github\.com/[\w/]+)', r'<a href="\1">\1</a>', teil)
+    body = (f'<main class="wrap"><h1>AmiArca</h1><p class="lead">Handbuch – Backup für AmigaOS · Version {v}</p>'
+            f'<p class="hinweis"><strong>Keine Garantie für deine Daten:</strong> Benutzung auf eigene Gefahr, '
+            f'Näheres unter <a href="#node-data">Deine Daten</a>. Experimentelle Software, entwickelt mit Hilfe von '
+            f'Claude (KI-Assistent von Anthropic).</p>'
+            f'<nav class="inhalt"><strong>Inhalt</strong><ol>{"".join(inhalt)}</ol></nav>{teil}</main>')
+    handbuch_seite("amiarca", "", body, versionen)
+
+
 def main():
     versionen = lies_versionen()
     for k, v in BILDER_VERSION.items():
@@ -435,6 +466,7 @@ def main():
     baue_html_handbuch("amivcs", "AmiVCS/docs/user/AmiVCS-Handbuch.html", versionen)
     baue_html_handbuch("amiowncloud", "AmiOwnCloud/docs/user/AmiOwnCloud-Handbuch.html", versionen)
     baue_ide_handbuch(versionen)
+    baue_arca_handbuch(versionen)
 
     if NOINDEX:
         for seite in DIST.glob("*.html"):
