@@ -790,6 +790,18 @@ button. Copying from cloud to cloud is not possible.
 The status line of a cloud panel shows the used storage next to the
 number of entries (queried again at most every 30 seconds).
 
+At startup a small window shows what is being loaded. The main window
+opens before the cloud has been read. During every access to the cloud
+the current step is shown at the bottom right, e.g. "Lese Verzeichnis:
+Warte auf Antwort vom Server (4 s)" (reading directory: waiting for
+the server's answer). If it takes longer, a window with "Abbrechen"
+(Cancel) opens; the Esc key cancels too. Directory and list then stay
+as they were.
+At "Sichere Verbindung aushandeln" (negotiating a secure connection)
+the processor is calculating (certificate and keys). Depending on the
+processor this takes up to a minute, and "Abbrechen" reacts with a
+delay meanwhile. Usually only the first access needs it.
+
 Normally the Commander prints nothing to the console. For
 troubleshooting: -v when starting from the shell, or, when starting
 from the Workbench, the tooltype DEBUG in the icon.
@@ -1044,6 +1056,11 @@ Commander does not start
   Is MUI 3.8 installed? Is the configuration complete? For
   troubleshooting, start it from the shell with -v.
 
+Commander reports "Das Fenster laesst sich nicht oeffnen"
+  (The window cannot be opened.) Usually the font is too wide for
+  the screen: choose a smaller one in the MUI settings. Otherwise
+  memory is short.
+
 Slow connection (modem), transfers break off
   All timeouts only apply when no data flows at all. If it still
   breaks off, set timeout=300 in amicloud.cfg. Aborted downloads are
@@ -1183,6 +1200,18 @@ Related projects by the same author:
 @prev Autor
 
 VERSION HISTORY
+
+Programs 0.17 (in preparation)
+  - Commander (MUI): a startup window appears at once, and the main
+    window opens before the first access to the cloud. Before,
+    nothing was to be seen until then.
+  - Commander (MUI): accesses to the cloud show what is going on
+    and can be cancelled (button or Esc).
+  - Commander (MUI): if the target directory has not been read,
+    copying does that first. Before, the question about overwriting
+    was missing in that case.
+  - Commander (MUI): if the window does not fit on the screen, a
+    message says so. Before, the program ran on unseen.
 
 Programs 0.16 (31.12.2026)
   - If the Amiga's clock is wrong (empty battery), a window now

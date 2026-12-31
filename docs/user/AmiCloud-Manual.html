@@ -801,6 +801,18 @@ current directory, the right one the base path in the cloud.</p>
 <tr><td>Menu Projekt (Project)</td><td>Über AmiCloud Commander… (About AmiCloud Commander…) (Amiga-?), Prüfsumme anzeigen (Show checksum) (Amiga-M, MD5 of the selection), Umbenennen (Rename) (Amiga-R), Suchen… (Search…) (Amiga-S), Beenden (Quit) (Amiga-Q)</td></tr>
 </table>
 
+<p>At startup a small window shows what is being loaded. The main window opens
+before the cloud has been read. During every access to the cloud the current
+step is shown at the bottom right, e.g. “Lese Verzeichnis: Warte auf Antwort
+vom Server (4 s)” (reading directory: waiting for the server's answer). If it
+takes longer, a window with “Abbrechen” (Cancel) opens; the <kbd>Esc</kbd> key
+cancels too. Directory and list then stay as they were.</p>
+
+<p>At “Sichere Verbindung aushandeln” (negotiating a secure connection) the
+processor is calculating (certificate and keys). Depending on the processor
+this takes up to a minute, and “Abbrechen” reacts with a delay meanwhile.
+Usually only the first access needs it.</p>
+
 <p>Normally the Commander prints nothing to the console. For
 troubleshooting: <code>-v</code> when starting from the shell, or, when
 starting from the Workbench, the tooltype <code>DEBUG</code> in the icon. The
@@ -943,6 +955,7 @@ SetClock SAVE</pre>
 <tr><td><code>Mount AMICLOUD:</code> fails</td><td>Is <code>amicloud-worker</code> in <code>L:</code>? The handler waits up to 30&nbsp;seconds for the worker.</td></tr>
 <tr><td><code>AMICLOUD:</code> does not behave as expected</td><td>Add e.g. <code>debug=T:amicloud.log</code> to <code>ENV:amicloud.cfg</code>, reboot, trigger the error and look at the log – the worker logs every step from opening the libraries to the HTTP request. In addition, <code>Type AMICLOUD:debuglog</code> shows the log of the handler side.</td></tr>
 <tr><td>Commander does not start</td><td>Is MUI&nbsp;3.8 installed? Is the configuration complete? For troubleshooting, start it from the shell with <code>-v</code>.</td></tr>
+<tr><td>Commander reports “Das Fenster laesst sich nicht oeffnen” (the window cannot be opened)</td><td>Usually the font is too wide for the screen: choose a smaller one in the MUI settings. Otherwise memory is short.</td></tr>
 <tr><td>Slow connection (modem), transfers break off</td><td>All timeouts only apply when no data flows at all. If it still breaks off, set <code>timeout=300</code> in <code>amicloud.cfg</code>. Aborted downloads are resumed where they broke off, not restarted. <kbd>Ctrl-C</kbd> aborts a running transfer in <code>amicloud</code>, <code>amicloud-shell</code> and <code>amicloud-sync</code>. For <code>AMICLOUD:</code>, <code>cache_ttl=300</code> is worthwhile. On the server side: <code>INSTALL.md</code> in the server package, section “Langsame Clients” (Slow clients).</td></tr>
 <tr><td>Arrow keys do not work in <code>amicloud-shell</code></td><td>The shell needs an interactive console window; with input from a file or pipe there is no line editing.</td></tr>
 </table>
@@ -1071,6 +1084,8 @@ AmiVCS (version control).</p>
 <h2 id="historie">20. Version history</h2>
 
 <dl>
+<dt><strong>Programs 0.17 (in preparation)</strong></dt>
+<dd>Commander (MUI): a startup window appears at once, and the main window opens before the first access to the cloud. Before, nothing was to be seen until then. Accesses to the cloud show what is going on and can be cancelled (button or Esc). If the target directory has not been read, copying does that first; before, the question about overwriting was missing in that case. If the window does not fit on the screen, a message says so; before, the program ran on unseen.</dd>
 <dt><strong>Programs 0.16 (31.12.2026)</strong></dt>
 <dd>If the Amiga's clock is wrong (empty battery), a window now says so, with the time it shows and the remedy. Before, it was “No disk” or a network error. New section under Troubleshooting. <code>AMICLOUD:</code> If two programs access it at the same time, the second one waits as intended. Before, it got “object not found” or “object is in use” at once, and copying in parallel broke off.</dd>
 <dt><strong>Programs 0.15 (31.12.2026)</strong></dt>

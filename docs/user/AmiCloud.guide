@@ -783,6 +783,17 @@ Abbrechen-Knopf. Kopieren von Cloud zu Cloud ist nicht möglich.
 Die Statuszeile eines Cloud-Panels zeigt neben der Anzahl der Einträge
 den belegten Speicher (höchstens alle 30 Sekunden neu abgefragt).
 
+Beim Start zeigt ein kleines Fenster, was gerade geladen wird. Das
+Hauptfenster öffnet sich, bevor die Cloud gelesen ist. Bei jedem
+Zugriff auf die Cloud steht unten rechts der aktuelle Schritt, z. B.
+"Lese Verzeichnis: Warte auf Antwort vom Server (4 s)". Dauert es
+länger, öffnet sich ein Fenster mit "Abbrechen"; die Taste Esc bricht
+ebenfalls ab. Danach bleiben Verzeichnis und Liste, wie sie waren.
+Bei "Sichere Verbindung aushandeln" rechnet der Prozessor (Zertifikat
+und Schlüssel). Das dauert je nach Prozessor bis zu einer Minute, und
+"Abbrechen" wirkt solange verzögert. Meist ist es nur beim ersten
+Zugriff nötig.
+
 Der Commander gibt normalerweise nichts auf der Konsole aus. Zur
 Fehlersuche: -v beim Start aus der Shell, oder beim Start von der
 Workbench der Merkmal-Eintrag (Tooltype) DEBUG im Icon.
@@ -1033,6 +1044,10 @@ Commander startet nicht
   MUI 3.8 installiert? Ist die Konfiguration vollständig? Zur
   Fehlersuche mit -v aus der Shell starten.
 
+Commander meldet "Das Fenster laesst sich nicht oeffnen"
+  Die Schrift ist meist zu breit für den Bildschirm: in den
+  MUI-Einstellungen eine kleinere wählen. Sonst fehlt Speicher.
+
 Langsame Verbindung (Modem), Übertragungen brechen ab
   Alle Timeouts greifen nur, wenn gar keine Daten fließen. Bricht es
   trotzdem ab, timeout=300 in amicloud.cfg setzen. Abgebrochene
@@ -1172,6 +1187,18 @@ Verwandte Projekte desselben Autors:
 @prev Autor
 
 VERSIONSGESCHICHTE
+
+Programme 0.17 (in Vorbereitung)
+  - Commander (MUI): Ein Startfenster erscheint sofort, und das
+    Hauptfenster öffnet sich vor dem ersten Zugriff auf die Cloud.
+    Bisher war bis dahin nichts zu sehen.
+  - Commander (MUI): Zugriffe auf die Cloud zeigen, was gerade
+    geschieht, und lassen sich abbrechen (Knopf oder Esc).
+  - Commander (MUI): Ist das Zielverzeichnis nicht gelesen, holt
+    Kopieren das nach. Bisher fehlte dann die Frage vor dem
+    Überschreiben.
+  - Commander (MUI): Passt das Fenster nicht auf den Bildschirm,
+    kommt eine Meldung. Bisher lief das Programm unsichtbar.
 
 Programme 0.16 (31.12.2026)
   - Geht die Uhr des Amiga falsch (leere Batterie), sagt das jetzt

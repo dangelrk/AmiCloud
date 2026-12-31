@@ -791,6 +791,17 @@ Verzeichnis, rechts der Basis-Pfad in der Cloud.</p>
 <tr><td>Menü Projekt</td><td>Über AmiCloud Commander… (Amiga-?), Prüfsumme anzeigen (Amiga-M, MD5 der Auswahl), Umbenennen (Amiga-R), Suchen… (Amiga-S), Beenden (Amiga-Q)</td></tr>
 </table>
 
+<p>Beim Start zeigt ein kleines Fenster, was gerade geladen wird. Das
+Hauptfenster öffnet sich, bevor die Cloud gelesen ist. Bei jedem Zugriff auf
+die Cloud steht unten rechts der aktuelle Schritt, z.&nbsp;B. „Lese
+Verzeichnis: Warte auf Antwort vom Server (4 s)“. Dauert es länger, öffnet sich
+ein Fenster mit „Abbrechen“; die Taste <kbd>Esc</kbd> bricht ebenfalls ab.
+Danach bleiben Verzeichnis und Liste, wie sie waren.</p>
+
+<p>Bei „Sichere Verbindung aushandeln“ rechnet der Prozessor (Zertifikat und
+Schlüssel). Das dauert je nach Prozessor bis zu einer Minute, und „Abbrechen“
+wirkt solange verzögert. Meist ist es nur beim ersten Zugriff nötig.</p>
+
 <p>Der Commander gibt normalerweise nichts auf der Konsole aus. Zur
 Fehlersuche: <code>-v</code> beim Start aus der Shell, oder beim Start von
 der Workbench das Tooltype <code>DEBUG</code> im Icon. Die MUI-Fassung ist
@@ -932,6 +943,7 @@ SetClock SAVE</pre>
 <tr><td><code>Mount AMICLOUD:</code> schlägt fehl</td><td>Liegt <code>amicloud-worker</code> in <code>L:</code>? Der Handler wartet bis zu 30&nbsp;Sekunden auf den Worker.</td></tr>
 <tr><td><code>AMICLOUD:</code> reagiert nicht wie erwartet</td><td>In <code>ENV:amicloud.cfg</code> z.&nbsp;B. <code>debug=T:amicloud.log</code> eintragen, neu starten, Fehler auslösen und das Protokoll ansehen – der Worker protokolliert jeden Schritt vom Öffnen der Bibliotheken bis zur HTTP-Anfrage. Zusätzlich zeigt <code>Type AMICLOUD:debuglog</code> das Protokoll der Handler-Seite.</td></tr>
 <tr><td>Commander startet nicht</td><td>MUI&nbsp;3.8 installiert? Konfiguration vollständig? Zur Fehlersuche mit <code>-v</code> aus der Shell starten.</td></tr>
+<tr><td>Commander meldet „Das Fenster laesst sich nicht oeffnen“</td><td>Die Schrift ist meist zu breit für den Bildschirm: in den MUI-Einstellungen eine kleinere wählen. Sonst fehlt Speicher.</td></tr>
 <tr><td>Langsame Verbindung (Modem), Übertragungen brechen ab</td><td>Alle Timeouts greifen nur, wenn gar keine Daten fließen. Bricht es trotzdem ab, <code>timeout=300</code> in <code>amicloud.cfg</code> setzen. Abgebrochene Downloads werden an der Abbruchstelle fortgesetzt, nicht neu begonnen. <kbd>Ctrl-C</kbd> bricht eine laufende Übertragung in <code>amicloud</code>, <code>amicloud-shell</code> und <code>amicloud-sync</code> ab. Für <code>AMICLOUD:</code> lohnt <code>cache_ttl=300</code>. Serverseitig: <code>INSTALL.md</code> im Server-Paket, Abschnitt „Langsame Clients“.</td></tr>
 <tr><td>Pfeiltasten in <code>amicloud-shell</code> wirken nicht</td><td>Die Shell braucht ein interaktives Konsolenfenster; bei Eingabe aus Datei oder Pipe gibt es keine Zeilenbearbeitung.</td></tr>
 </table>
@@ -1060,6 +1072,8 @@ AmiVCS (Versionsverwaltung).</p>
 <h2 id="historie">20. Versionsgeschichte</h2>
 
 <dl>
+<dt><strong>Programme 0.17 (in Vorbereitung)</strong></dt>
+<dd>Commander (MUI): Ein Startfenster erscheint sofort, und das Hauptfenster öffnet sich vor dem ersten Zugriff auf die Cloud. Bisher war bis dahin nichts zu sehen. Zugriffe auf die Cloud zeigen, was gerade geschieht, und lassen sich abbrechen (Knopf oder Esc). Ist das Zielverzeichnis nicht gelesen, holt Kopieren das nach; bisher fehlte dann die Frage vor dem Überschreiben. Passt das Fenster nicht auf den Bildschirm, kommt eine Meldung; bisher lief das Programm unsichtbar.</dd>
 <dt><strong>Programme 0.16 (31.12.2026)</strong></dt>
 <dd>Geht die Uhr des Amiga falsch (leere Batterie), sagt das jetzt ein Fenster mit der angezeigten Uhrzeit und der Abhilfe. Bisher war von „Keine Diskette“ oder einem Netzwerkfehler die Rede. Neuer Abschnitt unter Fehlersuche. <code>AMICLOUD:</code> Greifen zwei Programme gleichzeitig zu, wartet das zweite wie vorgesehen. Bisher bekam es sofort „Objekt nicht gefunden“ oder „Objekt wird benutzt“, und paralleles Kopieren brach ab.</dd>
 <dt><strong>Programme 0.15 (31.12.2026)</strong></dt>
