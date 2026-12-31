@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <h1>AmiCloud</h1>
-<p class="subtitle">Manual — your own cloud storage for AmigaOS 3.x and PC · as of 23.12.2026 (program version 0.14)</p>
+<p class="subtitle">Manual — your own cloud storage for AmigaOS 3.x and PC · as of 31.12.2026 (program version 0.15)</p>
 
 <div class="callout"><strong>Note:</strong> Experimental software, developed with the help of Claude (an AI assistant by Anthropic) and written primarily for the author's own use. Please try it with copies of your data first; use at your own risk.</div>
 
@@ -763,11 +763,11 @@ is not possible, nothing is deleted; an error is reported instead.</li>
 Anmeldung starten” (Settings → Sync → Start at login). macOS may ask for
 permission under System Settings → General → Login Items. On Windows it can
 also be switched in the setup and under Settings → Apps → Startup.</li>
-<li><strong>Installation on the Mac:</strong> Open <code>AmiCloud-Desktop-0.14.dmg</code>
+<li><strong>Installation on the Mac:</strong> Open <code>AmiCloud-Desktop-0.15.dmg</code>
 and drag the program to “Applications”. It is not notarized by Apple: on the
 first start, choose “Open Anyway” under System Settings → Privacy &amp;
 Security.</li>
-<li><strong>Installation on Windows:</strong> Run <code>AmiCloud-Setup-0.14.exe</code>.
+<li><strong>Installation on Windows:</strong> Run <code>AmiCloud-Setup-0.15.exe</code>.
 AmiCloud Desktop, Commander, command line programs and manuals can be selected
 individually, as can shortcuts and the start at login. The setup is not signed,
 so Windows may show a warning first.</li>
@@ -1059,6 +1059,8 @@ AmiVCS (version control).</p>
 <h2 id="historie">20. Version history</h2>
 
 <dl>
+<dt><strong>Programs 0.15 (31.12.2026)</strong></dt>
+<dd><code>AMICLOUD:</code> no longer hangs when the login is rejected; the program gets an error at once. If an upload fails, no empty file is left behind on the volume, and <code>Copy</code> also reports the error when overwriting. If <code>T:</code> has no room for the whole file, the copy in <code>T:AmiCloud-unsaved</code> is now called <code>incomplete-&lt;name&gt;</code>. An older copy is no longer lost. Low memory is reported as such, no longer as a network error. AmiCloudPrefs: the password is shown as asterisks. <code>amicloud-sync</code>: the first sync creates missing parent folders on the server; if the server folder is missing later, the message says so.</dd>
 <dt><strong>Programs 0.14 (23.12.2026)</strong></dt>
 <dd>Server: separate management account <code>admin</code> without files; existing administrators become normal users, new users can be forced to change their initial password (<code>migrate_008.sql</code>, see <code>UPDATE.md</code>). New accounts contain the volume icon <code>Disk.info</code>. The server now reports its real version instead of 0.1. Amiga: own icons for all programs, plus versions for 640x512 and in colour (drawer <code>Icons</code>), and an icon for the volume <code>AMICLOUD:</code> (<code>Storage/Icons</code>). PC: setup for Windows; own program icons for Commander and Desktop. AmiCloud Desktop: selectable icon in the notification area, start at login on Windows and Linux too. On Windows, empty folders are now deleted.</dd>
 <dt><strong>Programs 0.13 (13.12.2026)</strong></dt>
@@ -1115,6 +1117,8 @@ lines and with <code>Info AMICLOUD:</code>. For slow connections: timeouts
 only when stalled (<code>timeout</code>), resuming aborted downloads,
 <kbd>Ctrl-C</kbd> aborts, <code>AMICLOUD:</code> stays usable during a
 transfer.</dd>
+<dt><strong>Manual 1.9 (31.12.2026)</strong></dt>
+<dd>Volume errors, <code>incomplete-&lt;name&gt;</code> in <code>T:</code>, password field.</dd>
 <dt><strong>Manual 1.8 (23.12.2026)</strong></dt>
 <dd>Management account <code>admin</code>, icons and volume icon, Windows setup.</dd>
 <dt><strong>Manual 1.7 (13.12.2026)</strong></dt>

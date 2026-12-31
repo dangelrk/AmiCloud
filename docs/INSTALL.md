@@ -229,7 +229,7 @@ App-Passwörter*); es lässt sich einzeln widerrufen.
 ```sh
 sudo systemctl reload httpd
 curl -u bob:geheim "https://amicloud.example.com/api.php?action=status"
-# {"status":"ok","version":"0.14",...}
+# {"status":"ok","version":"0.15",...}
 ```
 
 - Startseite: `https://amicloud.example.com/`

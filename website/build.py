@@ -23,7 +23,7 @@ DIST = WEB / "dist"
 
 # Fuer welche Programmversion die Bilder aufgenommen wurden. Nach neuen
 # Aufnahmen hier nachziehen; solange die Zahl abweicht, warnt der Bau.
-BILDER_VERSION = {"amicloud": "0.14", "amivcs": "0.14", "amiowncloud": "0.14", "amidevide": "0.9"}
+BILDER_VERSION = {"amicloud": "0.15", "amivcs": "0.14", "amiowncloud": "0.15", "amidevide": "0.9"}
 
 PROJEKTE = {
     "amicloud": ("AmiCloud", "Eigener Cloud-Speicher"),
@@ -127,22 +127,26 @@ HANDBUCH_BILDER = {
 fehlende_bilder = set()
 
 
-def lies_versionen():
-    core = (DEV / "AmiCloud/core/libcloudcore/include/cloudcore/version.h").read_text()
+def kern_version(projekt):
+    """AC_VERSION aus dem Core-Stand des Projekts; AmiVCS kann zurueckliegen."""
+    core = (DEV / projekt / "core/libcloudcore/include/cloudcore/version.h").read_text()
     m = re.search(r'#define\s+AC_VERSION(?:_STRING)?\s+"([0-9.]+)"', core)
     if not m:
         major = re.search(r"#define\s+AC_VERSION_MAJOR\s+(\d+)", core)
         minor = re.search(r"#define\s+AC_VERSION_MINOR\s+(\d+)", core)
         if not (major and minor):
-            sys.exit("version.h: keine AC_VERSION gefunden")
-        kern = f"{major.group(1)}.{minor.group(1)}"
-    else:
-        kern = m.group(1)
+            sys.exit(f"{projekt}: version.h: keine AC_VERSION gefunden")
+        return f"{major.group(1)}.{minor.group(1)}"
+    return m.group(1)
+
+
+def lies_versionen():
     ide_h = next((DEV / "AmiDevIDE/ide/core").rglob("aide_version.h")).read_text()
     mi = re.search(r'#define\s+AMIGAIDE_VERSION_STRING\s+"([0-9.]+)"', ide_h)
     if not mi:
         sys.exit("aide_version.h: keine AMIGAIDE_VERSION_STRING gefunden")
-    return {"amicloud": kern, "amivcs": kern, "amiowncloud": kern, "amidevide": mi.group(1)}
+    return {"amicloud": kern_version("AmiCloud"), "amivcs": kern_version("AmiVCS"),
+            "amiowncloud": kern_version("AmiOwnCloud"), "amidevide": mi.group(1)}
 
 
 def bild_html(name, unterschrift, prefix=""):

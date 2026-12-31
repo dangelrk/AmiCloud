@@ -15,6 +15,7 @@ in der Reihenfolge ihrer Nummer, **vor** dem Kopieren der neuen Dateien.
 
 | Server bisher | einspielen |
 |---|---|
+| 0.14 | keine, nur die Dateien kopieren (Schritte 1, 3 und 4) |
 | 0.11 bis 0.13 | `migrate_008.sql` |
 | 0.3 bis 0.10 | `migrate_007.sql`, `migrate_008.sql` |
 | 0.1 oder 0.2 | `migrate_006.sql` bis `migrate_008.sql` |
@@ -79,7 +80,10 @@ Daten gehen dabei nicht verloren.
    `name_max` (30 im Amiga-Modus, sonst 255). Die Tests legen einen eigenen
    Ordner an und löschen ihn danach wieder.
 
-## Was sich mit @VERSION@ ändert
+## Was sich geändert hat
+
+**Seit 0.14** nur Versionsnummer und Lizenzangabe (GPL Version 3), keine
+Änderung an Datenbank oder Funktion. Der Rest betrifft ältere Server.
 
 **Eigenes Verwaltungskonto `admin` (`migrate_008.sql`).** Ein Administrator ist ein **reines Verwaltungskonto**: Er legt
 Benutzer an und verwaltet sie, hat aber selbst keine Dateien, sieht in der

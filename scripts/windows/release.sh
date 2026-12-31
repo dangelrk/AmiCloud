@@ -9,27 +9,30 @@
 #   sh scripts/windows/release.sh 0.14            bauen
 #   sh scripts/windows/release.sh 0.14 upload     hochladen (nach dem Testen)
 #
-# Das gilt fuer AmiCloud und AmiVCS, die immer dieselbe Version haben.
-# AmiDevIDE zaehlt eigene Versionen und wird dazugeschrieben:
+# Das gilt fuer AmiCloud und AmiVCS zusammen. Erscheint nur eines davon,
+# oder AmiDevIDE (eigene Versionen), wird der Name dazugeschrieben:
 #
+#   sh scripts/windows/release.sh 0.15 build AmiCloud
+#   sh scripts/windows/release.sh 0.15 upload AmiCloud
 #   sh scripts/windows/release.sh 0.10 build AmiDevIDE
 #   sh scripts/windows/release.sh 0.10 upload AmiDevIDE
 #
 # Gebaut wird in frischen Clones unter _winbuild/release-<version>/ bzw.
-# _winbuild/release-AmiDevIDE-<version>/; die Arbeitsordner bleiben unberuehrt. Umgebung wie bei build_all.sh.
+# _winbuild/release-<Projekt>-<version>/; die Arbeitsordner bleiben unberuehrt. Umgebung wie bei build_all.sh.
 set -eu
 OWNER=${OWNER:-dangelrk}
 
 die() { echo "FEHLER: $*" >&2; exit 1; }
 V=${1:-}; V=${V#v}
-echo "$V" | grep -qE '^[0-9]+\.[0-9]+$' || die "Aufruf: release.sh <version> [build|upload] [AmiDevIDE], z. B. 0.14"
+echo "$V" | grep -qE '^[0-9]+\.[0-9]+$' || die "Aufruf: release.sh <version> [build|upload] [Projekt], z. B. 0.15"
 HERE=$(cd "$(dirname "$0")/../.." && pwd)
 WORK=${WORK:-$(dirname "$HERE")/_winbuild}
 mkdir -p "$WORK"; WORK=$(cd "$WORK" && pwd); export WORK
 case ${3:-} in
 "")        PROJECTS="AmiCloud AmiVCS"; SRC=$WORK/release-$V ;;
-AmiDevIDE) PROJECTS=AmiDevIDE;         SRC=$WORK/release-AmiDevIDE-$V ;;
-*)         die "unbekannt: $3 (AmiCloud und AmiVCS: nichts angeben)" ;;
+AmiCloud|AmiVCS|AmiDevIDE)
+           PROJECTS=$3;                SRC=$WORK/release-$3-$V ;;
+*)         die "unbekannt: $3 (AmiCloud, AmiVCS oder AmiDevIDE; beide ersten: nichts angeben)" ;;
 esac
 OUT=$SRC/setups
 

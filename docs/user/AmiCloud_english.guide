@@ -1,5 +1,5 @@
 @database "AmiCloud_english.guide"
-@$VER: AmiCloud_english.guide 1.8 (23.12.2026)
+@$VER: AmiCloud_english.guide 1.9 (31.12.2026)
 @author "Ronny Krueger"
 @(c) "2026 Ronny Krueger, GPLv3"
 @wordwrap
@@ -1155,6 +1155,20 @@ Related projects by the same author:
 
 VERSION HISTORY
 
+Programs 0.15 (31.12.2026)
+  - AMICLOUD: no longer hangs when the login is rejected; the
+    program gets an error at once.
+  - If an upload fails, no empty file is left behind on the
+    volume, and Copy also reports the error when overwriting.
+  - If T: has no room for the whole file, the copy in
+    T:AmiCloud-unsaved is now called incomplete-<name>. An older
+    copy is no longer lost.
+  - Low memory is reported as such, no longer as a network error.
+  - AmiCloudPrefs: the password is shown as asterisks.
+  - amicloud-sync: the first sync creates missing parent folders
+    on the server; if the server folder is missing later, the
+    message says so.
+
 Programs 0.14 (23.12.2026)
   - Own icons for all programs, plus versions for 640x512 and in
     colour (drawer Icons). Icon for the volume AMICLOUD: in
@@ -1281,6 +1295,9 @@ Programs 0.1 (2026)
   - For slow connections: timeouts only when stalled (timeout=),
     resuming aborted downloads, Ctrl-C aborts, AMICLOUD: stays
     usable during a transfer.
+
+Manual 1.9 (31.12.2026)
+  - Volume errors, incomplete-<name> in T:, password field.
 
 Manual 1.8 (23.12.2026)
   - Management account admin, icons and volume icon.
