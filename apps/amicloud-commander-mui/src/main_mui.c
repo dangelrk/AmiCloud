@@ -25,6 +25,7 @@
 #include "gui.h"
 #include "mui_stubs.h"
 #include "progress.h"
+#include "splash.h"
 #include "wbstartup.h"
 
 #include <stdio.h>
@@ -93,8 +94,9 @@ static void configure_debug(int argc, char *argv[])
  * pointer, MUI does not open Intuition for us. */
 static int open_libs(void)
 {
+    if (!IntuitionBase)
+        IntuitionBase = (struct IntuitionBase *)OpenLibrary("intuition.library", 37);
     MUIMasterBase = OpenLibrary("muimaster.library", 19);
-    IntuitionBase = (struct IntuitionBase *)OpenLibrary("intuition.library", 37);
     return MUIMasterBase && IntuitionBase;
 }
 
@@ -113,6 +115,7 @@ static void close_libs(void)
  * open_libs() -- works with whatever that managed to open. */
 static void startup_error(int from_shell, const char *text)
 {
+    splash_close();
     if (from_shell) fprintf(stderr, "amicloud-commander: %s\n", text);
 
     if (MUIMasterBase && IntuitionBase) {
@@ -134,6 +137,13 @@ int main(int argc, char *argv[])
 {
     AcConfig cfg;
     int rc;
+
+    /* Before anything slow, so that a click on the icon shows at once */
+    IntuitionBase = (struct IntuitionBase *)OpenLibrary("intuition.library", 37);
+    if (IntuitionBase) {
+        splash_open("Version " AC_VERSION " (" AC_DATE ")");
+        splash_status("Lade Einstellungen ...", 5);
+    }
 
     configure_debug(argc, argv);
 
@@ -162,6 +172,7 @@ int main(int argc, char *argv[])
         if (len > 0 && cfg.server[len - 1] == '/') cfg.server[len - 1] = '\0';
     }
 
+    splash_status("Lade MUI ...", 15);
     if (!open_libs()) {
         startup_error(argc > 0, "muimaster.library V19 (MUI 3.8) oder neuer "
                                 "wird benoetigt.");
@@ -169,6 +180,7 @@ int main(int argc, char *argv[])
         return 20;
     }
 
+    splash_status("Lade AmiSSL ...", 30);
     if (!http_init()) {
         char msg[400];
         const char *why = http_last_error();
@@ -182,7 +194,10 @@ int main(int argc, char *argv[])
         return 1;
     }
 
+    /* Closes the splash once the main window is open; the second call is
+     * for the paths where gui_run() gives up before that. */
     rc = gui_run(&cfg);
+    splash_close();
 
     http_cleanup();
     close_libs();

@@ -25,6 +25,7 @@
 #include <clib/alib_protos.h>
 
 #include "gui.h"
+#include "splash.h"
 #include "cmd.h"
 #include "http.h"
 #include "charset.h"
@@ -1048,6 +1049,7 @@ int gui_run(const AcConfig *cfg)
     ULONG   sigs = 0;
     BOOL    running = TRUE;
 
+    splash_status("Baue Oberfl\344che auf ...", 70);
     panel_mui_build(&g_left, cfg, NULL);
     panel_mui_build(&g_right, cfg, NULL);
 
@@ -1264,12 +1266,35 @@ int gui_run(const AcConfig *cfg)
     {
         char localCwd[AC_MAX_PATH];
         if (!localfs_getcwd(localCwd, sizeof(localCwd))) strcpy(localCwd, "");
+        splash_status("Lese Verzeichnis ...", 85);
         panel_mui_set_local(&g_left, localCwd);
-        panel_mui_set_cloud(&g_right, cfg->basepath[0] ? cfg->basepath : "/");
     }
 
     set_active(&g_left); /* applies the initial highlight, see set_active() */
+    splash_status("\326ffne Fenster ...", 100);
     set(window, MUIA_Window_Open, TRUE);
+    splash_close();
+    {
+        /* MUI says nothing when it cannot open a window, e.g. because the
+         * buttons do not fit on a 640 pixel screen in the chosen font:
+         * the program would run on unseen. */
+        LONG open = FALSE;
+        get(window, MUIA_Window_Open, &open);
+        if (!open) {
+            MUI_Request(NULL, NULL, 0, "AmiCloud Commander", "_OK", "%s",
+                        "Das Fenster laesst sich nicht oeffnen.\n\n"
+                        "Meist ist die Schrift zu breit fuer den Bildschirm:\n"
+                        "in den MUI-Einstellungen eine kleinere waehlen.\n"
+                        "Sonst fehlt Speicher.");
+            MUI_DisposeObject(g_app);
+            return 20;
+        }
+    }
+
+    /* Only now, with the window on screen: listing the cloud takes two TLS
+     * handshakes, many seconds on a real Amiga. gui_busy_begin() shows
+     * "Online-Zugriff..." meanwhile. */
+    panel_mui_set_cloud(&g_right, cfg->basepath[0] ? cfg->basepath : "/");
 
     while (running) {
         LONG id = DoMethod(g_app, MUIM_Application_Input, &sigs);
