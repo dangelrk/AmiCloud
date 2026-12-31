@@ -39,6 +39,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 /* ------------------------------------------------------------------ */
 /* IDs dispatched by the main MUIM_Application_Input loop                */
@@ -91,7 +92,7 @@ static AmigaPanel g_left, g_right;
 static AmigaPanel *g_active = &g_left;
 
 static Object *g_input_window, *g_input_label, *g_input_string, *g_input_ok, *g_input_cancel;
-static Object *g_progress_window, *g_progress_text, *g_progress_gauge, *g_cancel_button;
+static Object *g_progress_window, *g_progress_text, *g_step_text, *g_progress_gauge, *g_cancel_button;
 static int     g_cancel_requested;
 
 /* Search results window (docs/design/search-plan.md section 5, MUI
@@ -131,17 +132,105 @@ static Object *g_main_window;
  * application: MUIA_Application_Sleep also froze the progress window, so
  * its "Abbrechen" button could not be pressed during a transfer (found
  * running it in Amiberry). */
-void gui_busy_begin(void)
+static const char *g_busy_what = "";
+static long g_busy_since;
+static int  g_in_op;            /* between begin_operation() and end_operation() */
+static int  g_busy_window;      /* progress window opened by a long busy phase */
+static int  g_step = -1;        /* HTTP_STEP_..., -1 = none yet */
+static long g_step_since;       /* transfers: since the last data */
+static long g_step_bytes;       /* received so far, answers without a file name */
+static char g_step_shown[96];
+
+static void show_step(const char *text)
+{
+    char buf[160];
+    if (strcmp(text, g_step_shown) == 0) return;
+    strncpy(g_step_shown, text, sizeof(g_step_shown) - 1);
+    if (g_step_text) set(g_step_text, MUIA_Text_Contents, g_step_shown);
+    if (g_busy_text && g_busy_depth > 0) {
+        snprintf(buf, sizeof(buf), "%s%s%s", g_busy_what,
+                 g_busy_what[0] && text[0] ? ": " : "", text);
+        set(g_busy_text, MUIA_Text_Contents, buf);
+    }
+}
+
+static void describe_step(long now)
+{
+    static const char *const names[] = {
+        "Suche Server", "Verbinde", "Verschluesselung",
+        "Sende Anfrage", "Warte auf Antwort", "Empfange Daten"
+    };
+    char buf[96], kb[24] = "", secs[32] = "";
+    long s = now - g_step_since;
+
+    if (g_cancel_requested) { show_step("Breche ab..."); return; }
+    if (g_step < 0 || g_step > HTTP_STEP_RECV) return;
+    if (g_step == HTTP_STEP_RECV && g_step_bytes >= 1024)
+        sprintf(kb, ", %ld KB", g_step_bytes / 1024);
+    if (s >= 2 && s < 100000L)
+        sprintf(secs, g_step == HTTP_STEP_RECV ? " (stockt %ld s)" : " (%ld s)", s);
+    snprintf(buf, sizeof(buf), "%s%s%s", names[g_step], kb, secs);
+    show_step(buf);
+}
+
+/* http_step_hook (http.h): called at every step of a request and about
+ * five times a second while it waits. */
+static int mui_step(int step)
+{
+    ULONG sigs = 0;
+    long  now = (long)time(NULL);
+
+    if (g_busy_depth == 0) return 1;   /* nobody could press "Abbrechen" */
+    if (step != g_step) {
+        g_step = step;
+        g_step_since = now;
+        g_step_bytes = 0;
+    }
+    if (!g_in_op && !g_busy_window && now - g_busy_since >= 2) {
+        set(g_progress_window, MUIA_Window_Title, "Bitte warten...");
+        set(g_progress_text, MUIA_Text_Contents, g_busy_what);
+        set(g_progress_gauge, MUIA_Gauge_InfoText, "");
+        set(g_progress_gauge, MUIA_Gauge_Current, 0);
+        set(g_progress_window, MUIA_Window_Open, TRUE);
+        g_busy_window = 1;
+    }
+    describe_step(now);
+    DoMethod(g_app, MUIM_Application_NewInput, &sigs);
+    return g_cancel_requested ? 0 : 1;
+}
+
+int gui_cancelled(void)
+{
+    return g_cancel_requested;
+}
+
+void gui_busy_what(const char *what)
+{
+    g_busy_what = what ? what : "";
+    g_step = -1;
+    g_step_shown[0] = '\0';
+    if (g_busy_text) set(g_busy_text, MUIA_Text_Contents, g_busy_what);
+    if (g_busy_window) set(g_progress_text, MUIA_Text_Contents, g_busy_what);
+}
+
+void gui_busy_begin(const char *what)
 {
     if (g_busy_depth++ == 0) {
         if (g_main_window) set(g_main_window, MUIA_Window_Sleep, TRUE);
-        if (g_busy_text) set(g_busy_text, MUIA_Text_Contents, "Online-Zugriff...");
+        if (!g_in_op) g_cancel_requested = 0;
+        g_busy_since = (long)time(NULL);
+        gui_busy_what(what);
     }
 }
 
 void gui_busy_end(void)
 {
     if (g_busy_depth > 0 && --g_busy_depth == 0) {
+        if (g_busy_window) {
+            set(g_progress_window, MUIA_Window_Open, FALSE);
+            g_busy_window = 0;
+        }
+        if (!g_in_op) g_cancel_requested = 0;
         if (g_main_window) set(g_main_window, MUIA_Window_Sleep, FALSE);
         if (g_busy_text) set(g_busy_text, MUIA_Text_Contents, "");
     }
@@ -155,6 +244,8 @@ void gui_busy_end(void)
 /* ------------------------------------------------------------------ */
 static void mui_notify(int level, const char *msg)
 {
+    /* The core calls a cancelled request a network error. */
+    if (level == UI_ERROR && g_cancel_requested) msg = "Abgebrochen.";
     if (g_main_status) set(g_main_status, MUIA_Text_Contents, msg);
     if (level == UI_ERROR) http_clock_requester("AmiCloudCommander");
 }
@@ -176,6 +267,18 @@ static int mui_progress(long done, long total, const char *name)
 {
     char buf[160];
     ULONG sigs = 0;
+
+    /* No name: the answer to a list or status request, not a file. */
+    if (!name) {
+        int go = mui_step(HTTP_STEP_RECV);
+        g_step_bytes = done;
+        g_step_since = (long)time(NULL);
+        return go;
+    }
+    g_step = HTTP_STEP_RECV;
+    g_step_since = (long)time(NULL);
+    g_step_bytes = 0;
+    show_step(g_cancel_requested ? "Breche ab..." : "Uebertrage Daten");
 
     if (done == 0) { ui_rate_reset(&g_rate); g_bps_text[0] = '\0'; }
     if (ui_rate_sample(&g_rate, done)) {
@@ -256,7 +359,7 @@ static UiOverwrite mui_overwrite(int is_dir, const char *name,
     result = MUI_Request(g_app, NULL, 0, "Ueberschreiben?",
                          "_Ueberschreiben|Ueberspri_ngen|Alle ueberschreib_en|Alle ue_berspringen|_Abbruch",
                          msg);
-    gui_busy_begin();
+    gui_busy_begin("Uebertragung");
 
     switch (result) {
     case 1: return UI_OW_OVERWRITE;
@@ -275,6 +378,7 @@ static __saveds LONG cancel_hook_func(__reg("a0") struct Hook *hook,
 {
     (void)hook; (void)obj; (void)msg;
     g_cancel_requested = 1;
+    show_step("Breche ab...");
     return 0;
 }
 static struct Hook cancel_hook = { { NULL, NULL }, (APTR)cancel_hook_func, NULL, NULL };
@@ -288,6 +392,9 @@ static struct Hook cancel_hook = { { NULL, NULL }, (APTR)cancel_hook_func, NULL,
 static void begin_operation(void)
 {
     g_cancel_requested = 0;
+    g_in_op = 1;
+    set(g_progress_window, MUIA_Window_Title, "AmiCloud");
+    set(g_step_text, MUIA_Text_Contents, "");
     ui_rate_reset(&g_rate);
     g_bps_text[0] = '\0';
     set(g_progress_text, MUIA_Text_Contents, "");
@@ -296,7 +403,7 @@ static void begin_operation(void)
         set(g_progress_gauge, MUIA_Gauge_Current, 0);
     }
     set(g_progress_window, MUIA_Window_Open, TRUE);
-    gui_busy_begin();
+    gui_busy_begin("Online-Zugriff");
 }
 
 static void end_operation(void)
@@ -305,6 +412,7 @@ static void end_operation(void)
      * abort every later request too -- even refreshing a panel failed
      * with "network error" after one press of "Abbrechen". */
     g_cancel_requested = 0;
+    g_in_op = 0;
     gui_busy_end();
     set(g_progress_window, MUIA_Window_Open, FALSE);
 }
@@ -417,12 +525,14 @@ static void do_info(void)
 
     if (g_active->source == PANEL_CLOUD) {
         AcInfo info;
-        int ok;
+        int ok, cancelled;
 
-        gui_busy_begin();
+        gui_busy_begin("Lese Info");
         ok = cmd_info_raw(&g_active->cfg, path, &info);
+        cancelled = gui_cancelled();
         gui_busy_end();
 
+        if (ok != 0 && cancelled) return;
         if (ok != 0) {
             MUI_Request(g_app, NULL, 0, "Info", "_OK", "Konnte Info nicht laden.");
             return;
@@ -442,7 +552,7 @@ static void do_info(void)
          * ones do) -- computed on demand here, same helper/pattern as
          * do_checksum() below and panel.c's overwrite-confirm dialog. */
         if (!e.is_dir) {
-            gui_busy_begin();
+            gui_busy_begin("Berechne Pruefsumme");
             md5_file_hex(path, hex);
             gui_busy_end();
         }
@@ -539,7 +649,7 @@ static void do_copy(void)
     CopyCtx ctx;
     char    result_msg[64];
     unsigned char *skip = NULL;   /* per selected entry, in selection order */
-    int     ord;
+    int     ord, cancelled;
 
     if (src->source == PANEL_CLOUD && dst->source == PANEL_CLOUD) {
         MUI_Request(g_app, NULL, 0, "Kopieren", "_OK",
@@ -549,6 +659,18 @@ static void do_copy(void)
 
     cookie = MUIV_List_NextSelected_Start;
     if (!panel_mui_next_selected(src, &cookie, &e)) return; /* nothing to copy */
+
+    /* Whether something would be overwritten is looked up in the target's
+     * list, so that has to be there and current (cancelled or failed read). */
+    if (!dst->fresh) {
+        panel_mui_reload(dst);
+        if (!dst->fresh) {
+            mui_notify(UI_WARN, "Zielverzeichnis nicht gelesen -- nichts kopiert.");
+            return;
+        }
+        cookie = MUIV_List_NextSelected_Start;
+        if (!panel_mui_next_selected(src, &cookie, &e)) return;
+    }
 
     copyctx_init(&ctx, 1);
     if (src->source == PANEL_CLOUD && dst->source == PANEL_LOCAL &&
@@ -619,6 +741,7 @@ static void do_copy(void)
 
     free(skip);
     g_op = NULL;
+    cancelled = ctx.cancelled || g_cancel_requested;
     end_operation();
 
     /* Only the destination panel's listing changed — reloading src too is
@@ -626,7 +749,8 @@ static void do_copy(void)
      * pointless re-read on every upload). */
     panel_mui_reload(dst);
 
-    snprintf(result_msg, sizeof(result_msg), "%d ok, %d Fehler", ctx.pr.ok, ctx.pr.err);
+    snprintf(result_msg, sizeof(result_msg), "%d ok, %d Fehler%s", ctx.pr.ok, ctx.pr.err,
+             cancelled ? " -- abgebrochen" : "");
     mui_notify(UI_INFO, result_msg);
 }
 
@@ -809,7 +933,7 @@ static void do_checksum(void)
     if (!panel_mui_next_selected(g_active, &cookie, &e)) return;
 
     cookie = MUIV_List_NextSelected_Start;
-    gui_busy_begin();
+    gui_busy_begin("Berechne Pruefsumme");
     while (panel_mui_next_selected(g_active, &cookie, &e)) {
         char path[AC_MAX_PATH], line[320], hex[33] = "";
 
@@ -935,14 +1059,20 @@ static void do_search(void)
 
     if (g_active->source == PANEL_CLOUD) {
         AcSearchHit *raw = NULL;
-        int n = 0, trunc = 0, ok;
+        int n = 0, trunc = 0, ok, cancelled;
 
         char upat[256];
         cs_to_utf8(pattern, upat, sizeof(upat));   /* Phase 4: typed locally */
         g_search_cloud = 1;
-        gui_busy_begin();
+        gui_busy_begin("Suche");
         ok = cmd_search(&g_active->cfg, g_active->path, upat, 1, &raw, &n, &trunc);
+        cancelled = gui_cancelled();
         gui_busy_end();
+        if (!ok && cancelled) {
+            cmd_search_free(raw);
+            set(g_search_list, MUIA_List_Quiet, FALSE);
+            return;
+        }
 
         if (ok) {
             if (n > SEARCH_MAX_HITS) n = SEARCH_MAX_HITS;
@@ -1056,11 +1186,12 @@ int gui_run(const AcConfig *cfg)
     g_main_status = TextObject, MUIA_Text_Contents, "", End;
     /* Right-hand half of the status row (see gui_busy_begin()/_end() in
      * gui.h) — empty and invisible-by-content whenever no cloud
-     * round-trip is in flight, "Online-Zugriff..." while one is, so a
+     * round-trip is in flight, the current step while one is, so a
      * slow/serial-attached Amiga has a visible "it's not hung" signal in
      * the window itself, not just the MUI busy pointer (which is easy to
      * miss if the mouse hasn't moved). */
-    g_busy_text   = TextObject, MUIA_Text_Contents, "", MUIA_Text_PreParse, "\033b", End;
+    g_busy_text   = TextObject, MUIA_Text_Contents, "", MUIA_Text_PreParse, "\033b",
+                    MUIA_Text_SetMin, FALSE, End;
 
     /* No leading "_" here on purpose: MUIA_ControlChar only reacts to
      * Amiga+<letter>, never to the actual F-key printed in the label, and
@@ -1104,7 +1235,8 @@ int gui_run(const AcConfig *cfg)
         End,
     End;
 
-    g_progress_text  = TextObject, MUIA_Text_Contents, "", End;
+    g_progress_text  = TextObject, MUIA_Text_Contents, "", MUIA_Text_SetMin, FALSE, End;
+    g_step_text      = TextObject, MUIA_Text_Contents, "", MUIA_Text_SetMin, FALSE, End;
     /* Overall x/y file counter across the whole copy — done*100/total as
      * the fill, "x/y" as the overlaid info text; see mui_progress()/g_op.
      * Lives in this same window as the Cancel button, not the main
@@ -1118,16 +1250,17 @@ int gui_run(const AcConfig *cfg)
     g_cancel_button  = SimpleButton("_Abbrechen");
     g_progress_window = WindowObject,
         MUIA_Window_ID,    MAKE_ID('P','R','O','G'),
-        MUIA_Window_Title, "Uebertrage...",
+        MUIA_Window_Title, "AmiCloud",
         MUIA_Window_CloseGadget, FALSE,
         MUIA_Window_Menu, MUIV_Window_Menu_NoMenu,
         /* Was shrink-wrapped to the "Abbrechen" button's width by default
-         * (no child requests anything wider) — pin it to roughly a third
+         * (no child requests anything wider) — pin it to half
          * of the screen instead so the gauge/text/filename actually have
          * room to breathe. */
-        MUIA_Window_Width, MUIV_Window_Width_Screen(33),
+        MUIA_Window_Width, MUIV_Window_Width_Screen(50),
         WindowContents, VGroup,
             Child, g_progress_text,
+            Child, g_step_text,
             Child, g_progress_gauge,
             Child, g_cancel_button,
         End,
@@ -1256,6 +1389,9 @@ int gui_run(const AcConfig *cfg)
             g_app, 2, MUIM_Application_ReturnID, ID_DELETE);
     DoMethod(g_cancel_button, MUIM_Notify, MUIA_Pressed, FALSE,
             g_app, 2, MUIM_CallHook, &cancel_hook);
+    DoMethod(g_progress_window, MUIM_Notify, MUIA_Window_InputEvent, "esc",
+            g_app, 2, MUIM_CallHook, &cancel_hook);
+    http_step_hook = mui_step;
 
     panel_mui_wire_notifies(&g_left,  g_app, ID_LEFT_SOURCE,  ID_LEFT_GO,  ID_LEFT_DCLICK,  ID_LEFT_UP,  ID_LEFT_SELECT);
     panel_mui_wire_notifies(&g_right, g_app, ID_RIGHT_SOURCE, ID_RIGHT_GO, ID_RIGHT_DCLICK, ID_RIGHT_UP, ID_RIGHT_SELECT);
@@ -1292,8 +1428,8 @@ int gui_run(const AcConfig *cfg)
     }
 
     /* Only now, with the window on screen: listing the cloud takes two TLS
-     * handshakes, many seconds on a real Amiga. gui_busy_begin() shows
-     * "Online-Zugriff..." meanwhile. */
+     * handshakes, many seconds on a real Amiga. gui_busy_begin() and
+     * mui_step() show what it is doing meanwhile. */
     panel_mui_set_cloud(&g_right, cfg->basepath[0] ? cfg->basepath : "/");
 
     while (running) {
@@ -1332,6 +1468,7 @@ int gui_run(const AcConfig *cfg)
         if (running && sigs) Wait(sigs);
     }
 
+    http_step_hook = NULL;
     set(window, MUIA_Window_Open, FALSE);
     MUI_DisposeObject(g_app);
     return 0;

@@ -244,32 +244,68 @@ static const char *cloud_quota_text(const AcConfig *cfg)
     return g_quota_txt;
 }
 
+/* A cancelled read: back to the directory whose list is still shown. */
+static void back_to_shown(AmigaPanel *p)
+{
+    if (p->source == p->shown_source && strcmp(p->path, p->shown_path) == 0) {
+        p->fresh = 0;   /* re-reading the same one: the list may be outdated */
+        return;
+    }
+    p->source = p->shown_source;
+    strcpy(p->path, p->shown_path);
+    if (p->source == PANEL_CLOUD) {
+        strcpy(p->cloud_path, p->path);
+        cs_from_utf8(p->path, p->path_disp, sizeof(p->path_disp));
+    } else {
+        strcpy(p->local_path, p->path);
+    }
+    /* no notification: it would read the directory again */
+    nnset(p->source_cycle, MUIA_Cycle_Active, p->source == PANEL_CLOUD ? 1 : 0);
+    nnset(p->path_string, MUIA_String_Contents,
+          p->source == PANEL_CLOUD ? p->path_disp : p->path);
+}
+
 void panel_mui_reload(AmigaPanel *p)
 {
     int i;
     char statusbuf[96];
-    int  ok;
+    int  ok, cancelled = 0;
+    int  cloud = (p->source == PANEL_CLOUD);
+    PanelList nl;
 
-    panel_list_free(&p->list);
+    /* A cloud listing takes seconds on a real Amiga (TLS): show what it is
+     * doing, with a way out (see gui.h). Local listing is effectively
+     * instant. The old list stays until the new one is there. */
+    if (cloud) gui_busy_begin("Lese Verzeichnis");
+    ok = panel_read(p->source, &p->cfg, p->path, &nl);
+    if (cloud) cancelled = gui_cancelled();
+
+    if (!ok && cancelled && p->shown) {
+        panel_list_free(&nl);
+        gui_busy_end();
+        back_to_shown(p);
+        sprintf(statusbuf, "%ld Objekt(e) - Lesen abgebrochen", (long)p->list.n);
+        set(p->status_text, MUIA_Text_Contents, statusbuf);
+        return;
+    }
+
     set(p->list_obj, MUIA_List_Quiet, TRUE);
     DoMethod(p->list_obj, MUIM_List_Clear);
-
-    /* Cloud listing is a plain HTTP round-trip with no chunked
-     * ui_progress() callback to hang feedback off of — without this the
-     * window just sits there for however long that takes (every Cloud
-     * navigation: source switch, Up, double-click into a dir, typed
-     * path), which is exactly the "looks hung" complaint gui_busy_begin()
-     * exists for (see gui.h). Local listing is effectively instant, no
-     * need to toggle the busy pointer for it. */
-    if (p->source == PANEL_CLOUD) gui_busy_begin();
-    ok = panel_read(p->source, &p->cfg, p->path, &p->list);
-    if (p->source == PANEL_CLOUD) gui_busy_end();
+    panel_list_free(&p->list);
+    p->shown = p->fresh = 0;
 
     if (!ok) {
-        set(p->status_text, MUIA_Text_Contents, "Fehler beim Lesen");
+        panel_list_free(&nl);
+        if (cloud) gui_busy_end();
+        set(p->status_text, MUIA_Text_Contents,
+            cancelled ? "Lesen abgebrochen" : "Fehler beim Lesen");
         set(p->list_obj, MUIA_List_Quiet, FALSE);
         return;
     }
+    p->list = nl;
+    p->shown = p->fresh = 1;
+    p->shown_source = p->source;
+    strcpy(p->shown_path, p->path);
     panel_sort(&p->list, PANEL_SORT_NAME);
 
     for (i = 0; i < p->list.n; i++) {
@@ -278,9 +314,9 @@ void panel_mui_reload(AmigaPanel *p)
     set(p->list_obj, MUIA_List_Quiet, FALSE);
     DoMethod(p->list_obj, MUIM_List_Redraw, MUIV_List_Redraw_All);
 
-    if (p->source == PANEL_CLOUD) {
+    if (cloud) {
         const char *q;
-        gui_busy_begin();
+        gui_busy_what("Frage Belegung ab");
         q = cloud_quota_text(&p->cfg);
         gui_busy_end();
         sprintf(statusbuf, "%ld Objekt(e)%s", (long)p->list.n, q);

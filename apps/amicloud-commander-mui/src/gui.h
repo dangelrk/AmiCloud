@@ -35,6 +35,10 @@ typedef struct {
     char        cloud_path[AC_MAX_PATH];
     char        path_disp[AC_MAX_PATH];    /* cloud: path in the local codeset, for the string gadget */
     PanelList   list;
+    PanelSource shown_source;               /* what list really holds: a cancelled read */
+    char        shown_path[AC_MAX_PATH];    /* goes back to it (panel_mui_reload()) */
+    int         shown;                      /* list holds a directory at all */
+    int         fresh;                      /* ... and it is the current state */
     int         show_up;                    /* ".." synthetic row 0 in the list? */
 
     Object *group;         /* outer VGroup — what MainWindow adds as a Child */
@@ -92,8 +96,14 @@ int panel_mui_next_selected(const AmigaPanel *p, LONG *cookie, PanelEntry *out);
  * Nestable (depth counter), so callers don't need to know whether they're
  * already inside a begin_operation() — e.g. mui_overwrite() backs the
  * sleep off around its own nested MUI_Request and back on afterwards. */
-void gui_busy_begin(void);
+/* what = the action in the user's words ("Lese Verzeichnis"). The network
+ * step it is at is shown behind it, and if it takes longer than two seconds
+ * the progress window opens with a cancel button. */
+void gui_busy_begin(const char *what);
+void gui_busy_what(const char *what);
 void gui_busy_end(void);
+/* 1 if the user pressed "Abbrechen"; ask before gui_busy_end(). */
+int  gui_cancelled(void);
 
 /* Main window assembly + event loop (gui.c). Returns a process exit code. */
 int gui_run(const AcConfig *cfg);
