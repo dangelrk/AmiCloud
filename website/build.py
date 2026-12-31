@@ -23,7 +23,7 @@ DIST = WEB / "dist"
 
 # Fuer welche Programmversion die Bilder aufgenommen wurden. Nach neuen
 # Aufnahmen hier nachziehen; solange die Zahl abweicht, warnt der Bau.
-BILDER_VERSION = {"amicloud": "0.15", "amivcs": "0.14", "amiowncloud": "0.15", "amidevide": "0.9"}
+BILDER_VERSION = {"amicloud": "0.15", "amivcs": "0.15", "amiowncloud": "0.15", "amidevide": "0.9"}
 
 PROJEKTE = {
     "amicloud": ("AmiCloud", "Eigener Cloud-Speicher"),
