@@ -27,6 +27,7 @@ Stack 65536</code></pre></li>
 </ol>
 <h3>Am Mac und PC</h3>
 <p>Die Fassungen für den Mac (Apple-Prozessor, ab macOS&nbsp;26) und für Windows (Setup, 64 Bit) gibt es fertig bei den <a href="{{gh:amidevide}}/releases">Releases auf GitHub</a>, jeweils ohne Toolchain. Für Linux und ältere macOS-Versionen baust du sie aus den <a href="{{gh:amidevide}}">Quellen</a>. Die Bilder aus der Mac-Fassung auf dieser Seite zeigen, wie sie aussieht; die Bedienung entspricht weitgehend der Amiga-Fassung.</p>
+<p><strong>Windows:</strong> Die <a href="{{gh:amidevide}}/blob/main/docs/WINDOWS.md">Anleitung für Windows</a> (<a href="{{gh:amidevide}}/blob/main/docs/WINDOWS_en.md">englisch</a>) führt Schritt für Schritt vom Setup bis zum ersten eigenen Programm: welche Hilfsprogramme du brauchst, wie du die Toolchain für C, Assembler und ACE BASIC baust und wie du mit E-VO und vamos in Amiga E programmierst.</p>
 
 <h2 id="projekt">Ein Projekt anlegen</h2>
 <p>Die Bilder in diesem Abschnitt stammen aus der Mac-Fassung. Die Menünamen hier gelten für das Amiga-Programm.</p>
@@ -56,7 +57,7 @@ Stack 65536</code></pre></li>
 <li>Wähle <strong>Projekt › Neu aus Vorlage… › Leeres Amiga-E-Programm (E-VO)</strong> und baue es wie jedes andere Projekt.</li>
 <li>Eigene Module bindest du mit <code>MODULE '*name'</code> ein. AmigaIDE baut sie in der richtigen Reihenfolge und nach einer Änderung nur, was davon abhängt.</li>
 </ol>
-<p>Am Mac führt das Hilfsprogramm <code>vamos</code> den Compiler aus. Wie du beides einrichtest, steht in der <a href="{{gh:amidevide}}/blob/main/INSTALL.md">INSTALL.md</a>, Abschnitt 4a. Beides ist freiwillig: Fehlt es, lassen sich E-Projekte bearbeiten, nur nicht bauen. Unter Windows und Linux ist das noch nicht getestet.</p>
+<p>Am Mac und unter Windows führt das Hilfsprogramm <code>vamos</code> den Compiler aus. Wie du beides einrichtest, steht für den Mac in der <a href="{{gh:amidevide}}/blob/main/INSTALL.md">INSTALL.md</a>, Abschnitt 4a, und für Windows in der <a href="{{gh:amidevide}}/blob/main/docs/WINDOWS.md">Windows-Anleitung</a>. Beides ist freiwillig: Fehlt es, lassen sich E-Projekte bearbeiten, nur nicht bauen. Unter Linux ist das noch nicht getestet.</p>
 <p class="hinweis">Ältere Versionen bis 0.9 öffnen ein E-VO-Projekt als C-Projekt. Speichere es dort nicht.</p>
 
 <h2 id="vcs">Versionsverwaltung</h2>
