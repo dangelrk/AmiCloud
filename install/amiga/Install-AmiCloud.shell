@@ -1,6 +1,6 @@
 ; $VER: Install-AmiCloud.shell @VERSION@ (@DATE@)
 ; Install-AmiCloud.shell -- installiert AmiCloud auf AmigaOS 3.x (Shell-Variante)
-; SPDX-License-Identifier: GPL-3.0-or-later
+; SPDX-License-Identifier: GPL-3.0-only
 ; Copyright (C) 2026 Ronny Krueger
 ;
 ; Aufruf in einer Shell, in der Installationsschublade:

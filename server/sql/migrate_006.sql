@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-or-later
+-- SPDX-License-Identifier: GPL-3.0-only
 -- Copyright (C) 2026 Ronny Krueger
 -- Migration 006: action=changes fuer den schrittweisen Abgleich
 -- (docs/design/desktop-sync-plan.md, Phase 6).

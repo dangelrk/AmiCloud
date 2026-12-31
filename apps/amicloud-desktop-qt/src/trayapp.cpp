@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Ronny Krueger
 #include "trayapp.h"
 #include "activitywindow.h"
@@ -53,7 +53,7 @@ TrayApp::TrayApp(SyncController *ctl, QObject *parent) : QObject(parent), m_ctl(
         platformActivate();
         QMessageBox::about(nullptr, tr("Über AmiCloud Desktop"),
                            tr("<b>AmiCloud Desktop %1</b><br>Ordnerabgleich mit dem "
-                              "AmiCloud-Server.<br><br>© 2026 Ronny Krueger, GPL-3.0-or-later")
+                              "AmiCloud-Server.<br><br>© 2026 Ronny Krueger, GPLv3")
                                .arg(QStringLiteral(AC_VERSION)));
     });
     m_menu->addAction(tr("Beenden"), qApp, [this] {

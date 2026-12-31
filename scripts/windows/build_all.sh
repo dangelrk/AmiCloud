@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Ronny Krueger
 # Baut aus frischen Clones alle Windows-Programme und die Installer.
 # Voraussetzungen und Erklaerung: docs/BUILD-WINDOWS.md. In der Git-Bash:

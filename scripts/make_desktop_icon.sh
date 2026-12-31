@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Ronny Krueger
 # Programmsymbol von AmiCloud Desktop aus server/logo.svg erzeugen: Logo auf
 # der abgerundeten Flaeche im Apple-Raster (824 px in 1024 px), daraus

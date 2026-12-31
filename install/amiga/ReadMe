@@ -72,7 +72,7 @@ Requirements
 License
 -------
 AmiCloud is free software under the GNU General Public License,
-version 3 or later (see LICENSE). Contains the JSON parser Parson
+version 3 (see LICENSE). Contains the JSON parser Parson
 (MIT license, see THIRD-PARTY-NOTICES). No warranty.
 
 Author: Ronny Krueger
@@ -155,7 +155,7 @@ Voraussetzungen
 Lizenz
 ------
 AmiCloud ist freie Software unter der GNU General Public License,
-Version 3 oder neuer (siehe LICENSE). Enthält den JSON-Parser Parson
+Version 3 (siehe LICENSE). Enthält den JSON-Parser Parson
 (MIT-Lizenz, siehe THIRD-PARTY-NOTICES). Keine Garantie.
 
 Autor: Ronny Krueger

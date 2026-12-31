@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Ronny Krueger
 # amicloud-shell — interactive REPL, linked against libcloudhttp +
 # libcloudfs + libcloudcore + core/common (panel.c, no sync).

@@ -1,5 +1,5 @@
 <?php
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Ronny Krueger
 /* AmiCloud-Verwaltung auf der Kommandozeile (wie "occ" bei ownCloud).
  * Als Benutzer des Webservers aufrufen, damit angelegte/geloeschte

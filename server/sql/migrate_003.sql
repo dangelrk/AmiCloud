@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-or-later
+-- SPDX-License-Identifier: GPL-3.0-only
 -- Copyright (C) 2026 Ronny Krueger
 -- Migration 003: Revisionen, globale Revision und Soft-Delete fuer den
 -- metadatenbasierten Sync (siehe docs/api/API.md, Action "changes").

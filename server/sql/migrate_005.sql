@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-or-later
+-- SPDX-License-Identifier: GPL-3.0-only
 -- Copyright (C) 2026 Ronny Krueger
 -- Migration 005: Pfade binaer vergleichen wie das Dateisystem.
 -- Vorher verglich die Datenbank Pfade ohne Gross/Klein, Akzente und mit

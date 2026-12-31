@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Ronny Krueger
 //
 // trayicon.h — the status icon, drawn in code: a cloud with the Amiga "A"

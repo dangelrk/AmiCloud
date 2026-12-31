@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Ronny Krueger
 # Neues Konto: das Laufwerkssymbol Disk.info (server/skel/) muss als erste
 # und einzige Datei darin liegen. Nur gegen ein eben angelegtes Konto

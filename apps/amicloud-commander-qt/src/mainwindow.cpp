@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later
+/* SPDX-License-Identifier: GPL-3.0-only
  * Copyright (C) 2026 Ronny Krueger
  */
 #include "mainwindow.h"
@@ -519,7 +519,7 @@ void MainWindow::doAbout()
     QMessageBox::information(this, tr("Ueber AmiCloud Commander"),
         tr("AmiCloud Commander\nDual-pane AmiCloud file manager\n\n"
            "Version " AC_VERSION "\n(C) 2026 Ronny Krueger\n"
-           "GNU General Public License v3 or later"));
+           "GNU General Public License v3"));
 }
 
 void MainWindow::startJob(TransferJob::Op op, QVector<TransferJob::Item> items)

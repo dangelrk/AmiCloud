@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later
+/* SPDX-License-Identifier: GPL-3.0-only
  * Copyright (C) 2026 Ronny Krueger
  */
 /*
@@ -788,7 +788,7 @@ static void do_about(void)
     MUI_Request(g_app, NULL, 0, "Ueber AmiCloud Commander", "_OK",
                "AmiCloud Commander\nDual-pane AmiCloud file manager\n\n"
                "Version " AC_VERSION "\n(C) 2026 Ronny Krueger\n"
-               "GNU General Public License v3 or later");
+               "GNU General Public License v3");
 }
 
 /* Prüfsumme anzeigen — selection in the active panel, up to 20 lines.

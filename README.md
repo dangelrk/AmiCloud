@@ -90,9 +90,8 @@ Dir AMICLOUD:
 ## Lizenz
 
 AmiCloud ist freie Software: Copyright (C) 2026 Ronny Krueger, lizenziert
-unter der GNU General Public License, Version 3 oder (nach Wahl) jeder
-späteren Version (`GPL-3.0-or-later`). Der vollständige Text steht in
-[LICENSE](LICENSE). Das Programm wird ohne jede Gewährleistung
+unter der GNU General Public License, Version 3 (GPLv3). Der vollständige
+Text steht in [LICENSE](LICENSE). Das Programm wird ohne jede Gewährleistung
 bereitgestellt.
 
 Der in AmiCloudCore enthaltene JSON-Parser

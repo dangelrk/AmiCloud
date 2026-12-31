@@ -8,7 +8,7 @@
   </defs>
   <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)"/>
   <g transform="translate(182 170) scale(2.53846)">
-  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <!-- SPDX-License-Identifier: GPL-3.0-only -->
   <!-- Copyright (C) 2026 Ronny Krueger -->
   <!-- Boing-Ball (Amiga) auf einer Wolke; erzeugt, nicht von Hand gezeichnet -->
   <defs>

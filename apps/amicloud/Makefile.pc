@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Ronny Krueger
 # amicloud — one-shot CLI, linked against libcloudhttp + libcloudcore.
 # Copy of the old client/main.c (docs/design/05_Refactoring_Client_Handler.md, M5).

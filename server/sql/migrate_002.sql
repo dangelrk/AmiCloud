@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-or-later
+-- SPDX-License-Identifier: GPL-3.0-only
 -- Copyright (C) 2026 Ronny Krueger
 -- Migration 002: MD5-Pruefsummen fuer Uebertragungscheck & sync (v4, Abschnitt 18).
 -- Einspielen mit: mysql -u root -p amicloud < migrate_002.sql

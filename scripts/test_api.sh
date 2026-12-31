@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Ronny Krueger
 # AmiCloud API-Testsuite — prueft 11 der 13 Actions (alle ausser changes und
 # search) gegen einen laufenden Server. Beschrieben in docs/api/API.md.

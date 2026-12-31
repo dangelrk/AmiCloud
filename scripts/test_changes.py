@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Ronny Krueger
 """Tests fuer action=changes (Phase 6 des Desktop-Plans) gegen einen
 laufenden Server: Grabsteine bei Umbenennung, Seiten ohne geteilte

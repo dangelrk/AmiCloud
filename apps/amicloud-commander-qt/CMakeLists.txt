@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Ronny Krueger
 # AmiCloud Commander — Qt 6 Widgets dual-pane file manager.
 #
@@ -125,7 +125,7 @@ elseif(APPLE)
         MACOSX_BUNDLE_ICON_FILE amicloud-commander.icns
         MACOSX_BUNDLE_SHORT_VERSION_STRING "${AC_VERSION}"
         MACOSX_BUNDLE_BUNDLE_VERSION "${AC_VERSION}"
-        MACOSX_BUNDLE_COPYRIGHT "© 2026 Ronny Krueger, GPL-3.0-or-later"
+        MACOSX_BUNDLE_COPYRIGHT "© 2026 Ronny Krueger, GPLv3"
     )
     # the linker signs only the program; with the icon the bundle needs its own
     add_custom_command(TARGET amicloud-commander POST_BUILD

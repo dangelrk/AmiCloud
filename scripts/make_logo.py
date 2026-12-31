@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Ronny Krueger
 """Generate an Amiga Boing-ball + cloud logo as SVG (server/logo.svg). Aufruf: python3 scripts/make_logo.py > server/logo.svg."""
 import math, sys
@@ -76,7 +76,7 @@ for i in range(LAT):
         paths.append(d)
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240" role="img" aria-label="AmiCloud">
-  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <!-- SPDX-License-Identifier: GPL-3.0-only -->
   <!-- Copyright (C) 2026 Ronny Krueger -->
   <!-- Boing-Ball (Amiga) auf einer Wolke; erzeugt, nicht von Hand gezeichnet -->
   <defs>

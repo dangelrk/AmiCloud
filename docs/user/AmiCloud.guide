@@ -1,7 +1,7 @@
 @database "AmiCloud.guide"
 @$VER: AmiCloud.guide 1.8 (23.12.2026)
 @author "Ronny Krueger"
-@(c) "2026 Ronny Krueger, GPL-3.0-or-later"
+@(c) "2026 Ronny Krueger, GPLv3"
 @wordwrap
 @index Main
 
@@ -1086,8 +1086,7 @@ AmiCloud - Copyright (C) 2026 Ronny Krueger
 
 AmiCloud ist freie Software. Sie dürfen es unter den Bedingungen der
 GNU General Public License, wie von der Free Software Foundation
-veröffentlicht, weitergeben und/oder verändern, entweder gemäß
-Version 3 der Lizenz oder (nach Ihrer Wahl) jeder späteren Version.
+veröffentlicht, weitergeben und/oder verändern, gemäß Version 3 der Lizenz.
 
 Kurz gesagt:
 

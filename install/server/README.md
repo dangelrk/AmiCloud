@@ -12,7 +12,7 @@ MariaDB oder MySQL.
 | `UPDATE.md` | eine bestehende Installation aktualisieren (Datenbank-Migrationen) |
 | `api/API.md` | Referenz der REST-API |
 | `scripts/test_api.sh`, `scripts/test_changes.py` | Tests gegen einen laufenden Server (brauchen `curl` und `python3`) |
-| `LICENSE` | GPL-3.0-or-later |
+| `LICENSE` | GPLv3 |
 
 Alle Befehle unten werden in diesem Ordner ausgeführt (dort, wo `server/`
 liegt). `config.php` ist nicht im Archiv, sie wird aus

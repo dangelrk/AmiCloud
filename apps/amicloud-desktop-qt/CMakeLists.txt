@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Ronny Krueger
 # AmiCloud Desktop — Qt 6 Widgets background sync client (status menu).
 # Plan: docs/design/desktop-sync-plan.md, section 6 (phase 5: macOS basics).

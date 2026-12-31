@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Ronny Krueger
 # Windows-Teil eines Releases (core/docs/RELEASE-ANLEITUNG.md): baut die
 # Setups genau aus dem Tag, den der Mac gesetzt hat, und haengt sie an das
