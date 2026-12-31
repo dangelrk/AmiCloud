@@ -157,8 +157,9 @@ static void show_step(const char *text)
 static void describe_step(long now)
 {
     static const char *const names[] = {
-        "Suche Server", "Verbinde", "Verschluesselung",
-        "Sende Anfrage", "Warte auf Antwort", "Empfange Daten"
+        "Suche Server im Netz", "Verbinde mit Server",
+        "Sichere Verbindung aushandeln",
+        "Sende Anfrage", "Warte auf Antwort vom Server", "Empfange Daten"
     };
     char buf[96], kb[24] = "", secs[32] = "";
     long s = now - g_step_since;
@@ -186,14 +187,19 @@ static int mui_step(int step)
         g_step_since = now;
         g_step_bytes = 0;
     }
-    if (!g_in_op && !g_busy_window && now - g_busy_since >= 2) {
+    /* The TLS handshake keeps a 68k busy for many seconds without a call
+     * in here: the window has to be there before it starts. */
+    if (!g_in_op && !g_busy_window &&
+        (now - g_busy_since >= 2 || step == HTTP_STEP_TLS)) {
         set(g_progress_window, MUIA_Window_Title, "Bitte warten...");
         set(g_progress_text, MUIA_Text_Contents, g_busy_what);
-        set(g_progress_gauge, MUIA_Gauge_InfoText, "");
         set(g_progress_gauge, MUIA_Gauge_Current, 0);
         set(g_progress_window, MUIA_Window_Open, TRUE);
         g_busy_window = 1;
     }
+    if (g_busy_window)
+        set(g_progress_gauge, MUIA_Gauge_InfoText,
+            step == HTTP_STEP_TLS ? "Das kann etwas dauern" : "");
     describe_step(now);
     DoMethod(g_app, MUIM_Application_NewInput, &sigs);
     return g_cancel_requested ? 0 : 1;

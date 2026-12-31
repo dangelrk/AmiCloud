@@ -98,7 +98,7 @@ int panel_mui_next_selected(const AmigaPanel *p, LONG *cookie, PanelEntry *out);
  * sleep off around its own nested MUI_Request and back on afterwards. */
 /* what = the action in the user's words ("Lese Verzeichnis"). The network
  * step it is at is shown behind it, and if it takes longer than two seconds
- * the progress window opens with a cancel button. */
+ * or a TLS handshake is due, the progress window opens with a cancel button. */
 void gui_busy_begin(const char *what);
 void gui_busy_what(const char *what);
 void gui_busy_end(void);
