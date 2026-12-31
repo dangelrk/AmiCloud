@@ -237,7 +237,11 @@ static LONG map_get_status(int status)
     case 401:                             /* login rejected */
     case 429: return ERROR_READ_PROTECTED; /* login throttled, like 401 */
     case 403: return ERROR_WRITE_PROTECTED;
-    case 0:   return ERROR_NO_DISK;       /* transport failure: server unreachable,
+    case 0:
+        /* The wrong clock: main() explains it in a window. No second one
+         * from DOS with "no disk" in it, which only leads astray. */
+        if (http_clock_wrong) return ERROR_READ_PROTECTED;
+        return ERROR_NO_DISK;        /* transport failure: server unreachable,
                                            * timed out or cancelled -- DOS offers
                                            * "Retry" for this one */
     default:  return ERROR_INVALID_LOCK;
@@ -259,7 +263,9 @@ static LONG map_put_status(int status)
                                          * the account's limit (Amiga mode),
                                          * when the handler did not know the
                                          * limit yet to refuse it itself */
-    case 0:   return ERROR_NO_DISK;       /* transport failure, see map_get_status() */
+    case 0:
+        if (http_clock_wrong) return ERROR_WRITE_PROTECTED; /* see above */
+        return ERROR_NO_DISK;       /* transport failure, see map_get_status() */
     default:  return ERROR_INVALID_LOCK;
     }
 }
@@ -493,6 +499,7 @@ int main(int argc, char **argv)
 {
     struct MsgPort *port;
     int running = 1;
+    ULONG clock_sig = 0;   /* the window about a wrong clock */
     struct Process *self = (struct Process *)FindTask(NULL);
     APTR old_window = self->pr_WindowPtr;
 
@@ -541,8 +548,13 @@ int main(int argc, char **argv)
         struct Message *raw;
         WorkerMsg *m;
 
-        WaitPort(port);
+        ULONG got = Wait((1UL << port->mp_SigBit) | clock_sig);
+        if (got & clock_sig) {
+            http_clock_window_handle();
+            clock_sig = http_clock_window("AmiCloud", 0);
+        }
         while ((raw = GetMsg(port)) != NULL) {
+            int ok;
             m = (WorkerMsg *)raw;
             if (m->cmd == WREQ_QUIT) {
                 m->result = 0;
@@ -552,7 +564,9 @@ int main(int argc, char **argv)
             }
             ac_log_printf("main: dispatching cmd=%d m=%p mn_ReplyPort=%p\n",
                           (int)m->cmd, (void *)m, (void *)m->msg.mn_ReplyPort);
+            http_clock_wrong = 0;
             dispatch(m);
+            ok = m->cmd != WREQ_PING && m->result == 0;
             /* Every reply carries the clock and the cache lifetime, the
              * handler has neither (see proto.h). */
             m->server_now = (LONG)time(NULL);
@@ -563,9 +577,13 @@ int main(int argc, char **argv)
                           (void *)m->msg.mn_ReplyPort);
             ReplyMsg((struct Message *)m);
             ac_log_printf("main: ReplyMsg done\n");
+            /* After the reply: opening a window may take a moment, and the
+             * drive would stand still for it. */
+            clock_sig = http_clock_window("AmiCloud", ok);
         }
     }
 
+    http_clock_window_close();
     RemPort(port);
     DeleteMsgPort(port);
     if (g_net_ready) http_cleanup();

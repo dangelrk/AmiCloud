@@ -26,6 +26,7 @@
 
 #include "gui.h"
 #include "cmd.h"
+#include "http.h"
 #include "charset.h"
 #include "localfs.h"
 #include "ui_hooks.h"
@@ -153,8 +154,8 @@ void gui_busy_end(void)
 /* ------------------------------------------------------------------ */
 static void mui_notify(int level, const char *msg)
 {
-    (void)level;
     if (g_main_status) set(g_main_status, MUIA_Text_Contents, msg);
+    if (level == UI_ERROR) http_clock_requester("AmiCloudCommander");
 }
 
 static int mui_confirm(const char *msg)

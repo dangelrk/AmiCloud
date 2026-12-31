@@ -127,7 +127,7 @@
 <div class="wrap">
 
 <h1>AmiCloud</h1>
-<p class="subtitle">Handbuch — eigener Cloud-Speicher für AmigaOS 3.x und PC · Stand 31.12.2026 (Programmversion 0.15)</p>
+<p class="subtitle">Handbuch — eigener Cloud-Speicher für AmigaOS 3.x und PC · Stand 31.12.2026 (Programmversion 0.16)</p>
 
 <div class="callout"><strong>Hinweis:</strong> Experimentelle Software, entwickelt mit Hilfe von Claude (KI-Assistent von Anthropic) und in erster Linie für den Eigengebrauch des Autors geschrieben. Bitte zuerst mit Kopien der Daten ausprobieren; Benutzung auf eigene Gefahr.</div>
 
@@ -753,11 +753,11 @@ das nicht, wird nichts gelöscht, sondern ein Fehler gemeldet.</li>
 Anmeldung starten“. macOS fragt eventuell nach einer Erlaubnis unter
 Systemeinstellungen → Allgemein → Anmeldeobjekte. Unter Windows lässt sich der
 Start auch im Setup und unter Einstellungen → Apps → Autostart schalten.</li>
-<li><strong>Installation am Mac:</strong> <code>AmiCloud-Desktop-0.15.dmg</code> öffnen und das
+<li><strong>Installation am Mac:</strong> <code>AmiCloud-Desktop-0.16.dmg</code> öffnen und das
 Programm auf „Programme“ ziehen. Es ist nicht von Apple beglaubigt: Beim ersten
 Start unter Systemeinstellungen → Datenschutz &amp; Sicherheit „Trotzdem öffnen“
 wählen.</li>
-<li><strong>Installation unter Windows:</strong> <code>AmiCloud-Setup-0.15.exe</code>
+<li><strong>Installation unter Windows:</strong> <code>AmiCloud-Setup-0.16.exe</code>
 starten. AmiCloud Desktop, Commander, Kommandozeilenprogramme und Handbücher
 sind einzeln wählbar, ebenso Verknüpfungen und der Start bei der Anmeldung. Das
 Setup ist nicht signiert, Windows warnt deshalb eventuell vor dem Start.</li>
@@ -908,11 +908,23 @@ reserviert, siehe <a href="#fehlersuche">Fehlersuche</a>).</li>
 
 <h2 id="fehlersuche">14. Fehlersuche</h2>
 
+<h3 id="uhr">Keine Verbindung: Die Uhr des Amiga geht falsch</h3>
+<p>Häufigste Ursache, wenn plötzlich gar nichts mehr geht. Jede HTTPS-Verbindung prüft das Zertifikat des Servers, und das gilt nur für einen bestimmten Zeitraum. Steht die Uhr zum Beispiel auf 2021, ist es „noch nicht gültig“, und der Amiga lehnt die Verbindung ab.</p>
+<p>So sieht es aus: Ein Fenster meldet „Die Uhr des Amiga geht wohl falsch“, in der Shell steht „the Amiga's clock is wrong“. <code>AMICLOUD:</code> selbst meldet „Datei ist lesegeschützt“. Bis Version 0.15 erschien nur „Keine Diskette vorhanden AmiCloud in Laufwerk AMICLOUD“ (No disk present) oder „Objekt nicht gefunden“.</p>
+<p>Prüfen: In der Shell <code>Date</code> eingeben.</p>
+<p>Uhr stellen: mit dem Programm Time in der Schublade Prefs (dort Speichern wählen) oder in der Shell, den Monat in der Sprache des Systems:</p>
+<pre>Date 31-Dez-26 16:00
+SetClock SAVE</pre>
+<p>Danach noch einmal versuchen, ein Neustart ist nicht nötig.</p>
+<p>Ist die Uhr nach jedem Einschalten wieder falsch, ist die Batterie der Uhr leer, oder der Amiga hat keine Uhr. Dann die Zeit bei jedem Start aus dem Internet holen, zum Beispiel mit sntp (Aminet: <code>comm/net/sntp</code>) oder AveNTP (<code>comm/tcp/AveNTP</code>). Der Aufruf muss nach dem Start des Netzwerks kommen. Alte Akkus können auslaufen und die Platine beschädigen: besser tauschen lassen.</p>
+
+<h3>Weitere Probleme</h3>
+
 <table>
 <tr><th>Problem</th><th>Abhilfe</th></tr>
 <tr><td>„server URL required“, „username required“, „password required“</td><td>Konfiguration fehlt oder ist unvollständig: <code>ENV:amicloud.cfg</code> bzw. <code>~/.amicloudrc</code> prüfen, auf dem Amiga AmiCloudPrefs starten und <em>Speichern</em> wählen.</td></tr>
 <tr><td>„network initialisation failed“</td><td>TCP/IP-Stack läuft nicht (<code>bsdsocket.library</code> fehlt) oder AmiSSL&nbsp;6 ist nicht installiert. Mit <code>-v</code> zeigen <code>amicloud</code> und <code>amicloud-shell</code> auf dem Amiga, wo es scheitert.</td></tr>
-<tr><td>Zertifikatsfehler</td><td>Uhrzeit des Amiga prüfen (ein falsches Datum macht Zertifikate ungültig) sowie die AmiSSL-Installation samt CA-Zertifikaten. Nur zum Testen: <code>-k</code> bzw. <code>verify_ssl=0</code>.</td></tr>
+<tr><td>Zertifikatsfehler</td><td>Zuerst die <a href="#uhr">Uhr</a> prüfen, dann die AmiSSL-Installation samt CA-Zertifikaten. Nur zum Testen: <code>-k</code> bzw. <code>verify_ssl=0</code>.</td></tr>
 <tr><td>Anmeldung abgelehnt (401)</td><td>Benutzername/Passwort prüfen – App-Passwort widerrufen oder Konto gesperrt? Serverseitig bei PHP-FPM <code>CGIPassAuth On</code> (<a href="#server">Kapitel 6</a>). <code>AMICLOUD:</code> meldet dann „file is read protected“ (Datei ist lesegeschützt) oder „file is write protected“. Bis Version 0.14 erschien stattdessen der Systemdialog „Volume AmiCloud is not validated“, und das Programm wartete, bis er beantwortet war.</td></tr>
 <tr><td>„Zu viele Fehlversuche“ (429)</td><td>Nach 5 falschen Anmeldungen sperrt der Server 15&nbsp;Minuten. Meist hat ein anderes Gerät noch ein altes Passwort in <code>amicloud.cfg</code>.</td></tr>
 <tr><td>„Quota exceeded“ (507)</td><td>Speicherkontingent voll: <code>amicloud quota</code> zeigt die Belegung; Dateien löschen oder den Administrator fragen.</td></tr>
@@ -1048,6 +1060,8 @@ AmiVCS (Versionsverwaltung).</p>
 <h2 id="historie">20. Versionsgeschichte</h2>
 
 <dl>
+<dt><strong>Programme 0.16 (31.12.2026)</strong></dt>
+<dd>Geht die Uhr des Amiga falsch (leere Batterie), sagt das jetzt ein Fenster mit der angezeigten Uhrzeit und der Abhilfe. Bisher war von „Keine Diskette“ oder einem Netzwerkfehler die Rede. Neuer Abschnitt unter Fehlersuche. <code>AMICLOUD:</code> Greifen zwei Programme gleichzeitig zu, wartet das zweite wie vorgesehen. Bisher bekam es sofort „Objekt nicht gefunden“ oder „Objekt wird benutzt“, und paralleles Kopieren brach ab.</dd>
 <dt><strong>Programme 0.15 (31.12.2026)</strong></dt>
 <dd><code>AMICLOUD:</code> bleibt bei abgelehnter Anmeldung nicht mehr hängen, das Programm bekommt sofort einen Fehler. Scheitert das Hochladen, bleibt keine leere Datei im Laufwerk zurück, und <code>Copy</code> meldet den Fehler auch beim Überschreiben. Reicht der Platz in <code>T:</code> nicht für die ganze Datei, heißt die Sicherung in <code>T:AmiCloud-unsaved</code> jetzt <code>incomplete-&lt;Name&gt;</code>. Eine ältere Sicherung geht nicht mehr verloren. Zu wenig Speicher wird als solcher gemeldet, nicht mehr als Netzwerkfehler. AmiCloudPrefs: Das Passwort erscheint als Sternchen. <code>amicloud-sync</code>: Der erste Abgleich legt fehlende Oberordner auf dem Server an; fehlt der Server-Ordner später, sagt die Meldung das.</dd>
 <dt><strong>Programme 0.14 (23.12.2026)</strong></dt>
@@ -1107,6 +1121,8 @@ Commander-Statuszeilen und bei <code>Info AMICLOUD:</code>. Für langsame
 Verbindungen: Timeouts nur bei Stillstand (<code>timeout</code>), Fortsetzen
 abgebrochener Downloads, <kbd>Ctrl-C</kbd> bricht ab, <code>AMICLOUD:</code>
 bleibt während einer Übertragung bedienbar.</dd>
+<dt><strong>Handbuch 1.10 (31.12.2026)</strong></dt>
+<dd>Fehlersuche: falsche Uhr.</dd>
 <dt><strong>Handbuch 1.9 (31.12.2026)</strong></dt>
 <dd>Laufwerksfehler, <code>incomplete-&lt;Name&gt;</code> in <code>T:</code>, Passwortfeld.</dd>
 <dt><strong>Handbuch 1.8 (23.12.2026)</strong></dt>

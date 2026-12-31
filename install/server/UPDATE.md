@@ -15,7 +15,7 @@ in der Reihenfolge ihrer Nummer, **vor** dem Kopieren der neuen Dateien.
 
 | Server bisher | einspielen |
 |---|---|
-| 0.14 | keine, nur die Dateien kopieren (Schritte 1, 3 und 4) |
+| 0.14 und 0.15 | keine, nur die Dateien kopieren (Schritte 1, 3 und 4) |
 | 0.11 bis 0.13 | `migrate_008.sql` |
 | 0.3 bis 0.10 | `migrate_007.sql`, `migrate_008.sql` |
 | 0.1 oder 0.2 | `migrate_006.sql` bis `migrate_008.sql` |

@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <h1>AmiCloud</h1>
-<p class="subtitle">Manual — your own cloud storage for AmigaOS 3.x and PC · as of 31.12.2026 (program version 0.15)</p>
+<p class="subtitle">Manual — your own cloud storage for AmigaOS 3.x and PC · as of 31.12.2026 (program version 0.16)</p>
 
 <div class="callout"><strong>Note:</strong> Experimental software, developed with the help of Claude (an AI assistant by Anthropic) and written primarily for the author's own use. Please try it with copies of your data first; use at your own risk.</div>
 
@@ -763,11 +763,11 @@ is not possible, nothing is deleted; an error is reported instead.</li>
 Anmeldung starten” (Settings → Sync → Start at login). macOS may ask for
 permission under System Settings → General → Login Items. On Windows it can
 also be switched in the setup and under Settings → Apps → Startup.</li>
-<li><strong>Installation on the Mac:</strong> Open <code>AmiCloud-Desktop-0.15.dmg</code>
+<li><strong>Installation on the Mac:</strong> Open <code>AmiCloud-Desktop-0.16.dmg</code>
 and drag the program to “Applications”. It is not notarized by Apple: on the
 first start, choose “Open Anyway” under System Settings → Privacy &amp;
 Security.</li>
-<li><strong>Installation on Windows:</strong> Run <code>AmiCloud-Setup-0.15.exe</code>.
+<li><strong>Installation on Windows:</strong> Run <code>AmiCloud-Setup-0.16.exe</code>.
 AmiCloud Desktop, Commander, command line programs and manuals can be selected
 individually, as can shortcuts and the start at login. The setup is not signed,
 so Windows may show a warning first.</li>
@@ -919,11 +919,23 @@ diagnostics, see <a href="#fehlersuche">Troubleshooting</a>).</li>
 
 <h2 id="fehlersuche">14. Troubleshooting</h2>
 
+<h3 id="uhr">No connection: the Amiga's clock is wrong</h3>
+<p>The most common cause when suddenly nothing works anymore. Every HTTPS connection checks the server's certificate, and that is only valid for a certain period. If the clock shows 2021, for example, it is “not yet valid”, and the Amiga refuses the connection.</p>
+<p>What it looks like: a window says “the Amiga's clock seems to be wrong”, the Shell shows “the Amiga's clock is wrong”. <code>AMICLOUD:</code> itself reports “file is read protected”. Up to version 0.15 there was only “No disk present AmiCloud in device AMICLOUD” or “object not found”.</p>
+<p>Check: enter <code>Date</code> in the Shell.</p>
+<p>Set the clock: with the program Time in the Prefs drawer (choose Save there) or in the Shell, the month in the language of the system:</p>
+<pre>Date 31-Dec-26 16:00
+SetClock SAVE</pre>
+<p>Then try again, no reboot needed.</p>
+<p>If the clock is wrong again after every power-on, its battery is empty, or the Amiga has no clock. Then fetch the time from the internet at every start, for example with sntp (Aminet: <code>comm/net/sntp</code>) or AveNTP (<code>comm/tcp/AveNTP</code>). The call must come after the network has started. Old batteries can leak and damage the board: better have them replaced.</p>
+
+<h3>Other problems</h3>
+
 <table>
 <tr><th>Problem</th><th>Remedy</th></tr>
 <tr><td>“server URL required”, “username required”, “password required”</td><td>The configuration is missing or incomplete: check <code>ENV:amicloud.cfg</code> or <code>~/.amicloudrc</code>; on the Amiga, start AmiCloudPrefs and choose <em>Speichern</em> (Save).</td></tr>
 <tr><td>“network initialisation failed”</td><td>The TCP/IP stack is not running (<code>bsdsocket.library</code> is missing) or AmiSSL&nbsp;6 is not installed. With <code>-v</code>, <code>amicloud</code> and <code>amicloud-shell</code> on the Amiga show where it fails.</td></tr>
-<tr><td>Certificate errors</td><td>Check the Amiga's clock (a wrong date makes certificates invalid) as well as the AmiSSL installation including the CA certificates. For testing only: <code>-k</code> or <code>verify_ssl=0</code>.</td></tr>
+<tr><td>Certificate errors</td><td>First check the <a href="#uhr">clock</a>, then the AmiSSL installation including the CA certificates. For testing only: <code>-k</code> or <code>verify_ssl=0</code>.</td></tr>
 <tr><td>Login rejected (401)</td><td>Check user name/password – was the app password revoked or the account locked? On the server side with PHP-FPM: <code>CGIPassAuth On</code> (<a href="#server">chapter 6</a>). <code>AMICLOUD:</code> then reports “file is read protected” or “file is write protected”. Up to version 0.14 the system requester “Volume AmiCloud is not validated” appeared instead, and the program waited until it was answered.</td></tr>
 <tr><td>“Zu viele Fehlversuche” (Too many failed attempts) (429)</td><td>After 5 failed logins the server blocks for 15&nbsp;minutes. Usually another device still has an old password in <code>amicloud.cfg</code>.</td></tr>
 <tr><td>“Quota exceeded” (507)</td><td>Storage quota full: <code>amicloud quota</code> shows the usage; delete files or ask the administrator.</td></tr>
@@ -1059,6 +1071,8 @@ AmiVCS (version control).</p>
 <h2 id="historie">20. Version history</h2>
 
 <dl>
+<dt><strong>Programs 0.16 (31.12.2026)</strong></dt>
+<dd>If the Amiga's clock is wrong (empty battery), a window now says so, with the time it shows and the remedy. Before, it was “No disk” or a network error. New section under Troubleshooting. <code>AMICLOUD:</code> If two programs access it at the same time, the second one waits as intended. Before, it got “object not found” or “object is in use” at once, and copying in parallel broke off.</dd>
 <dt><strong>Programs 0.15 (31.12.2026)</strong></dt>
 <dd><code>AMICLOUD:</code> no longer hangs when the login is rejected; the program gets an error at once. If an upload fails, no empty file is left behind on the volume, and <code>Copy</code> also reports the error when overwriting. If <code>T:</code> has no room for the whole file, the copy in <code>T:AmiCloud-unsaved</code> is now called <code>incomplete-&lt;name&gt;</code>. An older copy is no longer lost. Low memory is reported as such, no longer as a network error. AmiCloudPrefs: the password is shown as asterisks. <code>amicloud-sync</code>: the first sync creates missing parent folders on the server; if the server folder is missing later, the message says so.</dd>
 <dt><strong>Programs 0.14 (23.12.2026)</strong></dt>
@@ -1117,6 +1131,8 @@ lines and with <code>Info AMICLOUD:</code>. For slow connections: timeouts
 only when stalled (<code>timeout</code>), resuming aborted downloads,
 <kbd>Ctrl-C</kbd> aborts, <code>AMICLOUD:</code> stays usable during a
 transfer.</dd>
+<dt><strong>Manual 1.10 (31.12.2026)</strong></dt>
+<dd>Troubleshooting: wrong clock.</dd>
 <dt><strong>Manual 1.9 (31.12.2026)</strong></dt>
 <dd>Volume errors, <code>incomplete-&lt;name&gt;</code> in <code>T:</code>, password field.</dd>
 <dt><strong>Manual 1.8 (23.12.2026)</strong></dt>
