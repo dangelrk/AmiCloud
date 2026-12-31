@@ -871,7 +871,9 @@ Limits:
     amicloud-worker).
   - If uploading fails when a changed file is closed, Close()
     reports an error, and the content is kept in
-    T:AmiCloud-unsaved/ - so nothing is lost.
+    T:AmiCloud-unsaved/. T: is usually in the RAM disk: save
+    the file before you reboot. A new file then disappears from
+    AMICLOUD: again, as the server does not have it.
   - A non-empty directory cannot be deleted directly;
     Delete ... ALL works (DOS deletes entry by entry).
   - Info AMICLOUD: shows the usage of your own account: with a

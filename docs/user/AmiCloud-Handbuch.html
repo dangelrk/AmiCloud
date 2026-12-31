@@ -881,7 +881,9 @@ setzt der Worker selbst an der Abbruchstelle fort. Eine laufende
 zeigt die Nummer von <code>amicloud-worker</code>).</li>
 <li>Scheitert beim Schließen einer geänderten Datei das Hochladen, meldet
 <code>Close()</code> einen Fehler, und der Inhalt liegt in
-<code>T:AmiCloud-unsaved/</code> – so geht nichts verloren.</li>
+<code>T:AmiCloud-unsaved/</code>. <code>T:</code> liegt meist in der RAM-Disk:
+vor einem Neustart sichern. Eine neue Datei verschwindet dann wieder aus
+<code>AMICLOUD:</code>, denn auf dem Server gibt es sie nicht.</li>
 <li>Ein nicht leeres Verzeichnis lässt sich nicht direkt löschen;
 <code>Delete … ALL</code> funktioniert (DOS löscht Eintrag für
 Eintrag).</li>

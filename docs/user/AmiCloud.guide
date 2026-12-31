@@ -862,7 +862,9 @@ Grenzen:
     Nummer von amicloud-worker).
   - Scheitert beim Schließen einer geänderten Datei das Hochladen,
     meldet Close() einen Fehler, und der Inhalt liegt in
-    T:AmiCloud-unsaved/ - so geht nichts verloren.
+    T:AmiCloud-unsaved/. T: liegt meist in der RAM-Disk: vor
+    einem Neustart sichern. Eine neue Datei verschwindet dann wieder
+    aus AMICLOUD:, denn auf dem Server gibt es sie nicht.
   - Ein nicht leeres Verzeichnis lässt sich nicht direkt löschen;
     Delete ... ALL funktioniert (DOS löscht Eintrag für Eintrag).
   - Info AMICLOUD: zeigt die Belegung des eigenen Kontos: bei einem
