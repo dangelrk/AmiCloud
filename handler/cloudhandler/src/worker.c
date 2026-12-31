@@ -24,6 +24,7 @@
 #ifdef PLATFORM_AMIGA
 
 #include <dos/dos.h>
+#include <dos/dosextens.h>
 #include <exec/types.h>
 #include <exec/memory.h>
 #include <exec/ports.h>
@@ -156,13 +157,19 @@ static void save_unsaved(const char *path, const UBYTE *buf, ULONG len)
  * instead -- it tracks the status of the most recently completed request
  * regardless of which cmd_*() function made it, so a 401 (wrong
  * credentials) is no longer indistinguishable from a 404 (not found) for
- * list/del/mkdir/rename/info/setdate/setcomment/setprotect. */
+ * list/del/mkdir/rename/info/setdate/setcomment/setprotect.
+ *
+ * Mind which code: for some of them (disk not validated, no disk, disk
+ * full, disk write protected ...) dos.library itself puts up a
+ * Retry/Cancel requester and the caller waits until someone clicks. A
+ * rejected login must not do that: Retry cannot help, and a script just
+ * hung there, without Ctrl-C. Up to 0.14 it was ERROR_DISK_NOT_VALIDATED. */
 static LONG map_get_status(int status)
 {
     switch (status) {
     case 404: return ERROR_OBJECT_NOT_FOUND;
-    case 401: return ERROR_DISK_NOT_VALIDATED;
-    case 429: return ERROR_DISK_NOT_VALIDATED; /* login throttled, like 401 */
+    case 401:                             /* login rejected */
+    case 429: return ERROR_READ_PROTECTED; /* login throttled, like 401 */
     case 403: return ERROR_WRITE_PROTECTED;
     case 0:   return ERROR_NO_DISK;       /* transport failure: server unreachable,
                                            * timed out or cancelled -- DOS offers
@@ -175,8 +182,8 @@ static LONG map_put_status(int status)
 {
     switch (status) {
     case 404: return ERROR_OBJECT_NOT_FOUND;
-    case 401: return ERROR_DISK_NOT_VALIDATED;
-    case 429: return ERROR_DISK_NOT_VALIDATED; /* login throttled, like 401 */
+    case 401:                              /* login rejected */
+    case 429: return ERROR_WRITE_PROTECTED; /* login throttled, like 401 */
     case 403: return ERROR_WRITE_PROTECTED;
     case 413: return ERROR_DISK_FULL;
     case 507: return ERROR_DISK_FULL;          /* quota exceeded */
@@ -413,8 +420,17 @@ int main(int argc, char **argv)
 {
     struct MsgPort *port;
     int running = 1;
+    struct Process *self = (struct Process *)FindTask(NULL);
+    APTR old_window = self->pr_WindowPtr;
 
     (void)argc; (void)argv;
+
+    /* No system requesters in here ("Please insert volume T:", "disk
+     * full" in save_unsaved(), the log file ...): the handler waits for
+     * our reply without a timeout, so the whole volume would hang. The
+     * DOS calls just fail instead. Put back at the end, a worker started
+     * by hand runs in the Shell's process. */
+    self->pr_WindowPtr = (APTR)-1L;
 
     config_load("ENV:amicloud.cfg", &g_cfg);
     cs_open(g_cfg.charset);   /* Phase 4: codesets.library, else ISO-8859-1 */
@@ -440,7 +456,10 @@ int main(int argc, char **argv)
                   (long)((char *)&((WorkerMsg *)0)->result - (char *)0));
 
     port = CreateMsgPort();
-    if (!port) return RETURN_FAIL;
+    if (!port) {
+        self->pr_WindowPtr = old_window;
+        return RETURN_FAIL;
+    }
     port->mp_Node.ln_Name = (char *)AC_WORKER_PORT;
     port->mp_Node.ln_Pri  = 0;
     AddPort(port);
@@ -477,6 +496,7 @@ int main(int argc, char **argv)
     RemPort(port);
     DeleteMsgPort(port);
     if (g_net_ready) http_cleanup();
+    self->pr_WindowPtr = old_window;
     return RETURN_OK;
 }
 

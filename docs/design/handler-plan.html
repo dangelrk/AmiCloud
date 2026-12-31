@@ -144,7 +144,7 @@ Activate  = 1</code></pre>
 <table>
 <tr><th>HTTP / Zustand</th><th>DOS-Fehler</th></tr>
 <tr><td>404</td><td>ERROR_OBJECT_NOT_FOUND (205)</td></tr>
-<tr><td>401 / 403</td><td>ERROR_READ_PROTECTED (213) bei Lesen / ERROR_WRITE_PROTECTED (223) bei Schreiben</td></tr>
+<tr><td>401 / 429 / 403</td><td>ERROR_READ_PROTECTED (224) bei Lesen / ERROR_WRITE_PROTECTED (223) bei Schreiben</td></tr>
 <tr><td>409 „existiert“ (mkdir/rename)</td><td>ERROR_OBJECT_EXISTS (203)</td></tr>
 <tr><td>409 „Dir nicht leer“ (delete)</td><td>ERROR_DIRECTORY_NOT_EMPTY (216)</td></tr>
 <tr><td>422 MD5-Mismatch / Upload-Fehler</td><td>ERROR_DISK_FULL (221)</td></tr>

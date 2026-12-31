@@ -978,7 +978,10 @@ Login is rejected (401)
   Check user name/password. Was the app password revoked or the
   account locked? On the server side: see INSTALL.md in the server
   package, section Troubleshooting (e.g. CGIPassAuth with PHP-FPM).
-  In this case AMICLOUD: reports "Disk not validated".
+  In this case AMICLOUD: reports "file is read protected" or "file
+  is write protected". Up to version 0.14 the system requester
+  "Volume AmiCloud is not validated" appeared instead, and the
+  program waited for the answer.
 
 "Zu viele Fehlversuche" (Too many failed attempts) (429)
   After 5 failed logins the server blocks for 15 minutes. Usually

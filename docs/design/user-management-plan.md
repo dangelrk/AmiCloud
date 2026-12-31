@@ -408,7 +408,8 @@ Nummern entsprechen den Mängeln der Review.
      Cache, vor dem ersten Wert mit dem bisherigen Platzhalter.
    - `BytesPerBlock = 1024`; `NumBlocks = total_kb`, `NumBlocksUsed =
      min(used_kb, total_kb)`.
-   - `map_get_status` **und** `map_put_status`: 429 → `ERROR_DISK_NOT_VALIDATED`;
+   - `map_get_status` **und** `map_put_status`: 429 wie 401 (seit 31.12.2026
+     `ERROR_READ_PROTECTED` bzw. `ERROR_WRITE_PROTECTED`);
      `map_put_status`: 507 → `ERROR_DISK_FULL`.
 10. **ADR 05** „Mehrbenutzerbetrieb, Quotas und öffentliche Links“ schreibt
     ADR 04 fort (Freigaben = nur öffentliche Links; Gruppen/ACLs/gemeinsame

@@ -966,7 +966,10 @@ Anmeldung wird abgelehnt (401)
   Benutzername/Passwort prüfen. Wurde das App-Passwort widerrufen
   oder das Konto gesperrt? Serverseitig: siehe INSTALL.md im Server-Paket,
   Abschnitt Fehlersuche (z.B. CGIPassAuth bei PHP-FPM). AMICLOUD:
-  meldet in diesem Fall "Disk not validated".
+  meldet in diesem Fall "file is read protected" (Datei ist
+  lesegeschützt) oder "file is write protected". Bis Version 0.14
+  erschien stattdessen der Systemdialog "Volume AmiCloud is not
+  validated", und das Programm wartete auf die Antwort.
 
 "Zu viele Fehlversuche" (429)
   Nach 5 falschen Anmeldungen sperrt der Server 15 Minuten. Meist
